@@ -2,7 +2,7 @@
 type: entity
 tags: [domain]
 sources: [src/service/model/Account.ts, src/service/constants.ts, src/service/accountService.ts, src/components/setting/AccountSetting.tsx]
-updated: 2026-10-30
+updated: 2026-11-11
 ---
 
 # Account
@@ -28,12 +28,14 @@ interface Account { id: string; name: string; balance: number; currency: Currenc
   transactions are cascade-deleted, and the other side of its transfers
   keeps its balance change ([[API v2 Backend]], [[Known Issues]]).
 - New users get "Cash" (CASH) and "My Bank" (BANK) seeded by the server.
-- **No editing for now** (2026-10-18): rename and balance edit were
-  removed with the type. The human will reimplement name + balance
-  editing on v3. Planned: setting a balance changes the account's balance
-  **directly**, not via an "Adjust balance" transaction (the v2 app
-  posted a phantom INCOME/EXPENSE under category "Other"). Back on v3
-  via `patchAccount` (2026-10-19; [[Settings Screens]]).
+- Name and balance editing use `patchAccount` (2026-10-19): setting a
+  balance changes it **directly**, without an adjustment transaction.
+  The editor also offers currency selection (2026-11-11), passing the
+  balance amount in the selected currency without conversion. Backend
+  support is implemented in [API MR !1](https://gitlab.com/forestware/ledger-api-v3/-/merge_requests/1),
+  where `patchAccount` saves both the supplied amount and currency.
+  The MR is open; availability depends on merging and deploying it.
+  The local mock also saves the supplied amount and currency ([[Settings Screens]]).
 - Home shows accounts as a swipeable card carousel (6 gradient colors
   cycling by index) — [[Home Screen]].
 

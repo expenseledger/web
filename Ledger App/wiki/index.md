@@ -1,7 +1,7 @@
 ---
 type: meta
 tags: [index]
-updated: 2026-11-08
+updated: 2026-11-11
 ---
 
 # Index
@@ -47,7 +47,7 @@ Schema/conventions: `../CLAUDE.md`.
 - [[More Screen]] — expense/income/transfer form.
 - [[Transaction List Screen]] — month swiper, edit/delete, paid-only.
 - [[Report Screen]] — weekly bar, category pies/tables.
-- [[Settings Screens]] — account, category, page settings.
+- [[Settings Screens]] — account currency editor and backend dependency, category, page settings.
 - [[Sign In Screen]] — Radix form with FirebaseUI core.
 - [[Bottom Menu]] — floating nav, balances drawer, settings drawer.
 

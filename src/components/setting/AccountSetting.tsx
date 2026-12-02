@@ -34,7 +34,12 @@ const AccountSetting: React.FC = () => {
         addNotification("Create account success", "success");
     };
 
-    const editAccountHandler = async (account: Account, name: string, balance: number) => {
+    const editAccountHandler = async (
+        account: Account,
+        name: string,
+        balance: number,
+        currency: Currency
+    ) => {
         if (Number.isNaN(balance)) {
             addNotification("Balance should be a number", "danger");
             return;
@@ -44,8 +49,8 @@ const AccountSetting: React.FC = () => {
             id: account.id,
             name: name !== account.name ? name : undefined,
             balance:
-                balance !== account.balance
-                    ? { amount: balance, currency: account.currency }
+                balance !== account.balance || currency !== account.currency
+                    ? { amount: balance, currency }
                     : undefined,
         });
 
@@ -66,9 +71,11 @@ const AccountSetting: React.FC = () => {
 
         return (
             <EditAccountModal
-                key={`${account.name}-${account.balance}`}
+                key={`${account.id}-${account.name}-${account.balance}-${account.currency}`}
                 account={account}
-                onSave={(name, balance) => editAccountHandler(account, name, balance)}
+                onSave={(name, balance, currency) =>
+                    editAccountHandler(account, name, balance, currency)
+                }
                 triggerer={triggerer}
             />
         );

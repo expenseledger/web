@@ -2,7 +2,7 @@
 type: screen
 tags: [ui, screen, settings]
 sources: [src/components/setting/AccountSetting.tsx, src/components/setting/CategorySetting.tsx, src/components/setting/PageSetting.tsx, src/components/bases/EditAndDeleteSetting.tsx, src/components/bases/TextBoxWithButton.tsx]
-updated: 2026-10-24
+updated: 2026-11-11
 ---
 
 # Settings Screens
@@ -12,9 +12,19 @@ Reached from [[Bottom Menu]] → Settings.
 ## Account (`/account/setting`)
 
 - List via `EditAndDeleteSetting` with edit ✎ ("Edit <name>") and
-  delete ✕. Edit opens `EditAccountModal` (name + balance): it calls
+  delete ✕. Edit opens `EditAccountModal` (name + currency + balance): it calls
   `patchAccount` with only the changed fields, and the balance is set
   **directly**, with no adjustment transaction (2026-10-19).
+- Currency edits (2026-11-11) send the current numeric balance with the
+  selected currency through `patchAccount.balance`, even when the amount
+  is unchanged. The balance symbol follows the selection; no exchange-rate
+  conversion is performed. The editor is remounted after saved currency changes.
+  [API MR !1](https://gitlab.com/forestware/ledger-api-v3/-/merge_requests/1)
+  implements saving both the supplied amount and currency through `patchAccount`.
+  The MR is open; availability depends on merging and deploying it.
+  The local `src/mock/mockV3.ts` also saves the supplied amount and currency,
+  validating the amount against the selected currency's minor unit.
+  A failed save leaves `accountsState` unchanged.
 - Create: `TextBoxWithButton` with a currency dropdown (THB/USD/EUR/
   JPY) → `createAccount` with a zero balance; list re-sorted by name.
   The global currency picker is gone (2026-10-19; [[State Management]]).

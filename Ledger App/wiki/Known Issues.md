@@ -2,7 +2,7 @@
 type: synthesis
 tags: [bugs, tech-debt]
 sources: [src/]
-updated: 2026-10-24
+updated: 2026-12-02
 ---
 
 # Known Issues
@@ -104,6 +104,16 @@ Found in `expense-ledger-api` on 2026-09-25 ([[API v2 Backend]]).
 - `toNumber` removes only the first comma.
 - `AccountSetting` isn't wrapped in `AnimatedPage`.
 - README "Tables" / "Batch update (timer)" sections are outdated.
+- `yarn lint` fails on `main` (seen 2026-12-02): `eslint.config.js`
+  imports undeclared `@eslint/js` / `@eslint/eslintrc`, and
+  `@typescript-eslint/parser` rejects TypeScript 7. The alias fixes in
+  [[Tech Stack]] are not in `package.json` on `main`.
+- Audit leftovers (2026-12-02), each needing a major bump upstream:
+  `undici` 5 / `@fastify/busboy` 2 (via `@vercel/node`, dev only),
+  `@grpc/grpc-js` 1.9 (pinned `~1.9` by `@firebase/firestore`; the app
+  imports only `firebase/app` and `firebase/auth`, so it isn't bundled),
+  `glob` / `minimatch` 9 (jest, workbox-build, graphql-config),
+  `esbuild` 0.27 (via `tsx`, low).
 - List keys: no list renders keyed by position since 2026-10-21; keep
   it that way, as rows with state (edit forms, pending deletes) pick
   up another item's state when the list shifts (issues 12, 13).

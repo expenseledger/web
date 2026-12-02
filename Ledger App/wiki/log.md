@@ -449,3 +449,25 @@ on short mobile screens. Updated [[Sign In Screen]].
 ## [2026-11-08] update | Restore the original sign-in button color
 
 Restored the app's default primary button color. Updated [[Sign In Screen]].
+
+## [2026-11-11] update | Account currency editor
+
+Added currency selection to the account editor, with a matching balance
+symbol and currency-only patch support. Backend support is implemented
+in [API MR !1](https://gitlab.com/forestware/ledger-api-v3/-/merge_requests/1),
+which saves both the supplied amount and currency through `patchAccount`.
+The MR is open and awaits merging and deployment. The local mock also
+accepts currency changes and validates the selected currency's minor unit.
+Updated [[Account]], [[Settings Screens]], and [[index]].
+
+## [2026-12-02] update | Dependency security audit
+
+Ran `yarn npm audit --all --recursive`: 1 critical, ~100 high/moderate
+advisories. Bumped `vite` 8.4, `react-router` 8.5.3, `react-router-dom`
+7.18.7, `sass`, `eslint` 10.16, `jest-environment-jsdom`, `release-it`,
+`vercel` 68 and `@graphql-codegen/cli` 8; refreshed transitive deps
+with `yarn up -R`. Added same-major `resolutions` for exact versions the
+Vercel CLI pins (`tar`, `zod`, `js-yaml`, `minimatch`, `path-to-regexp`,
+`smol-toml`, `ajv`). Left: 0 critical, 7 high, 13 moderate, 6 low, all
+needing a major bump upstream. Tests and build pass; lint was already
+broken. Updated [[Known Issues]].

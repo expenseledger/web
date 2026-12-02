@@ -393,7 +393,6 @@ export function createMockV3(sdl: string): MockV3 {
             const cleaned = name != null ? cleanName(accounts, name, id) : row.name;
 
             if (balance != null) {
-                requireCurrency(row.balance.currency, balance);
                 requireMinorUnit(balance);
             }
 

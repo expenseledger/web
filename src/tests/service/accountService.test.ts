@@ -75,7 +75,7 @@ describe("accountService", () => {
             expect(result.account.balance).toBe(1000);
         });
 
-        it("returns the error code of a balance in another currency", async () => {
+        it("saves the balance and currency when correcting to another currency", async () => {
             const { account } = await createAccount({ name: "Cash", currency: "THB" });
 
             const result = await patchAccount({
@@ -83,7 +83,9 @@ describe("accountService", () => {
                 balance: { amount: 1, currency: "USD" },
             });
 
-            expect(result).toEqual({ account: null, errorCode: "CURRENCY_MISMATCH" });
+            const updated = { ...account, balance: 1, currency: "USD" };
+            expect(result.account).toEqual(updated);
+            expect((await getAccount({ id: account.id })).account).toEqual(updated);
         });
     });
 

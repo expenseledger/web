@@ -315,13 +315,20 @@ describe("mock API v3", () => {
             })
         ).toBe("NAME_TAKEN");
         expect(
-            await errorCode(
+            await ok(
                 `mutation ($id: ID!) {
-                    patchAccount(id: $id, balance: { amount: 5, currency: EUR }) { id }
+                    patchAccount(id: $id, balance: { amount: 5, currency: EUR }) {
+                        balance { amount currency }
+                    }
                 }`,
                 { id: cash }
             )
-        ).toBe("CURRENCY_MISMATCH");
+        ).toEqual({ patchAccount: { balance: { amount: 5, currency: "EUR" } } });
+        expect(
+            await ok(`query ($id: ID!) { account(id: $id) { balance { amount currency } } }`, {
+                id: cash,
+            })
+        ).toEqual({ account: { balance: { amount: 5, currency: "EUR" } } });
     });
 
     it("rewrites transfers with the remaining account when deleting an account", async () => {

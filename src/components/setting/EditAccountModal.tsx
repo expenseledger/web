@@ -1,26 +1,28 @@
 import React from "react";
 import { toNumber } from "../../common/utils";
-import { currencySymbols } from "../../service/constants";
+import { allCurrencies, Currency, currencySymbols } from "../../service/constants";
 import Account from "../../service/model/Account";
+import Dropdown from "../bases/Dropdown";
 import Modal from "../bases/Modal";
 import TextBox from "../bases/TextBox";
 import { Box, Grid, Text } from "@radix-ui/themes";
 
 interface EditAccountModalProps {
     account: Account;
-    onSave: (name: string, balance: number) => Promise<void>;
+    onSave: (name: string, balance: number, currency: Currency) => Promise<void>;
     triggerer: React.ReactElement;
 }
 
-/** Edits an account's name and sets its balance directly (no transaction). */
+/** Edits an account's name, currency and balance directly (no transaction). */
 const EditAccountModal: React.FC<EditAccountModalProps> = (props) => {
     const [name, setName] = React.useState(props.account.name);
     const [balance, setBalance] = React.useState(props.account.balance.toString());
+    const [currency, setCurrency] = React.useState(props.account.currency);
 
     return (
         <Modal
             title="Edit Account"
-            onConfirmHandler={() => props.onSave(name, toNumber(balance))}
+            onConfirmHandler={() => props.onSave(name, toNumber(balance), currency)}
             cancelBtnTxt="Cancel"
             cancelBtnType="default"
             confirmBtnTxt="Save"
@@ -39,6 +41,17 @@ const EditAccountModal: React.FC<EditAccountModalProps> = (props) => {
                     />
                 </Box>
                 <Box>
+                    <Text>Currency</Text>
+                </Box>
+                <Box gridColumn="2 / span 2">
+                    <Dropdown
+                        ariaLabel="Currency"
+                        options={allCurrencies}
+                        defaultValue={currency}
+                        updateSelectedValue={(value) => setCurrency(value as Currency)}
+                    />
+                </Box>
+                <Box>
                     <Text>Balance</Text>
                 </Box>
                 <Box gridColumn="2 / span 2">
@@ -46,7 +59,7 @@ const EditAccountModal: React.FC<EditAccountModalProps> = (props) => {
                         name="account-balance"
                         ariaLabel="Balance"
                         type="number"
-                        addOn={{ text: currencySymbols[props.account.currency], position: "front" }}
+                        addOn={{ text: currencySymbols[currency], position: "front" }}
                         updateValue={setBalance}
                         value={balance}
                     />

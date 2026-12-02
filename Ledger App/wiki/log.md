@@ -449,3 +449,13 @@ on short mobile screens. Updated [[Sign In Screen]].
 ## [2026-11-08] update | Restore the original sign-in button color
 
 Restored the app's default primary button color. Updated [[Sign In Screen]].
+
+## [2026-11-11] update | Account currency editor
+
+Added currency selection to the account editor, with a matching balance
+symbol and currency-only patch support. Backend support is implemented
+in [API MR !1](https://gitlab.com/forestware/ledger-api-v3/-/merge_requests/1),
+which saves both the supplied amount and currency through `patchAccount`.
+The MR is open and awaits merging and deployment. The local mock also
+accepts currency changes and validates the selected currency's minor unit.
+Updated [[Account]], [[Settings Screens]], and [[index]].

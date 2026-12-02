@@ -5,7 +5,7 @@ import Toast from "../../components/bases/Toast";
 import { accountsState } from "../../common/shareState";
 import { createAccount, getAllAccount } from "../../service/accountService";
 import { renderWithProviders } from "../bases/testUtils";
-import { resetMockV3 } from "../mock/mockClient";
+import { mockClient, resetMockV3 } from "../mock/mockClient";
 
 jest.mock("../../lib/apollo", () => ({
     __esModule: true,
@@ -40,7 +40,51 @@ async function renderWithAccounts(...names: string[]) {
 
 describe("AccountSetting", () => {
     beforeEach(async () => {
+        jest.restoreAllMocks();
         await resetMockV3();
+    });
+
+    it("sends a currency-only edit and refreshes the editor from the response", async () => {
+        const store = await renderWithAccounts("Cash");
+        const account = store.get(accountsState)[0];
+        const mutate = jest.spyOn(mockClient, "mutate");
+
+        fireEvent.click(screen.getByLabelText("Edit Cash"));
+        expect(screen.getByRole("combobox", { name: "Currency" })).toHaveTextContent("THB");
+        fireEvent.click(screen.getByRole("combobox", { name: "Currency" }));
+        fireEvent.click(screen.getByRole("option", { name: "USD" }));
+        expect(screen.getByText("$")).toBeInTheDocument();
+        expect(mutate).not.toHaveBeenCalled();
+        fireEvent.click(screen.getByRole("button", { name: "Save" }));
+
+        await waitFor(() => expect(store.get(accountsState)[0].currency).toBe("USD"));
+        expect((await getAllAccount()).accounts[0].currency).toBe("USD");
+        expect(mutate).toHaveBeenCalledWith(
+            expect.objectContaining({
+                variables: {
+                    id: account.id,
+                    name: undefined,
+                    balance: { amount: 0, currency: "USD" },
+                },
+            })
+        );
+        fireEvent.click(screen.getByLabelText("Edit Cash"));
+        expect(screen.getByRole("combobox", { name: "Currency" })).toHaveTextContent("USD");
+    });
+
+    it("keeps the saved currency when saving a currency change fails", async () => {
+        const store = await renderWithAccounts("Cash");
+        jest.spyOn(mockClient, "mutate").mockRejectedValueOnce(new Error("network"));
+
+        fireEvent.click(screen.getByLabelText("Edit Cash"));
+        fireEvent.click(screen.getByRole("combobox", { name: "Currency" }));
+        fireEvent.click(screen.getByRole("option", { name: "USD" }));
+        fireEvent.click(screen.getByRole("button", { name: "Save" }));
+
+        await waitFor(() =>
+            expect(screen.getByText("Edit account failed")).toBeInTheDocument()
+        );
+        expect(store.get(accountsState)[0].currency).toBe("THB");
     });
 
     it("renames an account and sets its balance", async () => {

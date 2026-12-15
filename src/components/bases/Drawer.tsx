@@ -8,7 +8,7 @@ const zIndex = 1000;
 const PanelContainer = styled(motion.div)`
     box-sizing: border-box;
     z-index: ${zIndex};
-    bottom: 94px;
+    bottom: calc(94px + env(safe-area-inset-bottom, 0px));
     position: fixed;
     overflow-y: auto;
     overflow-x: hidden;

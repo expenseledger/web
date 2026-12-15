@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import Layout from "./Layout";
 import SignIn from "./signIn/SignIn";
@@ -16,8 +16,18 @@ const AccountSetting = React.lazy(() => import("./setting/AccountSetting"));
 const PageSetting = React.lazy(() => import("./setting/PageSetting"));
 const Report = React.lazy(() => import("./report/Report"));
 
+// Radix Themes' page background (--color-background) in each appearance.
+const themeColor = { light: "#ffffff", dark: "#111113" };
+
 const App: React.FC = () => {
     const [setting] = useAtom(pageSettingState);
+
+    // Colours the browser/status bar to match the in-app theme.
+    useEffect(() => {
+        document
+            .querySelector('meta[name="theme-color"]')
+            ?.setAttribute("content", setting.isDarkTheme ? themeColor.dark : themeColor.light);
+    }, [setting.isDarkTheme]);
 
     return (
         <Theme accentColor={color.primary} appearance={setting.isDarkTheme ? "dark" : "light"}>

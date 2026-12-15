@@ -449,3 +449,13 @@ on short mobile screens. Updated [[Sign In Screen]].
 ## [2026-11-08] update | Restore the original sign-in button color
 
 Restored the app's default primary button color. Updated [[Sign In Screen]].
+
+## [2026-12-15] fix | Show an error when the initial load fails
+
+The loading screen hides failure toasts: `Layout` mounts `<Toast>` only
+after `getUserData` succeeds. Fixed by mounting `<Toast>` once in
+`App`, so error toasts show over any loading screen (the user preferred
+this to a dedicated error screen or a retry button). Test in
+`src/tests/Layout.test.tsx`. Updated [[Notifications]],
+[[Routing and Layout]].
+Updated [[Known Issues]] #11.

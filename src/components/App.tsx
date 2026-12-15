@@ -7,6 +7,7 @@ import { Theme } from "@radix-ui/themes";
 import { color } from "../common/constants";
 import { useAtom } from "jotai";
 import { pageSettingState } from "../common/shareState";
+import Toast from "./bases/Toast";
 
 const TransactionList = React.lazy(() => import("./transactionList/TransactionList"));
 const More = React.lazy(() => import("./More"));
@@ -37,6 +38,7 @@ const App: React.FC = () => {
                     </Route>
                 </Routes>
             </Router>
+            <Toast position="top-right" />
         </Theme>
     );
 };

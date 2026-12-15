@@ -7,7 +7,6 @@ import { log } from "../common/utils";
 import { auth } from "../lib/firebase";
 import { getUserData } from "../service/userService";
 import Loading from "./bases/Loading";
-import Toast from "./bases/Toast";
 import { useSignIn } from "./hoc/WithAuthProtection";
 import Menu from "./menu/Menu";
 import { Box, Container, Heading } from "@radix-ui/themes";
@@ -67,7 +66,10 @@ const Layout: React.FC = () => {
                 setIsLoading(false);
             })
             .catch((err) => {
-                addNotification("Please try restarting the app.", "danger");
+                addNotification(
+                    "Couldn’t load your data. Please try restarting the app.",
+                    "danger"
+                );
                 log("getUserData failed", err);
             });
     }, [isSignIn, isSignInLoading, redirectToSignIn, setAccounts, setCategories]);
@@ -111,7 +113,6 @@ const Layout: React.FC = () => {
                 signOutFunc={() => auth.signOut()}
                 version={pj.version}
             />
-            <Toast position="top-right" />
         </>
     );
 };

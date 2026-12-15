@@ -2,7 +2,7 @@
 type: concept
 tags: [architecture, routing]
 sources: [src/index.tsx, src/components/App.tsx, src/components/Layout.tsx, src/components/AnimatedPage.tsx]
-updated: 2026-09-25
+updated: 2026-12-15
 ---
 
 # Routing and Layout
@@ -32,11 +32,13 @@ All routes except `/signIn` are children of `Layout`.
 2. Once signed in, calls `withRetry(getUserData)` — the `currentUser`
    mutation that returns the owner's accounts and categories sorted by name
    — and stores them in `accountsState` / `categoriesState`. Shows
-   `<Loading/>` until done. On failure: toast "Please try restarting the
-   app."
+   `<Loading/>` until done. On failure: toast "Couldn’t load your data.
+   Please try restarting the app." (shown over the loading bar, since
+   `<Toast>` lives in `App`).
 3. Renders header title (click → `/` with `backToHomeParam` state), an
    `<Outlet>` inside `Suspense` + `AnimatePresence` keyed by pathname, the
-   [[Bottom Menu]], and the `<Toast>` host ([[Notifications]]).
+   and the [[Bottom Menu]]. The `<Toast>` host is in `App`, not here
+   ([[Notifications]]).
 
 ## Back-to-home account memory
 

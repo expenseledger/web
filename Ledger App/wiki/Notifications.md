@@ -2,7 +2,7 @@
 type: concept
 tags: [ui, feedback]
 sources: [src/service/helper/notificationHelper.ts, src/components/bases/Toast.tsx, src/components/bases/Notification.tsx]
-updated: 2026-10-19
+updated: 2026-12-15
 ---
 
 # Notifications
@@ -11,7 +11,10 @@ User feedback is toast-only.
 
 - `useNotification().addNotification(message, type)` appends
   `{ id: uuid, text, type }` to `toastState` ([[State Management]]).
-- `Toast` (mounted once in `Layout`, top-right) renders the queue.
+- `Toast` (mounted once in `App`, top-right, outside the routes)
+  renders the queue, so toasts also show on loading screens and
+  `/signIn`. Before 2026-12-15 it lived in `Layout` and toasts raised
+  while loading were never seen.
 - Each `Notification` starts hiding after **3 s**, is removed 1 s later,
   or on ✕ click. Types: primary, info, success, link, warning, danger,
   none.

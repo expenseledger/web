@@ -32,14 +32,13 @@ All routes except `/signIn` are children of `Layout`.
 2. Once signed in, calls `withRetry(getUserData)` — the `currentUser`
    mutation that returns the owner's accounts and categories sorted by name
    — and stores them in `accountsState` / `categoriesState`. Shows
-   `<Loading/>` until done. On failure it replaces the loading bar with
-   `LoadError` (`components/bases/LoadError.tsx`): the logo with a red
-   warning badge, "Couldn’t load your data" and "Please try restarting the
-   app.", sized for a 375 px-wide phone (a toast
-   would not show: `<Toast>` mounts only after loading).
+   `<Loading/>` until done. On failure: toast "Couldn’t load your data.
+   Please try restarting the app." (shown over the loading bar, since
+   `<Toast>` lives in `App`).
 3. Renders header title (click → `/` with `backToHomeParam` state), an
    `<Outlet>` inside `Suspense` + `AnimatePresence` keyed by pathname, the
-   [[Bottom Menu]], and the `<Toast>` host ([[Notifications]]).
+   and the [[Bottom Menu]]. The `<Toast>` host is in `App`, not here
+   ([[Notifications]]).
 
 ## Back-to-home account memory
 

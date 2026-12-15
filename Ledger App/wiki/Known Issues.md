@@ -45,9 +45,8 @@ Remove an entry once fixed and note it in [[log]].
     because names are unique per owner.
 11. ~~**Stuck on "Loading…" when the API is unreachable**~~ — fixed
     2026-12-15: `Layout` mounted `<Toast>` only after loading, so the
-    failure toast was never shown. A failed `getUserData` now replaces
-    the loading bar with `LoadError`: the logo with a warning badge,
-    "Couldn’t load your data" and "Please try restarting the app."
+    failure toast was never shown. `<Toast>` now mounts once in `App`,
+    so error toasts show over every loading screen.
 12. ~~**Edit form shows another transaction's values**~~ — fixed
     2026-10-21: rows were keyed by index and `UpdateTransactionModal`
     seeds its state once, so after a delete a row's edit form kept the

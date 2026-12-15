@@ -3,7 +3,6 @@
     "testEnvironment": "jsdom",
     "transformIgnorePatterns": ["node_modules/(?!jotai/)"],
     "moduleNameMapper": {
-        "\\.(scss|css)$": "<rootDir>/src/tests/__mocks__/styleMock.js",
-        "\\.svg$": "<rootDir>/src/tests/__mocks__/fileMock.js"
+        "\\.(scss|css)$": "<rootDir>/src/tests/__mocks__/styleMock.js"
     }
 }

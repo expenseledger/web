@@ -6,9 +6,7 @@ import { accountsState, categoriesState, totalBalancesByCurrencyState } from "..
 import { log } from "../common/utils";
 import { auth } from "../lib/firebase";
 import { getUserData } from "../service/userService";
-import LoadError from "./bases/LoadError";
 import Loading from "./bases/Loading";
-import Toast from "./bases/Toast";
 import { useSignIn } from "./hoc/WithAuthProtection";
 import Menu from "./menu/Menu";
 import { Box, Container, Heading } from "@radix-ui/themes";
@@ -16,6 +14,7 @@ import { color } from "../common/constants";
 import { useAtom, useAtomValue } from "jotai";
 import { AnimatePresence } from "motion/react";
 import withRetry from "../service/helper/retryHelper";
+import { useNotification } from "../service/helper/notificationHelper";
 
 const Header = styled.div`
     padding-top: 12px;
@@ -44,11 +43,11 @@ const Layout: React.FC = () => {
     const [, setCategories] = useAtom(categoriesState);
     const totalBalances = useAtomValue(totalBalancesByCurrencyState);
     const [isLoading, setIsLoading] = React.useState(true);
-    const [isLoadFailed, setIsLoadFailed] = React.useState(false);
     const [isSignIn, redirectToSignIn, isSignInLoading] = useSignIn();
     const navigate = useNavigate();
     const location = useLocation();
     const [backToHomeParam, setBackToHomeParam] = React.useState<BackToHomeParam>(null);
+    const { addNotification } = useNotification();
 
     React.useEffect(() => {
         if (!isSignInLoading && !isSignIn) {
@@ -67,14 +66,13 @@ const Layout: React.FC = () => {
                 setIsLoading(false);
             })
             .catch((err) => {
-                setIsLoadFailed(true);
+                addNotification(
+                    "Couldn’t load your data. Please try restarting the app.",
+                    "danger"
+                );
                 log("getUserData failed", err);
             });
     }, [isSignIn, isSignInLoading, redirectToSignIn, setAccounts, setCategories]);
-
-    if (isLoadFailed) {
-        return <LoadError />;
-    }
 
     return isLoading ? (
         <Loading />
@@ -115,7 +113,6 @@ const Layout: React.FC = () => {
                 signOutFunc={() => auth.signOut()}
                 version={pj.version}
             />
-            <Toast position="top-right" />
         </>
     );
 };

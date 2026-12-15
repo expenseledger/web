@@ -1,6 +1,7 @@
 import { screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Layout from "../components/Layout";
+import Toast from "../components/bases/Toast";
 import { getUserData } from "../service/userService";
 import { renderWithProviders } from "./bases/testUtils";
 
@@ -31,17 +32,20 @@ jest.mock("../common/utils", () => ({
 }));
 
 describe("Layout", () => {
-    it("tells the user to restart the app when loading their data fails", async () => {
+    it("shows an error toast during loading when loading their data fails", async () => {
         (getUserData as jest.Mock).mockRejectedValue(new Error("Failed to fetch"));
 
         renderWithProviders(
-            <MemoryRouter>
-                <Layout />
-            </MemoryRouter>
+            <>
+                <MemoryRouter>
+                    <Layout />
+                </MemoryRouter>
+                <Toast position="top-right" />
+            </>
         );
 
-        expect(await screen.findByRole("alert")).toHaveTextContent(
-            "Please try restarting the app."
-        );
+        expect(
+            await screen.findByText("Couldn’t load your data. Please try restarting the app.")
+        ).toBeInTheDocument();
     });
 });

@@ -11,7 +11,7 @@ updated: 2026-12-16
 |---|---|
 | UI | React 19, TypeScript, React Compiler (babel plugin) |
 | Build | Vite 8 (+ rolldown babel plugin), output `build/`, dev port 3000 |
-| PWA | `vite-plugin-pwa` (autoUpdate, standalone), `vite-plugin-svgr` |
+| PWA | `vite-plugin-pwa` (autoUpdate, standalone) — see [[PWA]]; `vite-plugin-svgr` |
 | Components | `@radix-ui/themes` (+ icons, toggle-group) — see [[Base Components]] |
 | Styling | styled-components 6, SCSS (`src/index.scss`), `src/styles.css` |
 | Animation | `motion` (page/menu transitions), `@react-spring/web` (card balances) |

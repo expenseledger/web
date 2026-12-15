@@ -15,7 +15,7 @@ const ToastContainer = styled.div`
     ${(props) => {
         switch ((props as unknown as ToastProps).position) {
             case "top-right":
-                return `top: 10px; right: 10px;`;
+                return `top: calc(10px + env(safe-area-inset-top, 0px)); right: calc(10px + env(safe-area-inset-right, 0px));`;
             case "top-left":
                 return `top: 10px; left: 10px;`;
             case "bottom-right":

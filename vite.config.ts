@@ -114,19 +114,20 @@ export default defineConfig(({ mode }) => ({
                         sizes: "64x64 32x32 24x24 16x16",
                         type: "image/x-icon",
                     },
-                    {
-                        src: "maskable_icon_x192.png",
-                        sizes: "192x192",
-                        type: "image/png",
-                        purpose: "any maskable",
-                    },
-                    {
-                        src: "maskable_icon_x512.png",
-                        sizes: "512x512",
-                        type: "image/png",
-                        purpose: "any maskable",
-                    },
+                    // The icons have a safe-zone margin and a white background,
+                    // so they work both as plain and as masked icons. They are
+                    // listed once per purpose because "any maskable" is discouraged.
+                    ...[192, 512].flatMap((size) =>
+                        (["any", "maskable"] as const).map((purpose) => ({
+                            src: `maskable_icon_x${size}.png`,
+                            sizes: `${size}x${size}`,
+                            type: "image/png",
+                            purpose,
+                        }))
+                    ),
                 ],
+                id: "/",
+                scope: "/",
                 start_url: "/",
                 display: "standalone",
             },

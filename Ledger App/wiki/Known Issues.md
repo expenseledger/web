@@ -2,7 +2,7 @@
 type: synthesis
 tags: [bugs, tech-debt]
 sources: [src/]
-updated: 2026-10-24
+updated: 2026-12-15
 ---
 
 # Known Issues
@@ -43,9 +43,11 @@ Remove an entry once fixed and note it in [[log]].
 10. **Balance matching by name** — Home/More expense & income patch
     `accountsState` by account *name* (transfer uses id). Works only
     because names are unique per owner.
-11. **Stuck on "Loading…" when the API is unreachable** — seen
-    2026-10-21: `getUserData` failed with `Failed to fetch` and the
-    app never left the loading screen or showed an error.
+11. ~~**Stuck on "Loading…" when the API is unreachable**~~ — fixed
+    2026-12-15: `Layout` mounted `<Toast>` only after loading, so the
+    failure toast was never shown. A failed `getUserData` now replaces
+    the loading bar with `LoadError`: the logo with a warning badge,
+    "Couldn’t load your data" and "Please try restarting the app."
 12. ~~**Edit form shows another transaction's values**~~ — fixed
     2026-10-21: rows were keyed by index and `UpdateTransactionModal`
     seeds its state once, so after a delete a row's edit form kept the

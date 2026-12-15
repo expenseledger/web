@@ -449,3 +449,13 @@ on short mobile screens. Updated [[Sign In Screen]].
 ## [2026-11-08] update | Restore the original sign-in button color
 
 Restored the app's default primary button color. Updated [[Sign In Screen]].
+
+## [2026-12-15] fix | Show an error when the initial load fails
+
+The loading screen hides failure toasts: `Layout` mounts `<Toast>` only
+after `getUserData` succeeds. Fixed: a failed load now shows
+`LoadError` (logo with a warning badge, heading, "Please try restarting
+the app.") in place of the loading bar. No retry button and minimal
+text, by the user's choice; checked at iPhone 13 mini size (375×812).
+Test in `src/tests/Layout.test.tsx`; Jest now stubs `.svg` imports.
+Updated [[Known Issues]] #11.

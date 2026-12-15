@@ -459,3 +459,12 @@ this to a dedicated error screen or a retry button). Test in
 `src/tests/Layout.test.tsx`. Updated [[Notifications]],
 [[Routing and Layout]].
 Updated [[Known Issues]] #11.
+
+## [2026-12-15] update | PWA quick fixes
+
+Removed `public/manifest.json` (it shadowed the plugin's manifest), split
+icon purposes, added `id`/`scope` and a 180px `apple-touch-icon`, made
+`theme-color` follow dark mode, and added `viewport-fit=cover` with
+safe-area offsets for the drawer and toast. Remaining work filed as
+GitHub issue #136. Created [[PWA]]; updated [[index]], [[Tech Stack]],
+[[Known Issues]] (broken `yarn lint`).

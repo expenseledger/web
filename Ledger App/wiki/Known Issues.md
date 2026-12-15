@@ -104,6 +104,8 @@ Found in `expense-ledger-api` on 2026-09-25 ([[API v2 Backend]]).
   `transations`, toast text "sucess"/"succes".
 - `toNumber` removes only the first comma.
 - `AccountSetting` isn't wrapped in `AnimatedPage`.
+- `yarn lint` fails: `eslint.config.js` imports `@eslint/js`, which
+  isn't installed (seen 2026-12-15, also on a clean tree).
 - README "Tables" / "Batch update (timer)" sections are outdated.
 - List keys: no list renders keyed by position since 2026-10-21; keep
   it that way, as rows with state (edit forms, pending deletes) pick

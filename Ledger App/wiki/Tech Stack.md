@@ -2,7 +2,7 @@
 type: concept
 tags: [architecture, tooling]
 sources: [package.json, eslint.config.js, vite.config.ts, babel.config.json, jest.config.json]
-updated: 2026-11-08
+updated: 2026-12-15
 ---
 
 # Tech Stack
@@ -11,7 +11,7 @@ updated: 2026-11-08
 |---|---|
 | UI | React 19, TypeScript, React Compiler (babel plugin) |
 | Build | Vite 8 (+ rolldown babel plugin), output `build/`, dev port 3000 |
-| PWA | `vite-plugin-pwa` (autoUpdate, standalone), `vite-plugin-svgr` |
+| PWA | `vite-plugin-pwa` (autoUpdate, standalone) — see [[PWA]]; `vite-plugin-svgr` |
 | Components | `@radix-ui/themes` (+ icons, toggle-group) — see [[Base Components]] |
 | Styling | styled-components 6, SCSS (`src/index.scss`), `src/styles.css` |
 | Animation | `motion` (page/menu transitions), `@react-spring/web` (card balances) |

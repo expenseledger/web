@@ -116,3 +116,10 @@ dev-dist/
 Ledger App/.obsidian/workspace*.json
 Ledger App/.obsidian/cache
 Ledger App/.trash/
+
+# UI check screenshots (scripts/ui-check.mjs)
+/.ui-check
+
+# Test lock for bug fixes (.claude/hooks/protect-paths.mjs)
+/.claude/tests-locked
+/.claude/settings.local.json

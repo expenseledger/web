@@ -29,6 +29,7 @@ setup.
 | Hook | Script | Does |
 |---|---|---|
 | PreToolUse on Edit/MultiEdit/Write/NotebookEdit | `.claude/hooks/protect-paths.mjs` | Blocks (exit 2, with the reason) edits to `src/service/model/gql/`, `yarn.lock`, `.yarn/releases/` and `.env*` other than `.sample.env`. While `.claude/tests-locked` exists (or `CLAUDE_LOCK_TESTS=1`), it also blocks `src/tests/` and `*.test.*` |
+| PreToolUse on Read/Grep/Bash | `.claude/hooks/block-env-read.mjs` | Blocks reading `.env` and `.env.*` (Read path, Grep path or glob, or a shell command that names one). `.sample.env`, `.envrc`, `process.env` and `import.meta.env` stay allowed. Added at the user's request, 2026-12-16 |
 | PostToolUse on Edit/MultiEdit/Write | `.claude/hooks/format-and-lint.mjs` | Runs Prettier on the file, then `eslint --fix` for `src/` files. Remaining errors go back to Claude (about 1s per file) |
 
 - The hooks are written in Node, not shell + jq, so they work on any
@@ -37,6 +38,19 @@ setup.
   add` changing `yarn.lock`) still go through; that is intended.
 - They are advisory guardrails, not enforcement. CI (lint, build, test)
   is the check that counts, and only once `main` is protected.
+- `settings.json` also has `permissions.deny` for
+  `Read(./.env)`, `Read(./.env.*)`, `Read(**/.env)` and `Read(**/.env.*)`.
+  These cover the Read, Grep and Glob tools; the hook adds the Bash
+  layer.
+- The Bash check matches the command's text, so it has false positives
+  and gaps:
+  - Any command that names an env file is blocked, including heredocs
+    and commit messages. Use the Edit tool or `git commit -F`.
+  - An indirect read still gets through, e.g. a script that loads the
+    file itself. `yarn start` loading it through Vite is fine, because
+    Claude never sees the values.
+  - For a hard guarantee, also deny the path in sandbox or managed
+    settings.
 - `settings.json` also pre-allows read-only and check commands (`yarn
   lint/test/jest/compile/build/ui-check`, `git status/diff/log`).
   Personal overrides go in `.claude/settings.local.json`, which is

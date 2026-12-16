@@ -64,6 +64,11 @@ it with the change. If the work departs from the plan, update the plan.
   `resetMockV3()` in `beforeEach`.
 - Prettier: 4 spaces, double quotes, width 100. A hook formats every file
   you edit.
+- Never read env files (`.env`, `.env.*`): deny rules and a hook block
+  it. `.sample.env` lists the variable names; ask the user for values.
+  The hook blocks any shell command whose text names such a file,
+  including heredocs and `git commit -m` messages. Edit files with the
+  Edit tool, write "env file" in commands, or use `git commit -F`.
 - PR descriptions use `## Problem` / `## Summary`. Say how the change
   was verified.
 

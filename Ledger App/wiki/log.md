@@ -494,3 +494,13 @@ Built the Build and Test stages from [[AI-Native SDLC Gap Analysis]].
 Pages: [[Claude Code Setup]] (new), [[Build and Test]], [[Tech Stack]],
 [[CI and Deployment]], [[Environment Variables]],
 [[AI-Native SDLC Gap Analysis]], `index.md`, `../CLAUDE.md`.
+
+## [2026-12-16] update | Block reading env files
+
+The user asked that Claude never read `.env`; `.sample.env` stays
+readable. Added `permissions.deny` Read rules and the
+`block-env-read.mjs` PreToolUse hook (Read, Grep, Bash). Tested with 25
+cases and live in-session: Read was refused by the deny rule and `cat`
+by the hook, while `.sample.env` still reads. Side effect: Bash commands
+whose text names an env file (heredocs, `commit -m`) are blocked too.
+Updated [[Claude Code Setup]] and `../CLAUDE.md`.

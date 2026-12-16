@@ -1,7 +1,7 @@
 ---
 type: meta
 tags: [index]
-updated: 2026-11-08
+updated: 2026-12-16
 ---
 
 # Index
@@ -16,6 +16,7 @@ Schema/conventions: `../CLAUDE.md`.
 - [[Open Questions]] — unknowns needing backend sources or answers.
 - [[API v3 Migration]] — v2→v3 breaking changes, screen impact, gaps.
 - [[PR Split]] — PR #131 holds only the v3 migration; other branches.
+- [[AI-Native SDLC Gap Analysis]] — what's missing for the intent→spec→plan→review→eval loop; ordered roadmap.
 - [[API Path Conventions]] — protocols and versions on one host; why no `/graphql`.
 
 ## Architecture (concept)

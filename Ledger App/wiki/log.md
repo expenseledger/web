@@ -459,3 +459,12 @@ this to a dedicated error screen or a retry button). Test in
 `src/tests/Layout.test.tsx`. Updated [[Notifications]],
 [[Routing and Layout]].
 Updated [[Known Issues]] #11.
+
+## [2026-12-16] query | AI-native SDLC gap analysis
+
+Compared the repo with Anthropic's AI-native SDLC playbook. Main gaps:
+`main` is not protected, there is no `.claude/` config (hooks, skills,
+agents, commands), no intent/spec/plan artifacts, no `REVIEW.md` or AI
+PR review, no evals, lint is not in CI, and there is no telemetry. Also
+found that `.github/copilot-instructions.md` still describes Postgraphile
+and API v2. Added [[AI-Native SDLC Gap Analysis]] and updated `index.md`.

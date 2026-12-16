@@ -459,3 +459,64 @@ this to a dedicated error screen or a retry button). Test in
 `src/tests/Layout.test.tsx`. Updated [[Notifications]],
 [[Routing and Layout]].
 Updated [[Known Issues]] #11.
+
+## [2026-12-16] query | AI-native SDLC gap analysis
+
+Compared the repo with Anthropic's AI-native SDLC playbook. Main gaps:
+`main` is not protected, there is no `.claude/` config (hooks, skills,
+agents, commands), no intent/spec/plan artifacts, no `REVIEW.md` or AI
+PR review, no evals, lint is not in CI, and there is no telemetry. Also
+found that `.github/copilot-instructions.md` still describes Postgraphile
+and API v2. Added [[AI-Native SDLC Gap Analysis]] and updated `index.md`.
+
+## [2026-12-16] update | AI-native Build and Test
+
+Built the Build and Test stages from [[AI-Native SDLC Gap Analysis]].
+- `yarn lint` had been crashing; CI didn't run it, so nobody noticed.
+  Three causes, all fixed (details in [[Tech Stack]]): missing
+  `@eslint/js` and `@eslint/eslintrc`, typescript-eslint refusing TS 7
+  (fixed with the `typescript-6` alias and the `eslint-typescript6.cjs`
+  shim), and ESLint 10 vs eslint-plugin-react (fixed with
+  `fixupConfigRules`).
+- Fixed the 11 errors that had built up while lint was broken (Prettier,
+  unused imports). Lint now ignores the generated `gql/` folder and runs
+  in `pull_request.yml`.
+- Mock sign-in (`VITE_MOCK_AUTH`, `src/mock/mockAuth.ts`) and
+  `yarn ui-check` (Playwright screenshots on the mock API).
+- New root `CLAUDE.md` sections, `.claude/` hooks, `verifier` agent,
+  `fix-bug` and `api-v3-service` skills, and `changes/README.md`. The
+  Copilot file now only points to `CLAUDE.md`.
+- Fixed contradictions:
+  - `Ledger App/CLAUDE.md` said the app runs on v2; it runs on v3.
+  - [[Tech Stack]] described the unpushed `chore/tooling` lint setup and
+    graphql 16.
+  - [[Build and Test]] said there were no screen tests.
+Pages: [[Claude Code Setup]] (new), [[Build and Test]], [[Tech Stack]],
+[[CI and Deployment]], [[Environment Variables]],
+[[AI-Native SDLC Gap Analysis]], `index.md`, `../CLAUDE.md`.
+
+## [2026-12-16] update | Block reading env files
+
+The user asked that Claude never read `.env`; `.sample.env` stays
+readable. Added `permissions.deny` Read rules and the
+`block-env-read.mjs` PreToolUse hook (Read, Grep, Bash). Tested with 25
+cases and live in-session: Read was refused by the deny rule and `cat`
+by the hook, while `.sample.env` still reads. Side effect: Bash commands
+whose text names an env file (heredocs, `commit -m`) are blocked too.
+Updated [[Claude Code Setup]] and `../CLAUDE.md`.
+
+## [2026-12-16] update | Env-file hook blocks reads, not mentions
+
+The first version matched text, so it blocked commit messages and
+heredocs that only mentioned `.env`. The user asked that it only stop
+reads. `block-env-read.mjs` now parses the command and blocks an env
+file only when it is read:
+- as a file argument, an input redirect or a glob match;
+- in interpreter code;
+- by a recursive grep/rg over a folder that holds one.
+The Grep tool is blocked only for env files that are not git-ignored.
+Added 72 tests (`yarn test:hooks`, now in CI), and set Jest `roots` to
+`src/`. Checked live: commit `-m` and `echo` mentions pass, `grep X .env`
+and `grep -r` over the repo are blocked, and the Read tool is denied.
+Updated [[Claude Code Setup]], [[Build and Test]], [[CI and Deployment]]
+and `../CLAUDE.md`.

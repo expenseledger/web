@@ -7,14 +7,7 @@ interface Props {
 }
 
 type MessageBoxType =
-    | "default"
-    | "dark"
-    | "primary"
-    | "link"
-    | "info"
-    | "success"
-    | "warning"
-    | "danger";
+    "default" | "dark" | "primary" | "link" | "info" | "success" | "warning" | "danger";
 
 type MessageBoxProps = React.PropsWithChildren<Props>;
 

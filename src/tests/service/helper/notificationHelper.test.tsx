@@ -1,10 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { createStore, Provider } from "jotai";
 import { toastState } from "../../../common/shareState";
-import {
-    mapNotificationProps,
-    useNotification,
-} from "../../../service/helper/notificationHelper";
+import { mapNotificationProps, useNotification } from "../../../service/helper/notificationHelper";
 
 jest.mock("uuid", () => ({
     v4: jest.fn(() => "generated-uuid"),

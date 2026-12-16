@@ -13,6 +13,7 @@ updated: 2026-12-16
 | Dev without a backend | `yarn start` with `VITE_SERVER_URL=/mock/graphql`: the v3 mock, seeded with Cash and Bank (from `initializeUser`) and Euro, in memory until restart |
 | …and without Firebase | add `VITE_MOCK_AUTH=true`: app code gets a signed-in mock user (see "Mock sign-in" below) |
 | UI check | `yarn ui-check [routes…]` (see "UI check" below) |
+| Claude Code hook tests | `yarn test:hooks` (`node --test`; Jest's `roots` is `src/` so `yarn test` skips them) — [[Claude Code Setup]] |
 | Type-check | `yarn compile` |
 | Prod build (`tsc && vite build` → `build/`) | `yarn build` |
 | Preview build | `yarn preview` |

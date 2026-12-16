@@ -504,3 +504,19 @@ cases and live in-session: Read was refused by the deny rule and `cat`
 by the hook, while `.sample.env` still reads. Side effect: Bash commands
 whose text names an env file (heredocs, `commit -m`) are blocked too.
 Updated [[Claude Code Setup]] and `../CLAUDE.md`.
+
+## [2026-12-16] update | Env-file hook blocks reads, not mentions
+
+The first version matched text, so it blocked commit messages and
+heredocs that only mentioned `.env`. The user asked that it only stop
+reads. `block-env-read.mjs` now parses the command and blocks an env
+file only when it is read:
+- as a file argument, an input redirect or a glob match;
+- in interpreter code;
+- by a recursive grep/rg over a folder that holds one.
+The Grep tool is blocked only for env files that are not git-ignored.
+Added 72 tests (`yarn test:hooks`, now in CI), and set Jest `roots` to
+`src/`. Checked live: commit `-m` and `echo` mentions pass, `grep X .env`
+and `grep -r` over the repo are blocked, and the Read tool is denied.
+Updated [[Claude Code Setup]], [[Build and Test]], [[CI and Deployment]]
+and `../CLAUDE.md`.

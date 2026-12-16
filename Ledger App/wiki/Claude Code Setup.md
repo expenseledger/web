@@ -29,7 +29,7 @@ setup.
 | Hook | Script | Does |
 |---|---|---|
 | PreToolUse on Edit/MultiEdit/Write/NotebookEdit | `.claude/hooks/protect-paths.mjs` | Blocks (exit 2, with the reason) edits to `src/service/model/gql/`, `yarn.lock`, `.yarn/releases/` and `.env*` other than `.sample.env`. While `.claude/tests-locked` exists (or `CLAUDE_LOCK_TESTS=1`), it also blocks `src/tests/` and `*.test.*` |
-| PreToolUse on Read/Grep/Bash | `.claude/hooks/block-env-read.mjs` | Blocks reading `.env` and `.env.*` (Read path, Grep path or glob, or a shell command that names one). `.sample.env`, `.envrc`, `process.env` and `import.meta.env` stay allowed. Added at the user's request, 2026-12-16 |
+| PreToolUse on Read/Grep/Bash | `.claude/hooks/block-env-read.mjs` | Blocks reading `.env` and `.env.*` through Read, Grep, or a shell command that actually reads one (details below). `.sample.env`, `.envrc`, `process.env` and `import.meta.env` stay allowed. Added at the user's request, 2026-12-16 |
 | PostToolUse on Edit/MultiEdit/Write | `.claude/hooks/format-and-lint.mjs` | Runs Prettier on the file, then `eslint --fix` for `src/` files. Remaining errors go back to Claude (about 1s per file) |
 
 - The hooks are written in Node, not shell + jq, so they work on any
@@ -42,15 +42,33 @@ setup.
   `Read(./.env)`, `Read(./.env.*)`, `Read(**/.env)` and `Read(**/.env.*)`.
   These cover the Read, Grep and Glob tools; the hook adds the Bash
   layer.
-- The Bash check matches the command's text, so it has false positives
-  and gaps:
-  - Any command that names an env file is blocked, including heredocs
-    and commit messages. Use the Edit tool or `git commit -F`.
-  - An indirect read still gets through, e.g. a script that loads the
-    file itself. `yarn start` loading it through Vite is fine, because
+- The Bash check parses the command, with a small shell lexer for
+  quotes, `$(…)`, backticks, heredocs, pipes and redirects. It blocks
+  only real reads (2026-12-16, after the first version, which matched
+  text, blocked commit messages):
+  - An env file as an argument of a command that may read it: `cat`,
+    `cp`, `grep`, `source`/`.`, `diff`, `node --env-file=…`, or globs
+    such as `.*` that match one.
+  - `< .env` redirects and `<(cat .env)`.
+  - Code that interpreters run: `python -c`, `node -e`, `bash -c`, and
+    heredocs piped into them.
+  - A recursive `grep -r`, or `rg --hidden`/`-uu`, over a folder that
+    holds an env file. The check looks at the folder on disk, so there
+    is no false positive when no env file exists.
+- Allowed: commit messages, `echo`/`printf`, heredocs written to files,
+  `ls`/`test`/`touch`/`rm`, `--exclude=.env*`, and `.sample.env`.
+- The Grep tool is blocked only when a searched env file is *not*
+  git-ignored, because ripgrep already skips ignored ones.
+- Gaps:
+  - Indirect reads: `find -exec cat`, `xargs cat`, a script that loads
+    the file itself. `yarn start` loading it through Vite is fine, because
     Claude never sees the values.
+  - Python or Node code that merely mentions `.env` is treated as a read.
   - For a hard guarantee, also deny the path in sandbox or managed
     settings.
+- About 40 ms per call. Tests: `yarn test:hooks` (72 cases with a
+  fixture repo; also in CI). Jest's `roots` is `src/`, so `yarn test`
+  doesn't run them.
 - `settings.json` also pre-allows read-only and check commands (`yarn
   lint/test/jest/compile/build/ui-check`, `git status/diff/log`).
   Personal overrides go in `.claude/settings.local.json`, which is

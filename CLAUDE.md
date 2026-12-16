@@ -66,9 +66,10 @@ it with the change. If the work departs from the plan, update the plan.
   you edit.
 - Never read env files (`.env`, `.env.*`): deny rules and a hook block
   it. `.sample.env` lists the variable names; ask the user for values.
-  The hook blocks any shell command whose text names such a file,
-  including heredocs and `git commit -m` messages. Edit files with the
-  Edit tool, write "env file" in commands, or use `git commit -F`.
+  Only reads are blocked, so mentioning `.env` in a commit message,
+  `echo` or a heredoc written to a file is fine. For a recursive grep,
+  add `--exclude='.env*'`, or use the Grep tool. Python or Node code that
+  names an env file is treated as a read.
 - PR descriptions use `## Problem` / `## Summary`. Say how the change
   was verified.
 

@@ -32,6 +32,7 @@
         "preview": "vite preview",
         "compile": "tsc",
         "test": "jest",
+        "test:hooks": "node --test \".claude/hooks/*.test.mjs\"",
         "release": "release-it",
         "lint": "eslint ./src/",
         "ui-check": "node scripts/ui-check.mjs",

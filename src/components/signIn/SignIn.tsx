@@ -20,7 +20,6 @@ import {
 } from "firebase/auth";
 import React from "react";
 import { Link as RouterLink, useLocation, useNavigate } from "react-router-dom";
-import styled from "styled-components";
 import Logo from "../../assets/pics/logo.svg";
 import app, { auth } from "../../lib/firebase";
 import { useNotification } from "../../service/helper/notificationHelper";

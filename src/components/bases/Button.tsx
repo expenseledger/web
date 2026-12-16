@@ -1,7 +1,6 @@
 import React from "react";
 import { Button as RadixButton, Spinner } from "@radix-ui/themes";
 import { color } from "../../common/constants";
-import { BookmarkIcon } from "@radix-ui/react-icons";
 
 interface ButtonProps {
     value: string;

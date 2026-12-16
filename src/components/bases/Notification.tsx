@@ -34,7 +34,7 @@ function mapColor(type: NotificationType): string {
     }
 }
 
-function getAnimationVariants(showClassName?: string, hideClassName?: string) {
+function getAnimationVariants(showClassName?: string) {
     const isLeft = showClassName?.includes("-left");
     const isRight = showClassName?.includes("-right");
 
@@ -58,7 +58,7 @@ function getAnimationVariants(showClassName?: string, hideClassName?: string) {
 
 const Notification: React.FC<NotificationPropsWithOnclose> = (props) => {
     const [isHiding, setIsHiding] = React.useState(false);
-    const variants = getAnimationVariants(props.showClassName, props.hideClassName);
+    const variants = getAnimationVariants(props.showClassName);
 
     const onCloseHandler = () => {
         setIsHiding(true);
@@ -103,12 +103,6 @@ const Notification: React.FC<NotificationPropsWithOnclose> = (props) => {
 };
 
 export type NotificationType =
-    | "primary"
-    | "info"
-    | "success"
-    | "link"
-    | "warning"
-    | "danger"
-    | "none";
+    "primary" | "info" | "success" | "link" | "warning" | "danger" | "none";
 
 export default Notification;

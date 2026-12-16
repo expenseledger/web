@@ -17,10 +17,7 @@ describe("retryHelper", () => {
     });
 
     it("retries after failure and returns on success", async () => {
-        const fn = jest
-            .fn()
-            .mockRejectedValueOnce(new Error("temporary"))
-            .mockResolvedValue("ok");
+        const fn = jest.fn().mockRejectedValueOnce(new Error("temporary")).mockResolvedValue("ok");
 
         const promise = withRetry(fn, 1);
 

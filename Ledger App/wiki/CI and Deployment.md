@@ -2,16 +2,19 @@
 type: ops
 tags: [ci, deployment]
 sources: [.github/workflows/, .release-it.json]
-updated: 2026-10-21
+updated: 2026-12-16
 ---
 
 # CI and Deployment
+
+`main` has no branch protection (GitHub API, 2026-12-16), so these checks
+don't block a merge yet ([[AI-Native SDLC Gap Analysis]]).
 
 Hosting: **Vercel** (via `yarn dlx vercel`). GitHub Actions, Node 26:
 
 | Workflow | Trigger | Does |
 |---|---|---|
-| `pull_request.yml` | PR to `main`, manual | `yarn install`, `yarn build`, `yarn test` |
+| `pull_request.yml` | PR to `main`, manual | `yarn install`, `yarn lint` (since 2026-12-16), `yarn build`, `yarn test` |
 | `deploy_preview.yml` | PR comment containing `/deploy` | Calls `deploy.yml` (preview); bot comments the preview URL |
 | `release.yml` | Manual only | `yarn release --ci -- minor`, then production deploy |
 | `deploy.yml` | Reusable / manual | Preview or `--prod` Vercel deploy |

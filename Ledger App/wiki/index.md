@@ -16,7 +16,7 @@ Schema/conventions: `../CLAUDE.md`.
 - [[Open Questions]] — unknowns needing backend sources or answers.
 - [[API v3 Migration]] — v2→v3 breaking changes, screen impact, gaps.
 - [[PR Split]] — PR #131 holds only the v3 migration; other branches.
-- [[AI-Native SDLC Gap Analysis]] — what's missing for the intent→spec→plan→review→eval loop; ordered roadmap.
+- [[AI-Native SDLC Gap Analysis]] — what's missing for the intent→spec→plan→review→eval loop; roadmap with Build/Test progress.
 - [[API Path Conventions]] — protocols and versions on one host; why no `/graphql`.
 
 ## Architecture (concept)
@@ -54,7 +54,8 @@ Schema/conventions: `../CLAUDE.md`.
 
 ## Ops
 
-- [[Build and Test]] — scripts, Jest setup, coverage gaps.
+- [[Build and Test]] — scripts, Jest setup, coverage gaps, mock sign-in, `yarn ui-check`.
+- [[Claude Code Setup]] — CLAUDE.md, hooks, verifier agent, fix-bug and api-v3-service skills.
 - [[CI and Deployment]] — GitHub Actions, Vercel, release-it.
 - [[Environment Variables]] — `VITE_*` config, dev proxy to API v3.
 - [[GraphQL Codegen]] — regenerating typed documents.

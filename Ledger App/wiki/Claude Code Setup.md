@@ -1,0 +1,71 @@
+---
+type: ops
+tags: [ai, tooling, claude-code]
+sources: [CLAUDE.md, .claude/settings.json, .claude/hooks/, .claude/agents/, .claude/skills/, changes/README.md, .github/copilot-instructions.md]
+updated: 2026-12-16
+---
+
+# Claude Code Setup
+
+These are the Build and Test parts of the AI-native SDLC
+([[AI-Native SDLC Gap Analysis]]). Everything listed is checked into the
+repo, so every Claude Code session on it, local or cloud, gets the same
+setup.
+
+## Instructions
+
+- `CLAUDE.md` (root) contains: commands; "Verifying your work" (lint,
+  test, build, `yarn ui-check`, each with its expected last line); the
+  `plan.md` rule; conventions; and **Things Claude gets wrong**. Add a
+  correction there when Claude repeats a mistake. The wiki holds the
+  depth.
+- `.github/copilot-instructions.md` only points to `CLAUDE.md`. Its old
+  copy described Postgraphile/API v2.
+- `changes/README.md`: one folder per branch. `plan.md` is in use now;
+  `intent.md` and `spec.md` are planned.
+
+## Hooks (`.claude/settings.json`)
+
+| Hook | Script | Does |
+|---|---|---|
+| PreToolUse on Edit/MultiEdit/Write/NotebookEdit | `.claude/hooks/protect-paths.mjs` | Blocks (exit 2, with the reason) edits to `src/service/model/gql/`, `yarn.lock`, `.yarn/releases/` and `.env*` other than `.sample.env`. While `.claude/tests-locked` exists (or `CLAUDE_LOCK_TESTS=1`), it also blocks `src/tests/` and `*.test.*` |
+| PostToolUse on Edit/MultiEdit/Write | `.claude/hooks/format-and-lint.mjs` | Runs Prettier on the file, then `eslint --fix` for `src/` files. Remaining errors go back to Claude (about 1s per file) |
+
+- The hooks are written in Node, not shell + jq, so they work on any
+  machine that can run the app.
+- They only guard Claude's file tools. Edits through Bash (e.g. `yarn
+  add` changing `yarn.lock`) still go through; that is intended.
+- They are advisory guardrails, not enforcement. CI (lint, build, test)
+  is the check that counts, and only once `main` is protected.
+- `settings.json` also pre-allows read-only and check commands (`yarn
+  lint/test/jest/compile/build/ui-check`, `git status/diff/log`).
+  Personal overrides go in `.claude/settings.local.json`, which is
+  git-ignored.
+
+## Subagents (`.claude/agents/`)
+
+- `verifier`: a fresh-context final check after implementation. It runs
+  lint, test and build, then `yarn ui-check` on the affected routes plus
+  two neighbouring screens, and reads the screenshots. It checks the
+  diff against `CLAUDE.md` conventions and `changes/<branch>/plan.md`,
+  then gives PASS/FAIL with findings. It never edits.
+
+## Skills (`.claude/skills/`)
+
+- `fix-bug`: a test-first loop. Reproduce, write a failing test, confirm
+  it fails for the right reason, `touch .claude/tests-locked`, fix,
+  unlock, verify, then record the fix in the wiki log.
+- `api-v3-service`: how to add or change a service call. Covers schema
+  provenance, `graphql()` documents, codegen, Requests/Responses, the
+  no-throw rule, `roundMoney`, paging, keeping `mockV3` in step, the
+  three kinds of test, and the wiki pages to update. See
+  [[Service Layer]].
+- The unpushed `chore/tooling` branch has `write-code` and
+  `request-api-change` skills ([[PR Split]]). Merge or reconcile them
+  with these when that branch is rebased.
+
+## MCP
+
+- `.mcp.json` only has `idea` (the JetBrains IDE server on localhost),
+  so cloud sessions can't reach it. UI checks use the `yarn ui-check`
+  script instead of a browser MCP.

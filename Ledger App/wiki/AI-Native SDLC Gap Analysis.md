@@ -50,44 +50,39 @@ OpenTelemetry dashboards) are marked optional.
   no secrets in `VITE_*`), API contract (v3 only, [[Service Layer]]
   no-throw rule).
 
-### 3. Build
-- **`CLAUDE.md` holds no commands or conventions.** These live in
-  `.github/copilot-instructions.md`, which is out of date: it still says
-  Postgraphile and API v2. Add Commands, Conventions, *Things Claude gets
-  wrong*, and a *Verifying your work* block (build/test/lint with expected
-  output, plus "fix the code, not the test"). Keep it short and point to
-  the wiki for depth. Then delete the Copilot file or make it point here.
-- **No `.claude/` directory**: no `settings.json`, hooks, skills, agents or
-  commands.
-- **No `plan.md` convention.** Plan mode exists, but approved plans are not
-  committed and no hook keeps them in step with the code.
-- **No build-time hooks.** Needed:
-  - PreToolUse: block edits to generated or locked paths
-    (`src/service/model/gql/`, `yarn.lock`, `.yarn/releases/`) and to `.env*`.
-  - PostToolUse: run `prettier --write` and `eslint --fix` on the edited file.
-- **No skills.** Candidates: `api-v3-service` (service no-throw contract,
-  keep `mockV3` in step with the backend, codegen after schema changes),
-  `wiki-ingest` (the ingest workflow in `Ledger App/CLAUDE.md`),
-  `ui-component` (Radix and base-component conventions).
-- **No subagents.** Candidates for `.claude/agents/`: `verifier` (start
-  with the mock URL, use Playwright on the changed flow and two
-  neighbouring flows, report against `plan.md`, change nothing),
-  `simplifier`, and `wiki-maintainer`.
-- **`.mcp.json` only lists a local IDE server** (`idea`), so cloud sessions
-  cannot reach it. Add a browser/screenshot MCP for the UI loop.
+### 3. Build — mostly done 2026-12-16 ([[Claude Code Setup]])
+- ✅ `CLAUDE.md` now has Commands, Conventions, *Things Claude gets
+  wrong* and *Verifying your work*. The Copilot file only points to it.
+- ✅ `.claude/settings.json` hooks: block protected paths, format and
+  lint each edited file, optional test lock.
+- ✅ `plan.md` convention (`changes/<branch>/plan.md`,
+  `changes/README.md`).
+- ✅ Skills: `fix-bug`, `api-v3-service`. ✅ Subagent: `verifier`.
+- ⬜ No hook yet keeps `plan.md` in step with the diff. For now that rule
+  lives in `CLAUDE.md` and the verifier checks it.
+- ⬜ Reconcile with the unpushed `chore/tooling` branch (its own skills
+  and lint fix; [[PR Split]], [[Tech Stack]]).
+- ⬜ Optional: `simplifier` subagent (the built-in `/simplify` covers
+  this for now); a UI-conventions skill.
 
-### 4. Test
-- **Lint is not run in CI.** `yarn lint` exists but `pull_request.yml`
-  skips it. Coverage is not reported either.
-- **No browser, e2e or screenshot tests.** Only Jest/jsdom. The UI
-  feedback loop (implement, screenshot, compare) has no tooling.
-- **No fail-first rule for bug fixes** (commit a failing test, then fix it
-  without editing the test). Nothing enforces it — no hook and no review rule.
-- **No agent evals.** Missing: `evals/*.json` (20–50 real tasks; recent merged PRs
-  such as #130–#135, replayed from their parent commits, are ready-made cases),
-  `evals/check.sh`, `.github/workflows/agent-evals.yml` (runs on changes to
-  `CLAUDE.md` and `.claude/**`, plus nightly), and an `ANTHROPIC_API_KEY`
-  secret.
+### 4. Test — partly done 2026-12-16
+- ✅ `yarn lint` fixed (it had been crashing: missing packages, TS 7 vs
+  typescript-eslint, ESLint 10 vs eslint-plugin-react) and added to
+  `pull_request.yml`. It had 11 errors; all are fixed.
+- ✅ UI feedback loop: `yarn ui-check`, running on the mock API with
+  mock sign-in (`VITE_MOCK_AUTH`), saves screenshots and fails on errors
+  ([[Build and Test]]).
+- ✅ Fail-first rule: in `CLAUDE.md` and the `fix-bug` skill, enforced
+  while `.claude/tests-locked` exists.
+- ⬜ `yarn ui-check` is not in CI yet (it needs `npx playwright install
+  chromium` in the workflow).
+- ⬜ No coverage report or threshold. `PageSetting` and the Bottom Menu
+  have no tests.
+- ⬜ No agent evals. Still needed: `evals/*.json` (20–50 real tasks;
+  recent merged PRs such as #130–#135, replayed from their parent
+  commits, are ready-made cases), `evals/check.sh`,
+  `.github/workflows/agent-evals.yml` (on changes to `CLAUDE.md` and
+  `.claude/**`, plus nightly), and an `ANTHROPIC_API_KEY` secret.
 
 ### 5. Deploy — review and gates
 - **`main` is not protected** (GitHub API: "Branch not protected"). This
@@ -123,11 +118,11 @@ OpenTelemetry dashboards) are marked optional.
 
 ## Suggested order
 
-1. **Guardrails:** protect `main`, add lint to CI, expand `CLAUDE.md`
-   (retire the Copilot file), `.claude/settings.json` with format and
-   protected-path hooks, PR template.
-2. **Loop artifacts:** `intent/` + templates, `/intent` and `/spec`
-   commands, committed `plan.md`, `verifier` agent plus Playwright.
+1. **Guardrails:** ~~lint in CI, `CLAUDE.md`, hooks~~ (done
+   2026-12-16). Still open: protect `main`, PR template.
+2. **Loop artifacts:** ~~`plan.md`, `verifier`, UI check~~ (done).
+   Still open: `intent.md`/`spec.md` templates (in `changes/<branch>/`)
+   and `/intent` and `/spec` commands.
 3. **Review:** `REVIEW.md`, `claude-code-action` (`@claude`, auto-review),
    failure triage, `CODEOWNERS`.
 4. **Evals:** 20 cases from past PRs, `agent-evals.yml`, pass-rate gate.

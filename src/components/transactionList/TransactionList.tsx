@@ -137,7 +137,7 @@ export const TransactionList: React.FC = () => {
             return;
         }
 
-        addNotification("Delete transaction succes", "success");
+        addNotification("Delete transaction success", "success");
         setTransactions(transactions.filter((x) => x.id !== id));
 
         // deleteTransaction returns only the id, so reload the balances.

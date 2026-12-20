@@ -168,7 +168,7 @@ const More: React.FC = () => {
 
             if (response.transaction) {
                 setAccounts(replaceAccounts(baseAccounts, [response.transaction.fromAccount]));
-                addNotification("AddExpense sucess", "success");
+                addNotification("AddExpense success", "success");
 
                 return true;
             }
@@ -206,7 +206,7 @@ const More: React.FC = () => {
 
             if (response.transaction) {
                 setAccounts(replaceAccounts(baseAccounts, [response.transaction.toAccount]));
-                addNotification("AddIncome sucess", "success");
+                addNotification("AddIncome success", "success");
 
                 return true;
             }

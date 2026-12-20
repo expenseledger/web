@@ -2,7 +2,7 @@
 type: synthesis
 tags: [bugs, tech-debt]
 sources: [src/]
-updated: 2026-12-15
+updated: 2026-12-20
 ---
 
 # Known Issues
@@ -101,7 +101,7 @@ Found in `expense-ledger-api` on 2026-09-25 ([[API v2 Backend]]).
   `AccountSetting.tsx`.
 - Typos in identifiers/files: `transactoinHelper.ts`,
   `DeleteTranactionRequest`, `cateogry`, `onChangeHanlder`,
-  `transations`, toast text "sucess"/"succes".
+  `transations`. (Toast text "sucess"/"succes" fixed 2026-12-20.)
 - `toNumber` removes only the first comma.
 - `AccountSetting` isn't wrapped in `AnimatedPage`.
 - README "Tables" / "Batch update (timer)" sections are outdated.

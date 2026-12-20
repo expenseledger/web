@@ -563,12 +563,22 @@ the type's scale, with text, badge, ✕ and ring in `--<color>-contrast`;
 amber and sky get dark text automatically. Behaviour is unchanged.
 Updated [[Notifications]]; plan issue #140 has a comment on the change.
 
-## [2026-12-20] fix | Toast message typos
+## [2026-12-20] update | Toast message typos
 
 Fixed four misspelled success toasts: "AddExpense sucess" (Home, More),
 "AddIncome sucess" (More) and "Delete transaction succes"
 (TransactionList) now say "success". No test checked these strings.
 Updated [[Known Issues]]; the identifier typos listed there remain.
+
+## [2026-12-20] update | Remove the countdown ring from toasts
+
+The user asked to remove the "loading" from toasts: the ring that drained
+around ✕ read as a loading spinner. Removed it with its keyframes and the
+`onPause`/`onResume` state that only fed it. The ✕ is a plain
+`IconButton` in the contrast colour. Auto-hide, pause on hover/tap, swipe
+and the deck are unchanged (rechecked in the browser). Also fixed the
+previous entry's header type (`fix` is not one of ingest/query/lint/update).
+Updated [[Notifications]].
 
 ## [2026-12-22] update | Arrange accounts on Home
 

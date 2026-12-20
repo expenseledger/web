@@ -128,7 +128,6 @@ const TypeIcon: React.FC<{ type: NotificationType }> = ({ type }) => {
 const Notification: React.FC<NotificationPropsWithOnclose> = (props) => {
     const { id, type, onClose, onDismiss, onHeightChange, isFront = true, isExpanded } = props;
     const [isOpen, setIsOpen] = React.useState(true);
-    const [isPaused, setIsPaused] = React.useState(false);
     const [card, setCard] = React.useState<HTMLDivElement | null>(null);
     const closeTimer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
     const duration = getDuration(type);
@@ -163,19 +162,10 @@ const Notification: React.FC<NotificationPropsWithOnclose> = (props) => {
             onOpenChange={handleOpenChange}
             duration={duration}
             type={type === "danger" || type === "warning" ? "foreground" : "background"}
-            onPause={() => setIsPaused(true)}
-            onResume={() => setIsPaused(false)}
             data-type={type}
             data-front={isFront}
             data-expanded={isExpanded ?? false}
-            style={
-                {
-                    ...colorVars(type),
-                    "--toast-duration": `${duration}ms`,
-                    "--toast-play": isPaused ? "paused" : "running",
-                    ...props.style,
-                } as React.CSSProperties
-            }>
+            style={{ ...colorVars(type), ...props.style } as React.CSSProperties}>
             <Card ref={setCard} className="toast-card" size="1" variant="surface">
                 <Flex className="toast-content" align="center" gap="3">
                     {type !== "none" && (
@@ -188,28 +178,17 @@ const Notification: React.FC<NotificationPropsWithOnclose> = (props) => {
                             {props.text}
                         </Text>
                     </RadixToast.Description>
-                    <span className="toast-close">
-                        <svg className="toast-ring" viewBox="0 0 36 36" aria-hidden>
-                            <circle className="toast-ring-track" cx="18" cy="18" r="16.5" />
-                            <circle
-                                className="toast-ring-progress"
-                                cx="18"
-                                cy="18"
-                                r="16.5"
-                                pathLength={1}
-                            />
-                        </svg>
-                        <RadixToast.Close asChild>
-                            <IconButton
-                                size="2"
-                                variant="ghost"
-                                color="gray"
-                                radius="full"
-                                aria-label="Dismiss notification">
-                                <Cross2Icon />
-                            </IconButton>
-                        </RadixToast.Close>
-                    </span>
+                    <RadixToast.Close asChild>
+                        <IconButton
+                            className="toast-close"
+                            size="2"
+                            variant="ghost"
+                            color="gray"
+                            radius="full"
+                            aria-label="Dismiss notification">
+                            <Cross2Icon />
+                        </IconButton>
+                    </RadixToast.Close>
                 </Flex>
             </Card>
         </ToastRoot>
@@ -272,9 +251,6 @@ const bounce = keyframes`
 const ripple = keyframes`
     from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--toast-contrast) 60%, transparent); }
     to { box-shadow: 0 0 0 10px transparent; }
-`;
-const countdown = keyframes`
-    to { stroke-dashoffset: 1; }
 `;
 
 const ToastRoot = styled(RadixToast.Root)`
@@ -406,42 +382,15 @@ const ToastRoot = styled(RadixToast.Root)`
             ${bounce} 500ms ease-out 650ms;
     }
 
-    /* Dismiss button inside a ring that drains as the toast's time runs out. */
+    /* Dismiss button, in the card's contrast colour. */
     .toast-close {
-        position: relative;
-        display: grid;
-        place-items: center;
         flex: none;
-        width: 36px;
-        height: 36px;
+        margin: 0;
+        color: var(--toast-contrast);
 
-        .rt-IconButton {
-            margin: 0;
-            color: var(--toast-contrast);
-
-            &:hover {
-                background-color: color-mix(in srgb, var(--toast-contrast) 18%, transparent);
-            }
+        &:hover {
+            background-color: color-mix(in srgb, var(--toast-contrast) 18%, transparent);
         }
-    }
-    .toast-ring {
-        position: absolute;
-        inset: 0;
-        transform: rotate(-90deg);
-        pointer-events: none;
-        fill: none;
-        stroke-width: 2;
-    }
-    .toast-ring-track {
-        stroke: color-mix(in srgb, var(--toast-contrast) 25%, transparent);
-    }
-    .toast-ring-progress {
-        stroke: var(--toast-contrast);
-        stroke-linecap: round;
-        stroke-dasharray: 1;
-        stroke-dashoffset: 0;
-        animation: ${countdown} var(--toast-duration) linear forwards;
-        animation-play-state: var(--toast-play, running);
     }
 
     @media (prefers-reduced-motion: reduce) {

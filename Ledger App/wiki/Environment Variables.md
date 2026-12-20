@@ -2,7 +2,7 @@
 type: ops
 tags: [config]
 sources: [.sample.env, src/lib/firebase.ts, src/lib/rr.ts, src/env.d.ts, vite.config.ts]
-updated: 2026-10-22
+updated: 2026-12-16
 ---
 
 # Environment Variables
@@ -13,6 +13,7 @@ Vite-style: `VITE_*`, read via `import.meta.env`. Template:
 | Var | Used by | Notes |
 |---|---|---|
 | `VITE_SERVER_URL` | `src/lib/rr.ts` | Full GraphQL endpoint(s), comma-separated; e.g. `https://ledger.forestware.org/api/graphql` ([[Apollo Client]]) |
+| `VITE_MOCK_AUTH` | `vite.config.ts` | Dev only. `true` = signed-in mock user, no Firebase needed ([[Build and Test]] → Mock sign-in) |
 | `API_PROXY_TARGET` | `vite.config.ts` | Dev only, not exposed to the app. Origin `yarn start` proxies `/api/graphql` to; unset = no proxy |
 | `VITE_FIREBASE_API_KEY` | `src/lib/firebase.ts` | |
 | `VITE_FIREBASE_AUTHDOMAIN` | 〃 | |

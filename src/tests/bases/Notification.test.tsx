@@ -12,9 +12,7 @@ describe("Notification", () => {
     });
 
     it("renders notification text", () => {
-        renderWithProviders(
-            <Notification id="1" text="Saved successfully" type="success" />
-        );
+        renderWithProviders(<Notification id="1" text="Saved successfully" type="success" />);
 
         expect(screen.getByText("Saved successfully")).toBeInTheDocument();
     });
@@ -36,9 +34,7 @@ describe("Notification", () => {
 
     it("auto-hides and calls onClose after timeout", () => {
         const onClose = jest.fn();
-        renderWithProviders(
-            <Notification id="2" text="Auto hide" type="info" onClose={onClose} />
-        );
+        renderWithProviders(<Notification id="2" text="Auto hide" type="info" onClose={onClose} />);
 
         act(() => {
             jest.advanceTimersByTime(3000);

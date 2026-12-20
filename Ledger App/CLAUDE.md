@@ -19,8 +19,8 @@ human curates sources, asks questions, and browses in Obsidian.
 
 ## API versions
 
-The app currently runs against **API v2** (Postgraphile). **API v3** is a
-new backend codebase the app will eventually migrate to. Always label
+The app runs against **API v3** (migrated in PR #131). **API v2**
+(Postgraphile) is the previous backend, kept for history. Always label
 backend facts as v2 or v3; never merge them on one page without saying
 which is which. v3 knowledge lives on `API v3 *` pages; migration
 planning on [[API v3 Migration]].

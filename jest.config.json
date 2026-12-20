@@ -4,5 +4,6 @@
     "transformIgnorePatterns": ["node_modules/(?!jotai/)"],
     "moduleNameMapper": {
         "\\.(scss|css)$": "<rootDir>/src/tests/__mocks__/styleMock.js"
-    }
+    },
+    "roots": ["<rootDir>/src"]
 }

@@ -24,13 +24,7 @@ describe("Switch", () => {
 
     it("renders label on the left when isRtl is true", () => {
         const { container } = renderWithProviders(
-            <Switch
-                name="dark-mode"
-                label="Dark mode"
-                isOn
-                isRtl
-                onChange={jest.fn()}
-            />
+            <Switch name="dark-mode" label="Dark mode" isOn isRtl onChange={jest.fn()} />
         );
 
         expect(screen.getByText("Dark mode")).toBeInTheDocument();

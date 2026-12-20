@@ -1,7 +1,7 @@
 import { useAtom } from "jotai";
 import { pageSettingState } from "../../common/shareState";
 import Switch from "../bases/Switch";
-import { Card, Flex, Separator, Text } from "@radix-ui/themes";
+import { Card, Flex, Text } from "@radix-ui/themes";
 import AnimatedPage from "../AnimatedPage";
 
 const PageSetting: React.FC = () => {

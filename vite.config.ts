@@ -1,5 +1,6 @@
 import react from "@vitejs/plugin-react";
 import { readFileSync } from "node:fs";
+import path from "node:path";
 import { graphql } from "graphql";
 import { defineConfig, loadEnv, type Plugin, type ProxyOptions } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
@@ -49,6 +50,31 @@ function mockApiV3(): Plugin {
     };
 }
 
+/**
+ * With VITE_MOCK_AUTH=true, `yarn start` gives app code a signed-in mock user
+ * (src/mock/mockAuth.ts) instead of Firebase Auth. Only imports from src/ are
+ * swapped; libraries keep the real module. Dev server only.
+ */
+function mockAuth(enabled: boolean): Plugin {
+    const shim = path.resolve("src/mock/mockAuth.ts");
+    const src = path.resolve("src") + path.sep;
+    return {
+        name: "mock-auth",
+        apply: "serve",
+        enforce: "pre",
+        resolveId(source, importer) {
+            if (
+                enabled &&
+                source === "firebase/auth" &&
+                importer?.startsWith(src) &&
+                importer !== shim
+            ) {
+                return shim;
+            }
+        },
+    };
+}
+
 function apiProxy(target: string | undefined): Record<string, ProxyOptions> | undefined {
     if (!target) {
         return undefined;
@@ -67,6 +93,7 @@ function apiProxy(target: string | undefined): Record<string, ProxyOptions> | un
 export default defineConfig(({ mode }) => ({
     plugins: [
         mockApiV3(),
+        mockAuth(loadEnv(mode, process.cwd(), "").VITE_MOCK_AUTH === "true"),
         react(),
         babel({
             plugins: ["babel-plugin-react-compiler"],

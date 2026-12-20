@@ -544,6 +544,17 @@ from portalled toasts don't reach the viewport (use DOM listeners), and
 Radix keeps timers paused while focus sits on an empty viewport. Updated
 [[Notifications]], [[Tech Stack]].
 
+## [2026-12-20] update | Plans move from files to GitHub issues
+
+The user asked not to commit plan files, then chose GitHub issues for
+them. A plan is now an issue labelled `plan` with a `Branch:` line, in
+the format of `.github/ISSUE_TEMPLATE/plan.md`; `changes/` is removed.
+CLAUDE.md says how to create one with `gh api` (cloud sessions refuse
+`gh issue`) and that the public repo means no secrets in plans. The
+`verifier` agent finds the plan by label and branch. The toast redesign
+plan is #140. Updated [[Claude Code Setup]] and
+[[AI-Native SDLC Gap Analysis]].
+
 ## [2026-12-22] update | Arrange accounts on Home
 
 Holding a Home card opens an arrange view to drag accounts into order

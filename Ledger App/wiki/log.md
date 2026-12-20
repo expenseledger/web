@@ -580,6 +580,13 @@ and the deck are unchanged (rechecked in the browser). Also fixed the
 previous entry's header type (`fix` is not one of ingest/query/lint/update).
 Updated [[Notifications]].
 
+## [2026-12-20] update | "AddExpense success" toast now says "Expense added"
+
+At the user's request, the success toast after adding an expense (Home
+and More) now reads "Expense added". The other success toasts
+("AddIncome success", "AddTransfer success", …) keep their wording for
+now.
+
 ## [2026-12-22] update | Arrange accounts on Home
 
 Holding a Home card opens an arrange view to drag accounts into order

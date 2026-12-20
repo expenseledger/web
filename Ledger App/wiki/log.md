@@ -529,6 +529,21 @@ and `grep -r` over the repo are blocked, and the Read tool is denied.
 Updated [[Claude Code Setup]], [[Build and Test]], [[CI and Deployment]]
 and `../CLAUDE.md`.
 
+## [2026-12-20] update | Toast redesign on Radix Toast
+
+The user asked for better-looking, easier-to-use toasts, kept top-right,
+glass style with animated icons, stacked as a deck, built on Radix.
+`Notification`/`Toast` now use `@radix-ui/react-toast` (pinned to the
+version Themes uses) with a Themes `Card`. Added: type icons, a labelled
+dismiss button with a countdown ring, 5 s for errors, pause on
+hover/focus, swipe to dismiss, screen-reader announcements, a deck that
+fans out, duplicate drop and a cap of 3 in `addNotification`. Fixed on
+the way: z-index under Drawer/Menu, `.reverse()` mutating the atom, the
+1 s gap after a toast left. Found while building: React synthetic events
+from portalled toasts don't reach the viewport (use DOM listeners), and
+Radix keeps timers paused while focus sits on an empty viewport. Updated
+[[Notifications]], [[Tech Stack]].
+
 ## [2026-12-22] update | Arrange accounts on Home
 
 Holding a Home card opens an arrange view to drag accounts into order

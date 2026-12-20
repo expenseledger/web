@@ -555,6 +555,14 @@ CLAUDE.md says how to create one with `gh api` (cloud sessions refuse
 plan is #140. Updated [[Claude Code Setup]] and
 [[AI-Native SDLC Gap Analysis]].
 
+## [2026-12-20] update | Toasts switch from glass to solid
+
+The user asked for a solid style and chose the type's colour as a fill
+(Radix "solid") over an opaque neutral card. The card is now step 9 of
+the type's scale, with text, badge, ✕ and ring in `--<color>-contrast`;
+amber and sky get dark text automatically. Behaviour is unchanged.
+Updated [[Notifications]]; plan issue #140 has a comment on the change.
+
 ## [2026-12-22] update | Arrange accounts on Home
 
 Holding a Home card opens an arrange view to drag accounts into order

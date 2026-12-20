@@ -38,11 +38,15 @@ one copy.
   fixed, z-index 1100 (above Drawer/Menu at 1000), width
   `min(360px, 100vw − 24px)`, below the safe-area inset; landmark
   "Notifications (F8)".
-- **Card**: glass panel (80% panel colour, `backdrop-filter` blur on the
-  Card's `::before`), border and glow in the type's colour, a badge with
-  an animated icon (✓ draws itself, ✕ draws then shakes, ! pulses,
-  i bounces; `none` has no badge), and the dismiss `IconButton` inside a
-  ring that drains over the toast's time.
+- **Card**: solid fill in the type's step-9 colour (Radix's "solid"
+  look: grass, red, amber, sky, blue, gray for `none`), with text, ✕ and
+  ring in that scale's `--<color>-contrast`: white for most, dark for
+  amber and sky, so every type stays readable. A badge in the contrast
+  colour holds an animated icon (✓ draws itself, ✕ draws then shakes,
+  ! pulses, i bounces; `none` has no badge), and the dismiss
+  `IconButton` sits inside a ring that drains over the toast's time.
+  The first version (same day) was a see-through glass card; the user
+  switched it to solid.
 - **Deck**: newest in front; older toasts tuck behind it (10px lower,
   5% smaller, content hidden, at most 3 visible). Mouse hover or focus
   (a tap on touch: Radix gives each toast `tabIndex=0`) fans them into a

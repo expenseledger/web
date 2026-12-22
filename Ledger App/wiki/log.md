@@ -541,3 +541,11 @@ ktlint and domain-model-review parts. Merged `fix-bug` into it as "Bug
 fixes" and deleted `fix-bug`; the `protect-paths.mjs` comment now points
 there. Updated [[Claude Code Setup]], [[AI-Native SDLC Gap Analysis]] and
 `index.md`.
+
+## [2026-12-23] fix | Dropped card scrolled out of the arrange strip
+
+Dropping a card in the first slot scrolled the strip 126 px, hiding it.
+Cause: CSS scroll snapping follows the snapped card when the order
+changes. Removed snapping from `AccountArrange`. jsdom can't scroll, so
+the test in `Home.test.tsx` checks the strip's styles; the drags were
+measured in headless Chromium. Updated [[Home Screen]].

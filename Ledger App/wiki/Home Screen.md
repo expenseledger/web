@@ -24,6 +24,9 @@ Route `/`. The fast path: **add an expense** in a few taps.
   returns to the carousel on the same account.
   - The lifted card is drawn by `DragOverlay`. Without it, the dragged
     card's transform widened the strip and auto-scroll ran on forever.
+  - The strip has no CSS scroll snapping (2026-12-23). On a reorder the
+    browser re-snapped to the card it was on, so the strip scrolled away
+    and hid a card dropped in the first slot.
   - Card colors follow the account's place in the name order, so a card
     keeps its color when moved.
 - Links for the selected account: **Transactions** →

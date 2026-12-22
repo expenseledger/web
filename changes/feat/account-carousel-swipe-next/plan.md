@@ -31,6 +31,10 @@ land back on the same one.
    accounts in both directions.
 4. Unlock, update CLAUDE.md, the wiki and the plan, then verify.
 
+Departure: the red run left vite running on port 3101, because killing
+the spawned `yarn` doesn't end its vite child. After unlocking, the
+script starts vite in its own process group and stops the whole group.
+
 ## Risks
 - Mouse drags in mobile emulation stand in for touch. They reproduced
   the bug the same way the Firefox recording shows it.

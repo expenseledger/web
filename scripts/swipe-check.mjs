@@ -35,6 +35,8 @@ async function startServer() {
             VITE_SERVER_URL: "/mock/graphql",
         },
         stdio: ["ignore", "pipe", "pipe"],
+        // Its own process group, so stopServer also ends vite, not just yarn.
+        detached: true,
     });
     let log = "";
     await new Promise((resolve, reject) => {
@@ -48,6 +50,14 @@ async function startServer() {
         setTimeout(() => reject(new Error(`vite did not start in 60s:\n${log}`)), 60_000);
     });
     return server;
+}
+
+function stopServer(server) {
+    try {
+        process.kill(-server.pid, "SIGTERM");
+    } catch {
+        // already gone
+    }
 }
 
 async function gql(base, query, variables) {
@@ -167,7 +177,7 @@ try {
     failed = true;
     console.error(err);
 } finally {
-    server?.kill();
+    if (server) stopServer(server);
 }
 
 console.log(failed ? "\nSwipe check failed." : "\nSwipe check passed.");

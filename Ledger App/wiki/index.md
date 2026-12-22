@@ -1,7 +1,7 @@
 ---
 type: meta
 tags: [index]
-updated: 2026-12-16
+updated: 2026-12-22
 ---
 
 # Index
@@ -33,7 +33,7 @@ Schema/conventions: `../CLAUDE.md`.
 
 ## Domain (entity)
 
-- [[Account]] — untyped, string id, per-account currency, server-owned balance.
+- [[Account]] — untyped, string id, per-account currency, server-owned balance, order kept per device.
 - [[Category]] — type (ANY/EXPENSE/INCOME/TRANSFER) filters the pickers.
 - [[Transaction]] — EXPENSE/INCOME/TRANSFER, sign convention, rules.
 - [[GraphQL API]] — API v2 (replaced by v3 on `feature/api-v3`): Postgraphile.
@@ -44,7 +44,7 @@ Schema/conventions: `../CLAUDE.md`.
 
 ## Screens
 
-- [[Home Screen]] — account carousel + quick expense.
+- [[Home Screen]] — account carousel, hold-to-arrange view, quick expense.
 - [[More Screen]] — expense/income/transfer form.
 - [[Transaction List Screen]] — month swiper, edit/delete, paid-only.
 - [[Report Screen]] — weekly bar, category pies/tables.

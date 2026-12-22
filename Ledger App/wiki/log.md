@@ -520,3 +520,14 @@ Added 72 tests (`yarn test:hooks`, now in CI), and set Jest `roots` to
 and `grep -r` over the repo are blocked, and the Read tool is denied.
 Updated [[Claude Code Setup]], [[Build and Test]], [[CI and Deployment]]
 and `../CLAUDE.md`.
+
+## [2026-12-22] update | Arrange accounts on Home
+
+Holding a Home card opens an arrange view to drag accounts into order
+(`feat/account-arrange-view`, plan in
+`changes/feat/account-arrange-view/plan.md`). The order is kept per
+device in `accountOrderState`; `orderedAccountsState` feeds Home, More,
+the balances drawer and account settings. Home now tracks the selected
+account by id. Checked in headless Chromium: drag with edge scroll,
+Done, and the order after a reload. Updated [[Home Screen]],
+[[State Management]], [[Account]] and `index.md`.

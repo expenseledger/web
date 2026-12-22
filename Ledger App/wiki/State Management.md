@@ -2,7 +2,7 @@
 type: concept
 tags: [architecture, state]
 sources: [src/common/shareState.ts]
-updated: 2026-10-19
+updated: 2026-12-22
 ---
 
 # State Management
@@ -13,7 +13,9 @@ copied into atoms.
 
 | Atom | Kind | Purpose |
 |---|---|---|
-| `accountsState` | `atom<Account[]>` | Loaded by `Layout`; patched after mutations ([[Balance Sync]]) |
+| `accountsState` | `atom<Account[]>` | Loaded by `Layout`, sorted by name; patched after mutations ([[Balance Sync]]) |
+| `accountOrderState` | `atomWithStorage` `"accountOrder"` | Account ids in the order arranged on [[Home Screen]] |
+| `orderedAccountsState` | derived | `orderAccounts`: arranged ids first, the rest by name. Lists read this; writes still go to `accountsState` |
 | `totalBalancesByCurrencyState` | derived | Balances summed per currency, shown in [[Bottom Menu]] |
 | `categoriesState` | `atom<Category[]>` | Loaded by `Layout` |
 | `toastState` | `atom<NotificationProps[]>` | Toast queue ([[Notifications]]) |

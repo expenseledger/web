@@ -1,8 +1,8 @@
 ---
 type: screen
 tags: [ui, screen]
-sources: [src/components/Home.tsx, src/components/AccountCard.tsx]
-updated: 2026-10-23
+sources: [src/components/Home.tsx, src/components/AccountCard.tsx, src/components/AccountArrange.tsx, src/common/useLongPress.ts]
+updated: 2026-12-22
 ---
 
 # Home Screen
@@ -12,7 +12,20 @@ Route `/`. The fast path: **add an expense** in a few taps.
 - **Account carousel**: Swiper (loop, pagination) of `AccountCard`s. Only
   the selected card shows its balance (others animate to 0 via
   `@react-spring/web`). Initial slide = `backToHomeParam.accountId` if present
-  ([[Routing and Layout]]).
+  ([[Routing and Layout]]). Cards follow `orderedAccountsState`
+  ([[State Management]]). The selected account is held by **id**, not
+  index (2026-12-22), so reordering keeps it.
+- **Arrange view** (2026-12-22): hold a card 500 ms (`useLongPress`;
+  moving 10 px cancels, so swipes don't trigger it), or press Enter/Space
+  on it. The carousel becomes `AccountArrange`: a strip of name-only
+  cards, about 3.5 in view, no loop. dnd-kit: touch picks up after a
+  250 ms hold, mouse after 5 px, keyboard with Space + arrows. Dragging
+  near an edge scrolls the strip. Each drop saves the order; **Done**
+  returns to the carousel on the same account.
+  - The lifted card is drawn by `DragOverlay`. Without it, the dragged
+    card's transform widened the strip and auto-scroll ran on forever.
+  - Card colors follow the account's place in the name order, so a card
+    keeps its color when moved.
 - Links for the selected account: **Transactions** →
   [[Transaction List Screen]], **Report** → [[Report Screen]] (passes
   `accountId` in router state).
@@ -21,7 +34,8 @@ Route `/`. The fast path: **add an expense** in a few taps.
 - **Add** → `addExpense` ([[Service Layer]]); on success patches the
   balance ([[Balance Sync]]), toasts, clears amount/description.
 - **More** → [[More Screen]], carrying the current form values in router
-  state (`accountIdx`, `categoryId`, `amount`, `date`).
+  state (`accountIdx` = index in the ordered list, `categoryId`, `amount`,
+  `date`).
 
 The picked category is held by id; with none picked, the first option
 (the one the dropdown shows) is used.

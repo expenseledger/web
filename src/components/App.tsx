@@ -25,7 +25,7 @@ const App: React.FC = () => {
     // Colours the browser/status bar to match the in-app theme.
     useEffect(() => {
         document
-            .querySelector('meta[name="theme-color"]')
+            .querySelector("meta[name=theme-color]")
             ?.setAttribute("content", setting.isDarkTheme ? themeColor.dark : themeColor.light);
     }, [setting.isDarkTheme]);
 

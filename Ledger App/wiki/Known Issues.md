@@ -69,10 +69,10 @@ Remove an entry once fixed and note it in [[log]].
 16. ~~**More: From/To stuck with two accounts**~~ — fixed 2026-12-28:
     each dropdown hid the other's account, so neither had another option.
     Picking the other side's account now swaps them. [[More Screen]]
-17. **Home: with two accounts, the first swipe left does nothing** — seen
-    2026-12-22 on the mock, before and after the card redesign. Swiper's
-    `loop` has no slide to put on the right, so only a swipe right moves.
-    New users start with two accounts. [[Home Screen]]
+17. ~~**Home: quick flicks ignored or landing on the wrong card**~~ —
+    fixed 2026-12-22 by turning off Swiper's `loop`, which moves slides
+    during a swipe and runs out of them with two or three accounts. Slow,
+    full drags always worked. [[Home Screen]]
 
 ## API v2 backend
 

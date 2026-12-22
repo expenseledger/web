@@ -260,7 +260,6 @@ const Home: React.FC = () => {
                 <CardSwiper
                     key={carouselKey}
                     modules={[Navigation, Pagination]}
-                    loop
                     spaceBetween={10}
                     pagination={true}
                     centeredSlides={true}

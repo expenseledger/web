@@ -91,6 +91,11 @@ setup.
   fixes" section (merged from the old `fix-bug` skill): reproduce, a
   failing test that shows the bug, `touch .claude/tests-locked`, fix,
   unlock, one `:bug:` commit, then record the fix in the wiki log.
+- `open-pr` (2026-12-23): opens a PR when the user asks for one. Checks,
+  screenshots of only the screens that changed, push, description. The
+  user uploads the images. Its `scripts/pr-shots.mjs` runs a scenario on
+  the mock backend with touch `hold` and `drag`, which `yarn ui-check`
+  can't do, and saves to `.git/pr-shots/<topic>/`.
 - `api-v3-service`: how to add or change a service call. Covers schema
   provenance, `graphql()` documents, codegen, Requests/Responses, the
   no-throw rule, `roundMoney`, paging, keeping `mockV3` in step, the

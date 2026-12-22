@@ -549,3 +549,10 @@ Cause: CSS scroll snapping follows the snapped card when the order
 changes. Removed snapping from `AccountArrange`. jsdom can't scroll, so
 the test in `Home.test.tsx` checks the strip's styles; the drags were
 measured in headless Chromium. Updated [[Home Screen]].
+
+## [2026-12-23] update | open-pr skill
+
+Added `.claude/skills/open-pr/` with `scripts/pr-shots.mjs`, a scenario
+runner for PR screenshots. Tried it on the account arrange view (PR #142).
+Kept apart from code-writing skills because opening a PR pushes. Updated
+[[Claude Code Setup]] and `index.md`.

@@ -55,7 +55,7 @@ Schema/conventions: `../CLAUDE.md`.
 ## Ops
 
 - [[Build and Test]] — scripts, Jest setup, coverage gaps, mock sign-in, `yarn ui-check`.
-- [[Claude Code Setup]] — CLAUDE.md, hooks, verifier agent, write-code and api-v3-service skills.
+- [[Claude Code Setup]] — CLAUDE.md, hooks, verifier agent, write-code, api-v3-service and open-pr skills.
 - [[CI and Deployment]] — GitHub Actions, Vercel, release-it.
 - [[Environment Variables]] — `VITE_*` config, dev proxy to API v3.
 - [[GraphQL Codegen]] — regenerating typed documents.

@@ -528,3 +528,16 @@ Added 72 tests (`yarn test:hooks`, now in CI), and set Jest `roots` to
 and `grep -r` over the repo are blocked, and the Read tool is denied.
 Updated [[Claude Code Setup]], [[Build and Test]], [[CI and Deployment]]
 and `../CLAUDE.md`.
+
+## [2026-12-23] fix | Home carousel forward swipe skipped an account
+
+Source: a screen recording from the user (Firefox, 2 accounts): swiping
+left to the next account spun past it and landed on the same one.
+Swiping back worked. Cause: `loop` with `centeredSlides` on 3 or fewer
+slides makes Swiper move two slides per forward swipe; with 2 accounts
+that is the starting account. Every Swiper version from 12.2 to 14.5 does
+this, so upgrading wouldn't help. Dropped `centeredSlides` and defaulted
+the initial slide to 0 (it was -1 with no account passed back). New
+`yarn swipe-check` failed before the fix and passes after, with 2 and 3
+accounts. Updated [[Home Screen]], [[Build and Test]],
+[[Claude Code Setup]] and `../CLAUDE.md`.

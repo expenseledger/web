@@ -36,6 +36,7 @@
         "release": "release-it",
         "lint": "eslint ./src/",
         "ui-check": "node scripts/ui-check.mjs",
+        "swipe-check": "node scripts/swipe-check.mjs",
         "lint:fix": "eslint ./src/ --fix",
         "format": "prettier --write './**/*.{js,jsx,ts,tsx,css,scss}'",
         "vercel": "vercel",

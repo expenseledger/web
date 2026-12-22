@@ -2,7 +2,7 @@
 type: synthesis
 tags: [bugs, tech-debt]
 sources: [src/]
-updated: 2026-12-15
+updated: 2026-12-22
 ---
 
 # Known Issues
@@ -66,6 +66,10 @@ Remove an entry once fixed and note it in [[log]].
     and `location.state`, so opening or reloading `/report` shows no
     accounts to pick. Also on `main`, so a separate PR ([[PR Split]]).
     [[Report Screen]]
+16. **Home: with two accounts, the first swipe left does nothing** — seen
+    2026-12-22 on the mock, before and after the card redesign. Swiper's
+    `loop` has no slide to put on the right, so only a swipe right moves.
+    New users start with two accounts. [[Home Screen]]
 
 ## API v2 backend
 

@@ -582,3 +582,15 @@ tab made it post to a different account than shown. The arrange view
 announces names and positions. Saving an order keeps other users' ids.
 The Tab bug was reproduced in headless Chromium. Updated [[Home Screen]],
 [[More Screen]] and [[State Management]].
+
+## [2026-12-22] update | Pastel balance cards and peeking carousel
+
+The user asked to improve the balance card and chose the look from
+mock-ups: flat pastel, no border, an icon per color, Radix wherever
+possible, neighbour cards peeking in. White text on the old gradients had a
+contrast of 1.3-1.7:1. `AccountCard` now uses Radix color steps, `Flex` and
+icons, and picks its color by account id instead of slide index. Radix has
+no carousel, so Swiper stays. Found while checking: with two accounts the
+carousel doesn't move on a left swipe, also on the old code ([[Known Issues]]
+16, not fixed here). Plan: `changes/claude/kind-mendel-ma7p6k/plan.md`.
+Updated [[Home Screen]], [[Account]], [[Known Issues]].

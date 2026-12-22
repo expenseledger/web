@@ -1,8 +1,8 @@
 ---
 type: ops
 tags: [tooling, testing]
-sources: [package.json, scripts/ui-check.mjs, src/mock/mockAuth.ts, jest.config.json, babel.config.json, src/setupTests.ts, src/tests/, eslint.config.js, .prettierrc]
-updated: 2026-12-16
+sources: [package.json, scripts/ui-check.mjs, scripts/swipe-check.mjs, src/mock/mockAuth.ts, jest.config.json, babel.config.json, src/setupTests.ts, src/tests/, eslint.config.js, .prettierrc]
+updated: 2026-12-23
 ---
 
 # Build and Test
@@ -13,6 +13,7 @@ updated: 2026-12-16
 | Dev without a backend | `yarn start` with `VITE_SERVER_URL=/mock/graphql`: the v3 mock, seeded with Cash and Bank (from `initializeUser`) and Euro, in memory until restart |
 | …and without Firebase | add `VITE_MOCK_AUTH=true`: app code gets a signed-in mock user (see "Mock sign-in" below) |
 | UI check | `yarn ui-check [routes…]` (see "UI check" below) |
+| Swipe check | `yarn swipe-check` (see "Swipe check" below) |
 | Claude Code hook tests | `yarn test:hooks` (`node --test`; Jest's `roots` is `src/` so `yarn test` skips them) — [[Claude Code Setup]] |
 | Type-check | `yarn compile` |
 | Prod build (`tsc && vite build` → `build/`) | `yarn build` |
@@ -87,3 +88,19 @@ Options and setup:
 The mock has no transactions, so the transaction list shows its "No
 data" empty state. The [[Claude Code Setup]] `verifier` agent and
 `CLAUDE.md`'s "Verifying your work" both use this check.
+
+## Swipe check
+
+`yarn swipe-check` (`scripts/swipe-check.mjs`) drives the Home account
+carousel in a real browser. Jest replaces Swiper with a plain list, so
+no Jest test can catch a swipe bug.
+
+1. Starts Vite on port 3101 with the mock API and mock sign-in (its own
+   process group, so stopping it also ends Vite, not just `yarn`).
+2. Sets the mock to 2 accounts, then 3, deleting or adding accounts.
+3. At 390×844 with touch, drags the carousel forward 4 times, then back
+   4 times. Each swipe must move exactly one account, wrapping around.
+4. On failure, saves `.ui-check/swipe-<n>-accounts.png`.
+
+`--base URL` and `CHROMIUM_PATH` work as in the UI check. It changes the
+mock's accounts, so restart a reused server afterwards.

@@ -15,7 +15,8 @@ setup.
 ## Instructions
 
 - `CLAUDE.md` (root) contains: commands; "Verifying your work" (lint,
-  test, build, `yarn ui-check`, each with its expected last line); the
+  test, build, `yarn ui-check`, and `yarn swipe-check` for the Home
+  carousel, each with its expected last line); the
   `plan.md` rule; conventions; and **Things Claude gets wrong**. Add a
   correction there when Claude repeats a mistake. The wiki holds the
   depth.

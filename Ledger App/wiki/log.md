@@ -587,6 +587,14 @@ and More) now reads "Expense added". The other success toasts
 ("AddIncome success", "AddTransfer success", …) keep their wording for
 now.
 
+## [2026-12-22] update | Plain wording for every success toast
+
+At the user's request, all success toasts now follow "<Thing> <past
+verb>", like "Expense added": Income added, Transfer added, Account
+created/updated/deleted, Category created/updated/deleted, Transaction
+updated/deleted. Error toasts keep their wording. Updated
+[[Notifications]].
+
 ## [2026-12-22] update | Arrange accounts on Home
 
 Holding a Home card opens an arrange view to drag accounts into order

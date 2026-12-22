@@ -2,7 +2,7 @@
 type: concept
 tags: [ui, feedback]
 sources: [src/service/helper/notificationHelper.ts, src/components/bases/Toast.tsx, src/components/bases/Notification.tsx]
-updated: 2026-12-20
+updated: 2026-12-22
 ---
 
 # Notifications
@@ -18,6 +18,8 @@ User feedback is toast-only.
     tapping "Add" five times shows one toast and restarts its timer;
   - at most `MAX_TOASTS` (3) are kept; the oldest goes first.
 - Types: primary, info, success, link, warning, danger, none.
+- Success wording: "<Thing> <past verb>", e.g. "Expense added",
+  "Account updated", "Transaction deleted" (2026-12-22).
 - Convention: every mutation handler toasts success/failure. Service
   errors are `console.log`ged and returned as `errorCode` (API v3
   `extensions.code`); `describeError(code, fallback)` in

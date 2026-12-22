@@ -33,7 +33,7 @@ const CategorySetting: React.FC = () => {
             .sort((a, b) => a.name.localeCompare(b.name));
 
         setCategories(newCategories);
-        addNotification("Create category successful", "success");
+        addNotification("Category created", "success");
     };
 
     const editCategoryHandler = async (id: string, name: string, type: CategoryType) => {
@@ -50,7 +50,7 @@ const CategorySetting: React.FC = () => {
             .sort((a, b) => a.name.localeCompare(b.name));
 
         setCategories(newCategories);
-        addNotification("Edit category successful", "success");
+        addNotification("Category updated", "success");
     };
     const editCategoryModal = (id: string, triggerer: React.ReactElement) => {
         const category = categories.find((c) => c.id === id);
@@ -78,7 +78,7 @@ const CategorySetting: React.FC = () => {
         const newCategories = categories.filter((x) => x.id !== id);
 
         setCategories(newCategories);
-        addNotification("Delete category successful", "success");
+        addNotification("Category deleted", "success");
     };
 
     return (

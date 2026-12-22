@@ -736,3 +736,15 @@ dropdown hid the other's account. Both now list every account, and picking
 the one on the other side swaps them. `Dropdown` now follows its
 `defaultValue`. Plan: issue #144. Updated [[More Screen]],
 [[Base Components]], [[Known Issues]].
+
+## [2026-12-22] update | Pastel balance cards and peeking carousel
+
+The user asked to improve the balance card and chose the look from
+mock-ups: flat pastel, no border, an icon per color, Radix wherever
+possible, neighbour cards peeking in. White text on the old gradients had a
+contrast of 1.3-1.7:1. `AccountCard` now uses Radix color steps, `Flex` and
+icons, and picks its color by account id instead of slide index. Radix has
+no carousel, so Swiper stays. Found while checking: with two accounts the
+carousel doesn't move on a left swipe, also on the old code ([[Known Issues]]
+16, not fixed here). Plan: `changes/claude/kind-mendel-ma7p6k/plan.md`.
+Updated [[Home Screen]], [[Account]], [[Known Issues]].

@@ -25,14 +25,12 @@ import { CSS } from "@dnd-kit/utilities";
 import { Flex, Text } from "@radix-ui/themes";
 import styled from "styled-components";
 import Account from "../service/model/Account";
-import { cardColors } from "./AccountCard";
+import { cardThemeFor } from "./AccountCard";
 import Button from "./bases/Button";
 
 interface AccountArrangeProps {
     /** Accounts in their current order. */
     accounts: Account[];
-    /** Color index of each account, so a card keeps its color when it moves. */
-    colorIdxOf: (account: Account) => number;
     selectedId: string;
     onReorder: (ids: string[]) => void;
     onDone: () => void;
@@ -57,40 +55,33 @@ const Item = styled.li`
     -webkit-touch-callout: none;
 `;
 
-const MiniCard = styled.div<{ $color: string; $image: string; $isLifted: boolean }>`
-    height: 72px;
-    padding: 8px;
-    border-radius: 8px;
-    color: white;
-    display: flex;
-    align-items: flex-end;
-    justify-content: flex-end;
-    text-align: right;
-    word-break: break-word;
-    background-color: ${(p) => p.$color};
-    background-image: ${(p) => p.$image};
-    box-shadow: ${(p) => (p.$isLifted ? "0 8px 20px rgba(0, 0, 0, 0.3)" : "none")};
-    transform: ${(p) => (p.$isLifted ? "scale(1.05)" : "none")};
-    transition:
-        box-shadow 150ms,
-        transform 150ms;
-`;
-
 interface CardFaceProps {
     account: Account;
-    colorIdx: number;
     isLifted?: boolean;
 }
 
-const CardFace: React.FC<CardFaceProps> = ({ account, colorIdx, isLifted = false }) => {
-    const [color, image] = cardColors[colorIdx % cardColors.length];
+const CardFace: React.FC<CardFaceProps> = ({ account, isLifted = false }) => {
+    const { color } = cardThemeFor(account.id);
 
     return (
-        <MiniCard $color={color} $image={image} $isLifted={isLifted}>
-            <Text weight="bold" size="2">
+        <Flex
+            height="72px"
+            p="2"
+            align="end"
+            justify="end"
+            style={{
+                backgroundColor: `var(--${color}-5)`,
+                borderRadius: "max(var(--radius-3), var(--radius-full))",
+                boxShadow: isLifted ? "var(--shadow-5)" : "none",
+                textAlign: "right",
+                transform: isLifted ? "scale(1.05)" : "none",
+                transition: "box-shadow 150ms, transform 150ms",
+                wordBreak: "break-word",
+            }}>
+            <Text weight="bold" size="2" color={color} highContrast>
                 {account.name}
             </Text>
-        </MiniCard>
+        </Flex>
     );
 };
 
@@ -98,11 +89,10 @@ const horizontalOnly: Modifier = ({ transform }) => ({ ...transform, y: 0 });
 
 interface SortableCardProps {
     account: Account;
-    colorIdx: number;
     isSelected: boolean;
 }
 
-const SortableCard: React.FC<SortableCardProps> = ({ account, colorIdx, isSelected }) => {
+const SortableCard: React.FC<SortableCardProps> = ({ account, isSelected }) => {
     const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
         id: account.id,
     });
@@ -130,7 +120,7 @@ const SortableCard: React.FC<SortableCardProps> = ({ account, colorIdx, isSelect
             {...listeners}
             aria-roledescription="sortable account"
             aria-label={account.name}>
-            <CardFace account={account} colorIdx={colorIdx} />
+            <CardFace account={account} />
         </Item>
     );
 };
@@ -195,18 +185,13 @@ const AccountArrange: React.FC<AccountArrangeProps> = (props) => {
                             <SortableCard
                                 key={a.id}
                                 account={a}
-                                colorIdx={props.colorIdxOf(a)}
                                 isSelected={a.id === props.selectedId}
                             />
                         ))}
                     </Strip>
                 </SortableContext>
                 {/* Drawn outside the strip, so it can't widen the strip while auto-scrolling. */}
-                <DragOverlay>
-                    {active && (
-                        <CardFace account={active} colorIdx={props.colorIdxOf(active)} isLifted />
-                    )}
-                </DragOverlay>
+                <DragOverlay>{active && <CardFace account={active} isLifted />}</DragOverlay>
             </DndContext>
         </Flex>
     );

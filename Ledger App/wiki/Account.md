@@ -34,8 +34,8 @@ interface Account { id: string; name: string; balance: number; currency: Currenc
   **directly**, not via an "Adjust balance" transaction (the v2 app
   posted a phantom INCOME/EXPENSE under category "Other"). Back on v3
   via `patchAccount` (2026-10-19; [[Settings Screens]]).
-- Home shows accounts as a swipeable card carousel (6 gradient colors
-  cycling by name order) — [[Home Screen]].
+- Home shows accounts as a swipeable card carousel (12 Radix colors,
+  picked by account id) — [[Home Screen]].
 - **Order** (2026-12-22): set by dragging on Home, saved per device in
   `localStorage` (`accountOrderState`), and used by Home, More's pickers,
   the balances drawer and account settings. Unarranged accounts follow

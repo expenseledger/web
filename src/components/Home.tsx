@@ -9,17 +9,16 @@ import {
     orderedAccountsState,
 } from "../common/shareState";
 import { useLongPress } from "../common/useLongPress";
-import { formatNumber, toNumber } from "../common/utils";
+import { toNumber } from "../common/utils";
 import dayjs from "../lib/dayjs";
 import { currencySymbols } from "../service/constants";
 import { mergeAccountOrder, replaceAccounts } from "../service/helper/accountHelper";
 import { categoriesFor } from "../service/helper/categoryHelper";
 import { useNotification } from "../service/helper/notificationHelper";
-import Account from "../service/model/Account";
 import { AddExpenseRequest } from "../service/model/Requests";
 import { addExpense } from "../service/transactionService";
 import AccountArrange from "./AccountArrange";
-import AccountCard from "./AccountCard";
+import AccountCard, { formatCardBalance } from "./AccountCard";
 import Button from "./bases/Button";
 import DateBox from "./bases/DateBox";
 import Dropdown from "./bases/Dropdown";
@@ -55,9 +54,49 @@ const StyledMoreButton = styled(Button)`
 `;
 
 const HoldArea = styled.div`
+    height: 100%;
     user-select: none;
     -webkit-user-select: none;
     -webkit-touch-callout: none;
+`;
+
+/** Lets the neighbour cards show in the page gutter, with the dots below the card. */
+const CardSwiper = styled(Swiper)`
+    && {
+        --swiper-pagination-color: var(--accent-9);
+        --swiper-pagination-bullet-inactive-color: var(--gray-8);
+        --swiper-pagination-bullet-inactive-opacity: 1;
+        overflow: visible;
+        padding-bottom: var(--space-5);
+    }
+
+    .swiper-pagination {
+        bottom: 0;
+    }
+
+    .swiper-pagination-bullet-active {
+        width: 20px;
+        border-radius: 4px;
+    }
+
+    /* Every card is as tall as the tallest one, e.g. when a long name wraps. */
+    .swiper-slide {
+        height: auto;
+        transition:
+            transform 0.3s,
+            opacity 0.3s;
+    }
+
+    .swiper-slide:not(.swiper-slide-active) {
+        transform: scaleY(0.9);
+        opacity: 0.7;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .swiper-slide {
+            transition: none;
+        }
+    }
 `;
 
 const Home: React.FC = () => {
@@ -107,8 +146,6 @@ const Home: React.FC = () => {
         setIsArranging(true);
     };
     const longPress = useLongPress(startArranging);
-    /** Colors follow the name order, so a card keeps its color when it moves. */
-    const colorIdxOf = (account: Account) => baseAccounts.findIndex((x) => x.id === account.id);
     const selectedCategory =
         categoryOptions.find((x) => x.id === currentValue.categoryId) ?? categoryOptions[0];
     const updateSelectedCategory = (value: string) => {
@@ -187,7 +224,6 @@ const Home: React.FC = () => {
             return (
                 <AccountArrange
                     accounts={accounts}
-                    colorIdxOf={colorIdxOf}
                     selectedId={selectedAccount?.id}
                     onReorder={(ids) => setAccountOrder((saved) => mergeAccountOrder(saved, ids))}
                     onDone={finishArranging}
@@ -202,7 +238,7 @@ const Home: React.FC = () => {
                     role="button"
                     // Focusing an off-screen card would scroll it into view unselected.
                     tabIndex={selectedAccount?.id === x.id ? 0 : -1}
-                    aria-label={`${x.name}, ${currencySymbols[x.currency]}${formatNumber(x.balance)}, hold to arrange accounts`}
+                    aria-label={`${x.name}, ${formatCardBalance(x.balance, currencySymbols[x.currency])}, hold to arrange accounts`}
                     onKeyDown={(e) => {
                         if (e.key === "Enter" || e.key === " ") {
                             e.preventDefault();
@@ -210,7 +246,7 @@ const Home: React.FC = () => {
                         }
                     }}>
                     <AccountCard
-                        id={colorIdxOf(x)}
+                        accountId={x.id}
                         balance={selectedAccount?.id === x.id ? x.balance : 0}
                         currency={currencySymbols[x.currency]}
                         name={x.name}
@@ -220,17 +256,19 @@ const Home: React.FC = () => {
         ));
 
         return (
-            <Swiper
-                key={carouselKey}
-                modules={[Navigation, Pagination]}
-                loop
-                spaceBetween={10}
-                pagination={true}
-                centeredSlides={true}
-                onSlideChange={(swipe) => updateSelectedAccount(accounts[swipe.realIndex]?.id)}
-                initialSlide={selectedIdx}>
-                {accountCards}
-            </Swiper>
+            <Box mx="-6" px="6" overflow="hidden">
+                <CardSwiper
+                    key={carouselKey}
+                    modules={[Navigation, Pagination]}
+                    loop
+                    spaceBetween={10}
+                    pagination={true}
+                    centeredSlides={true}
+                    onSlideChange={(swipe) => updateSelectedAccount(accounts[swipe.realIndex]?.id)}
+                    initialSlide={selectedIdx}>
+                    {accountCards}
+                </CardSwiper>
+            </Box>
         );
     };
 
@@ -243,7 +281,7 @@ const Home: React.FC = () => {
 
     return (
         <AnimatedPage>
-            <Box width="100%">{renderAccountCards()}</Box>
+            {renderAccountCards()}
             <Flex gap="4" my="4">
                 <Text weight="bold" color={color.primary as any}>
                     <Link

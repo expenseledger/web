@@ -42,6 +42,11 @@ scrolls the strip. The order is saved on this device and used app-wide.
   (found in the browser check).
 - Card colors follow the name order, so a card keeps its color when it
   moves. More still gets `accountIdx`, now an index in the ordered list.
+- Added at the user's request (2026-12-23): the `open-pr` skill with its
+  screenshot script, and a fix for `yarn ui-check` leaving its dev server
+  running (`scripts/ui-check.mjs`).
+- The strip has no scroll snapping: it hid a card dropped in the first
+  slot.
 
 ## Risks
 - Hold on a card vs Swiper's swipe: the hold must cancel if the

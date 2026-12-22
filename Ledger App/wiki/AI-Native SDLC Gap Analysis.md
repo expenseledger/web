@@ -57,7 +57,8 @@ OpenTelemetry dashboards) are marked optional.
   lint each edited file, optional test lock.
 - ✅ `plan.md` convention (`changes/<branch>/plan.md`,
   `changes/README.md`).
-- ✅ Skills: `fix-bug`, `api-v3-service`. ✅ Subagent: `verifier`.
+- ✅ Skills: `write-code` (includes bug fixes), `api-v3-service`.
+  ✅ Subagent: `verifier`.
 - ⬜ No hook yet keeps `plan.md` in step with the diff. For now that rule
   lives in `CLAUDE.md` and the verifier checks it.
 - ⬜ Reconcile with the unpushed `chore/tooling` branch (its own skills
@@ -72,7 +73,7 @@ OpenTelemetry dashboards) are marked optional.
 - ✅ UI feedback loop: `yarn ui-check`, running on the mock API with
   mock sign-in (`VITE_MOCK_AUTH`), saves screenshots and fails on errors
   ([[Build and Test]]).
-- ✅ Fail-first rule: in `CLAUDE.md` and the `fix-bug` skill, enforced
+- ✅ Fail-first rule: in `CLAUDE.md` and the `write-code` skill, enforced
   while `.claude/tests-locked` exists.
 - ⬜ `yarn ui-check` is not in CI yet (it needs `npx playwright install
   chromium` in the workflow).

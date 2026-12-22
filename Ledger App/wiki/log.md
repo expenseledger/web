@@ -531,3 +531,13 @@ the balances drawer and account settings. Home now tracks the selected
 account by id. Checked in headless Chromium: drag with edge scroll,
 Done, and the order after a reload. Updated [[Home Screen]],
 [[State Management]], [[Account]] and `index.md`.
+
+## [2026-12-22] update | write-code skill replaces fix-bug
+
+Added `.claude/skills/write-code/`, adapted from ledger-api-v3's
+`write-code` (sent by backend agent, 2026-12-22): place the change, TDD
+slices, gitmoji shortcode commits as you go, never push. Dropped its DDD,
+ktlint and domain-model-review parts. Merged `fix-bug` into it as "Bug
+fixes" and deleted `fix-bug`; the `protect-paths.mjs` comment now points
+there. Updated [[Claude Code Setup]], [[AI-Native SDLC Gap Analysis]] and
+`index.md`.

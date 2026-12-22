@@ -594,3 +594,16 @@ no carousel, so Swiper stays. Found while checking: with two accounts the
 carousel doesn't move on a left swipe, also on the old code ([[Known Issues]]
 16, not fixed here). Plan: `changes/claude/kind-mendel-ma7p6k/plan.md`.
 Updated [[Home Screen]], [[Account]], [[Known Issues]].
+
+## [2026-12-22] fix | Account carousel no longer loops
+
+The previous entry described [[Known Issues]] 16 wrongly: slow drags work
+with two accounts, and quick flicks are what fail, with three accounts too.
+Swiper's `loop` moves slides during a swipe and runs out of them. Turned it
+off; touch tests with 2, 3 and 4 accounts never land on a wrong card. Test:
+`Home.test.tsx`, "keeps the account cards in a fixed order, without
+looping". When simulating swipes, pass 50% of the card width or finish
+within 300 ms, or Swiper rightly springs back.
+The user asked to keep the plan in a GitHub issue: #141 replaces
+`changes/claude/kind-mendel-ma7p6k/plan.md`.
+Updated [[Home Screen]], [[Known Issues]].

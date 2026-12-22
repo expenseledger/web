@@ -9,7 +9,7 @@ updated: 2026-12-26
 
 Route `/`. The fast path: **add an expense** in a few taps.
 
-- **Account carousel**: Swiper (loop, pagination) of `AccountCard`s. The
+- **Account carousel**: Swiper (pagination, no loop) of `AccountCard`s. The
   neighbour cards peek in from the page gutter: the Swiper overflows into a
   `Box mx="-6" px="6"` that clips it, so `-6`/`6` must match the
   `Container px` in `Layout`. The dots sit below the card. Only the
@@ -18,6 +18,8 @@ Route `/`. The fast path: **add an expense** in a few taps.
   ([[Routing and Layout]]). Cards follow `orderedAccountsState`
   ([[State Management]]). The selected account is held by **id**, not
   index (2026-12-22), so reordering keeps it.
+- **Don't turn `loop` back on**: with two or three slides, quick flicks get
+  lost or land on the wrong card ([[Known Issues]] 16).
 - **Card look**: Radix only. `cardThemes` in `AccountCard.tsx` pairs 12 Radix
   colors with 12 Radix icons: background is step 5, text step 12
   (`highContrast`), icon step 7. A test checks that text contrast is at

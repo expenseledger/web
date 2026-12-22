@@ -33,7 +33,11 @@ jest.mock("uuid", () => ({
 
 // Swiper ships ESM only; a plain list is enough here.
 jest.mock("swiper/react", () => ({
-    Swiper: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+    Swiper: ({ children, loop = false }: { children: React.ReactNode; loop?: boolean }) => (
+        <div data-testid="account-carousel" data-loop={String(loop)}>
+            {children}
+        </div>
+    ),
     SwiperSlide: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 
@@ -82,6 +86,15 @@ describe("Home", () => {
             "Other",
             "Transport",
         ]);
+    });
+
+    // Swiper's loop mode moves slides while the user swipes. With two or three
+    // accounts it runs out of slides, so quick flicks are lost or land on the
+    // wrong card. jsdom can't swipe, so this guards the setting itself.
+    it("keeps the account cards in a fixed order, without looping", async () => {
+        await renderHome();
+
+        expect(screen.getByTestId("account-carousel")).toHaveAttribute("data-loop", "false");
     });
 
     it("adds the expense with the category shown", async () => {

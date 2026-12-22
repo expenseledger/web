@@ -556,3 +556,11 @@ Added `.claude/skills/open-pr/` with `scripts/pr-shots.mjs`, a scenario
 runner for PR screenshots. Tried it on the account arrange view (PR #142).
 Kept apart from code-writing skills because opening a PR pushes. Updated
 [[Claude Code Setup]] and `index.md`.
+
+## [2026-12-23] fix | ui-check left its dev server running
+
+`yarn ui-check` started Vite through `yarn` and killed only `yarn`, so
+Vite kept port 3100 and the next run failed with "Port 3100 is already in
+use". It now starts Vite directly and stops it when the script ends.
+Checked with back-to-back runs and a run that fails to open Chromium.
+Updated [[Build and Test]].

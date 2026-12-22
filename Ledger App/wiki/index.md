@@ -30,6 +30,7 @@ Schema/conventions: `../CLAUDE.md`.
 - [[Balance Sync]] — how local account balances are patched.
 - [[Base Components]] — reusable UI wrappers over Radix.
 - [[Notifications]] — toast system.
+- [[PWA]] — manifest, icons, theme colour, safe areas, service worker.
 
 ## Domain (entity)
 

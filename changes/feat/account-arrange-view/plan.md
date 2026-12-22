@@ -1,6 +1,6 @@
 # Plan: Reorder accounts from a Home arrange view
 
-Status: approved
+Status: done
 
 ## Goal
 Hold an account card on Home to open an arrange view: a strip of small
@@ -18,11 +18,14 @@ scrolls the strip. The order is saved on this device and used app-wide.
 - `src/components/AccountArrange.tsx` (new): no loop, opens on the
   current card, name-only cards, hold delay ~250 ms, edge auto-scroll,
   keyboard sensor, Done button. Saves the order on every drop.
-- `src/components/AccountCard.tsx`: `user-select: none`,
-  `-webkit-touch-callout: none`.
+- `src/components/AccountCard.tsx`: export `cardColors` for the strip.
+  (`user-select: none` and `-webkit-touch-callout: none` went on the
+  hold area in Home instead.)
+- `src/common/useLongPress.ts` (new): the hold for Home's cards.
 - `Layout.tsx` (balances drawer), `More.tsx` (pickers),
   `AccountSetting.tsx`: show the ordered list. The settings list sort
   by name is replaced.
+- Not changed: Report keeps its own account list.
 - Wiki: Home Screen, Account, State Management, `index.md`, `log.md`.
 
 ## Order of work
@@ -32,6 +35,13 @@ scrolls the strip. The order is saved on this device and used app-wide.
 4. Arrange view and its tests: open on hold, keyboard reorder, Done
    keeps the selected account, order persists after remount.
 5. Switch the other screens to the ordered list.
+
+## Departures from the plan
+- The lifted card is drawn by dnd-kit's `DragOverlay`. Without it, the
+  card's transform widened the strip and edge auto-scroll never stopped
+  (found in the browser check).
+- Card colors follow the name order, so a card keeps its color when it
+  moves. More still gets `accountIdx`, now an index in the ordered list.
 
 ## Risks
 - Hold on a card vs Swiper's swipe: the hold must cancel if the

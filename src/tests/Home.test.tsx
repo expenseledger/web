@@ -1,8 +1,8 @@
-import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { createStore } from "jotai";
 import { MemoryRouter, Outlet, Route, Routes } from "react-router-dom";
 import Home from "../components/Home";
-import { accountsState, categoriesState } from "../common/shareState";
+import { accountOrderState, accountsState, categoriesState } from "../common/shareState";
 import { createAccount } from "../service/accountService";
 import { getUserData } from "../service/userService";
 import { renderWithProviders } from "./bases/testUtils";
@@ -39,10 +39,9 @@ jest.mock("swiper/react", () => ({
 
 jest.mock("swiper/modules", () => ({}));
 
-async function renderHome() {
+async function renderHome(store = createStore()) {
     await createAccount({ name: "Cash", currency: "THB" });
     const { accounts, categories } = await getUserData();
-    const store = createStore();
     store.set(accountsState, accounts);
     store.set(categoriesState, categories);
     renderWithProviders(
@@ -62,6 +61,7 @@ async function renderHome() {
 describe("Home", () => {
     beforeEach(async () => {
         jest.restoreAllMocks();
+        localStorage.clear();
         await resetMockV3();
         await initializeUserWithoutAccounts();
     });
@@ -91,5 +91,140 @@ describe("Home", () => {
 
         await waitFor(() => expect(mutate).toHaveBeenCalled());
         expect(mutate.mock.calls[0][0].variables.categoryId).toBe(bills.id);
+    });
+
+    describe("arranging accounts", () => {
+        const cardNames = () =>
+            screen
+                .getAllByRole("button", { name: /hold to arrange accounts/ })
+                .map((c) => c.getAttribute("aria-label").split(",")[0]);
+        const arrangedNames = () =>
+            within(screen.getByRole("region", { name: "Arrange accounts" }))
+                .getAllByRole("button", { name: /^(?!Done)/ })
+                .map((c) => c.getAttribute("aria-label"));
+
+        /** dnd-kit adds its key listener on the next tick. */
+        const nextTick = () => act(() => new Promise((r) => setTimeout(r, 0)));
+
+        /** Opens the arrange view and moves Bank one place right, by keyboard. */
+        async function moveBankRight() {
+            // jsdom has no layout: place the strip's cards 100px apart.
+            jest.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (
+                this: Element
+            ) {
+                const idx = this.matches("li") ? [...this.parentElement.children].indexOf(this) : 0;
+                const left = idx * 100;
+
+                return {
+                    x: left,
+                    y: 0,
+                    left,
+                    top: 0,
+                    right: left + 90,
+                    bottom: 72,
+                    width: 90,
+                    height: 72,
+                } as DOMRect;
+            });
+            fireEvent.keyDown(
+                screen.getByRole("button", { name: "Bank, hold to arrange accounts" }),
+                {
+                    key: "Enter",
+                }
+            );
+            const bank = screen.getByRole("button", { name: "Bank" });
+            bank.focus();
+            fireEvent.keyDown(bank, { code: "Space" });
+            await nextTick();
+            fireEvent.keyDown(bank, { code: "ArrowRight" });
+            await nextTick();
+            fireEvent.keyDown(bank, { code: "Space" });
+        }
+
+        async function renderWithAccounts(order: string[] = []) {
+            await createAccount({ name: "Bank", currency: "THB" });
+            await createAccount({ name: "Wallet", currency: "THB" });
+            const store = createStore();
+            const { accounts } = await getUserData();
+            const idOf = (name: string) => accounts.find((a) => a.name === name)?.id;
+            store.set(accountOrderState, order.map(idOf));
+            await renderHome(store);
+
+            return {
+                store,
+                idOf: (name: string) => store.get(accountsState).find((a) => a.name === name).id,
+            };
+        }
+
+        it("shows the cards in the saved order", async () => {
+            await renderWithAccounts(["Wallet"]);
+
+            expect(cardNames()).toEqual(["Wallet", "Bank", "Cash"]);
+        });
+
+        it("opens the arrange view when a card is held", async () => {
+            jest.useFakeTimers();
+            try {
+                await renderWithAccounts();
+                const card = screen.getByRole("button", { name: "Bank, hold to arrange accounts" });
+
+                fireEvent.pointerDown(card);
+                act(() => jest.advanceTimersByTime(500));
+
+                expect(arrangedNames()).toEqual(["Bank", "Cash", "Wallet"]);
+            } finally {
+                jest.useRealTimers();
+            }
+        });
+
+        it("doesn't open the arrange view on a quick tap", async () => {
+            jest.useFakeTimers();
+            try {
+                await renderWithAccounts();
+                const card = screen.getByRole("button", { name: "Bank, hold to arrange accounts" });
+
+                fireEvent.pointerDown(card);
+                act(() => jest.advanceTimersByTime(200));
+                fireEvent.pointerUp(card);
+                act(() => jest.advanceTimersByTime(500));
+
+                expect(screen.queryByRole("region", { name: "Arrange accounts" })).toBeNull();
+            } finally {
+                jest.useRealTimers();
+            }
+        });
+
+        it("saves the new order and shows it after Done", async () => {
+            const { store, idOf } = await renderWithAccounts();
+
+            await moveBankRight();
+
+            await waitFor(() =>
+                expect(store.get(accountOrderState)).toEqual([
+                    idOf("Cash"),
+                    idOf("Bank"),
+                    idOf("Wallet"),
+                ])
+            );
+            expect(JSON.parse(localStorage.getItem("accountOrder"))).toEqual(
+                store.get(accountOrderState)
+            );
+
+            fireEvent.click(screen.getByRole("button", { name: "Done" }));
+
+            expect(cardNames()).toEqual(["Cash", "Bank", "Wallet"]);
+        });
+
+        it("keeps the front account selected when it moves", async () => {
+            const { idOf } = await renderWithAccounts();
+
+            await moveBankRight();
+            await waitFor(() => expect(arrangedNames()).toEqual(["Cash", "Bank", "Wallet"]));
+            fireEvent.click(screen.getByRole("button", { name: "Done" }));
+
+            expect(screen.getByRole("link", { name: "Transactions" }).getAttribute("href")).toBe(
+                `/account/${idOf("Bank")}/transactionList`
+            );
+        });
     });
 });

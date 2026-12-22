@@ -2,7 +2,12 @@ import React from "react";
 import { Outlet, useLocation, useNavigate, useOutletContext } from "react-router-dom";
 import styled from "styled-components";
 import pj from "../../package.json";
-import { accountsState, categoriesState, totalBalancesByCurrencyState } from "../common/shareState";
+import {
+    accountsState,
+    categoriesState,
+    orderedAccountsState,
+    totalBalancesByCurrencyState,
+} from "../common/shareState";
 import { log } from "../common/utils";
 import { auth } from "../lib/firebase";
 import { getUserData } from "../service/userService";
@@ -11,7 +16,7 @@ import { useSignIn } from "./hoc/WithAuthProtection";
 import Menu from "./menu/Menu";
 import { Box, Container, Heading } from "@radix-ui/themes";
 import { color } from "../common/constants";
-import { useAtom, useAtomValue } from "jotai";
+import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { AnimatePresence } from "motion/react";
 import withRetry from "../service/helper/retryHelper";
 import { useNotification } from "../service/helper/notificationHelper";
@@ -39,7 +44,8 @@ export function useBackToHome() {
 }
 
 const Layout: React.FC = () => {
-    const [accounts, setAccounts] = useAtom(accountsState);
+    const setAccounts = useSetAtom(accountsState);
+    const orderedAccounts = useAtomValue(orderedAccountsState);
     const [, setCategories] = useAtom(categoriesState);
     const totalBalances = useAtomValue(totalBalancesByCurrencyState);
     const [isLoading, setIsLoading] = React.useState(true);
@@ -108,7 +114,7 @@ const Layout: React.FC = () => {
                 </React.Suspense>
             </Container>
             <Menu
-                accounts={accounts}
+                accounts={orderedAccounts}
                 totalBalances={totalBalances}
                 signOutFunc={() => auth.signOut()}
                 version={pj.version}

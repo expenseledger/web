@@ -1,16 +1,24 @@
-import React, { useCallback, useEffect } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import styled from "styled-components";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { accountsState, categoriesState } from "../common/shareState";
+import {
+    accountOrderState,
+    accountsState,
+    categoriesState,
+    orderedAccountsState,
+} from "../common/shareState";
+import { useLongPress } from "../common/useLongPress";
 import { toNumber } from "../common/utils";
 import dayjs from "../lib/dayjs";
 import { currencySymbols } from "../service/constants";
 import { replaceAccounts } from "../service/helper/accountHelper";
 import { categoriesFor } from "../service/helper/categoryHelper";
 import { useNotification } from "../service/helper/notificationHelper";
+import Account from "../service/model/Account";
 import { AddExpenseRequest } from "../service/model/Requests";
 import { addExpense } from "../service/transactionService";
+import AccountArrange from "./AccountArrange";
 import AccountCard from "./AccountCard";
 import Button from "./bases/Button";
 import DateBox from "./bases/DateBox";
@@ -20,7 +28,7 @@ import { Box, Flex, Grid, Text } from "@radix-ui/themes";
 import { FileIcon, ListBulletIcon } from "@radix-ui/react-icons";
 import { color } from "../common/constants";
 import { BackToHomeParam, useBackToHome } from "./Layout";
-import { useAtom } from "jotai";
+import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import AnimatedPage from "./AnimatedPage";
 import { Navigation, Pagination } from "swiper/modules";
 import { describeError } from "../service/helper/errorHelper";
@@ -46,6 +54,12 @@ const StyledMoreButton = styled(Button)`
     width: 100px;
 `;
 
+const HoldArea = styled.div`
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+`;
+
 const Home: React.FC = () => {
     const backToHomeParam = useLocation().state as BackToHomeParam;
     const initialState: CurrentValue = {
@@ -56,7 +70,12 @@ const Home: React.FC = () => {
         date: dayjs().format("YYYY-MM-DD"),
         description: "",
     };
-    const [accounts, setAccounts] = useAtom(accountsState);
+    const [baseAccounts, setAccounts] = useAtom(accountsState);
+    const accounts = useAtomValue(orderedAccountsState);
+    const setAccountOrder = useSetAtom(accountOrderState);
+    const [isArranging, setIsArranging] = useState(false);
+    /** Bumped when arranging ends, so the carousel restarts on the selected card. */
+    const [carouselKey, setCarouselKey] = useState(0);
     const [categories] = useAtom(categoriesState);
     const categoryOptions = categoriesFor(categories, "EXPENSE");
     const { addNotification } = useNotification();
@@ -82,6 +101,14 @@ const Home: React.FC = () => {
         0
     );
     const selectedAccount = accounts[selectedIdx];
+    const startArranging = () => {
+        // Pin the front card, so it stays selected wherever it moves.
+        updateSelectedAccount(selectedAccount?.id);
+        setIsArranging(true);
+    };
+    const longPress = useLongPress(startArranging);
+    /** Colors follow the name order, so a card keeps its color when it moves. */
+    const colorIdxOf = (account: Account) => baseAccounts.findIndex((x) => x.id === account.id);
     const selectedCategory =
         categoryOptions.find((x) => x.id === currentValue.categoryId) ?? categoryOptions[0];
     const updateSelectedCategory = (value: string) => {
@@ -120,7 +147,7 @@ const Home: React.FC = () => {
             const response = await addExpense(request);
 
             if (response.transaction) {
-                setAccounts(replaceAccounts(accounts, [response.transaction.fromAccount]));
+                setAccounts(replaceAccounts(baseAccounts, [response.transaction.fromAccount]));
                 addNotification("AddExpense sucess", "success");
 
                 setCurrentValue({
@@ -146,20 +173,50 @@ const Home: React.FC = () => {
         });
     };
 
+    const finishArranging = () => {
+        setIsArranging(false);
+        setCarouselKey((k) => k + 1);
+    };
+
     const renderAccountCards = () => {
-        const accountCards = accounts.map((x, idx) => (
-            <SwiperSlide key={x.id}>
-                <AccountCard
-                    id={idx}
-                    balance={selectedAccount?.id === x.id ? x.balance : 0}
-                    currency={currencySymbols[x.currency]}
-                    name={x.name}
+        if (isArranging) {
+            return (
+                <AccountArrange
+                    accounts={accounts}
+                    colorIdxOf={colorIdxOf}
+                    selectedId={selectedAccount?.id}
+                    onReorder={setAccountOrder}
+                    onDone={finishArranging}
                 />
+            );
+        }
+
+        const accountCards = accounts.map((x) => (
+            <SwiperSlide key={x.id}>
+                <HoldArea
+                    {...longPress}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`${x.name}, hold to arrange accounts`}
+                    onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            startArranging();
+                        }
+                    }}>
+                    <AccountCard
+                        id={colorIdxOf(x)}
+                        balance={selectedAccount?.id === x.id ? x.balance : 0}
+                        currency={currencySymbols[x.currency]}
+                        name={x.name}
+                    />
+                </HoldArea>
             </SwiperSlide>
         ));
 
         return (
             <Swiper
+                key={carouselKey}
                 modules={[Navigation, Pagination]}
                 loop
                 spaceBetween={10}

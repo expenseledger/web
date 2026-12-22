@@ -1,7 +1,7 @@
 import React from "react";
 import { useLocation } from "react-router-dom";
 import styled from "styled-components";
-import { accountsState, categoriesState } from "../common/shareState";
+import { accountsState, categoriesState, orderedAccountsState } from "../common/shareState";
 import { toNumber } from "../common/utils";
 import dayjs from "../lib/dayjs";
 import { currencySymbols, TransactionType } from "../service/constants";
@@ -18,7 +18,7 @@ import Dropdown from "./bases/Dropdown";
 import TextBox from "./bases/TextBox";
 import { Box, Flex, Grid, Tabs, Text } from "@radix-ui/themes";
 import { useBackToHome } from "./Layout";
-import { useAtom } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import AnimatedPage from "./AnimatedPage";
 import { describeError } from "../service/helper/errorHelper";
 interface CurrentValue {
@@ -44,7 +44,8 @@ const StyledAddButton = styled(Button)`
 `;
 
 const More: React.FC = () => {
-    const [accounts, setAccounts] = useAtom(accountsState);
+    const [baseAccounts, setAccounts] = useAtom(accountsState);
+    const accounts = useAtomValue(orderedAccountsState);
     const [categories] = useAtom(categoriesState);
     const { addNotification } = useNotification();
     const [isLoading, setIsLoading] = React.useState(false);
@@ -162,7 +163,7 @@ const More: React.FC = () => {
             const response = await addExpense(request);
 
             if (response.transaction) {
-                setAccounts(replaceAccounts(accounts, [response.transaction.fromAccount]));
+                setAccounts(replaceAccounts(baseAccounts, [response.transaction.fromAccount]));
                 addNotification("AddExpense sucess", "success");
 
                 return true;
@@ -200,7 +201,7 @@ const More: React.FC = () => {
             const response = await addIncome(request);
 
             if (response.transaction) {
-                setAccounts(replaceAccounts(accounts, [response.transaction.toAccount]));
+                setAccounts(replaceAccounts(baseAccounts, [response.transaction.toAccount]));
                 addNotification("AddIncome sucess", "success");
 
                 return true;
@@ -250,7 +251,7 @@ const More: React.FC = () => {
 
             if (response.transaction) {
                 setAccounts(
-                    replaceAccounts(accounts, [
+                    replaceAccounts(baseAccounts, [
                         response.transaction.fromAccount,
                         response.transaction.toAccount,
                     ])

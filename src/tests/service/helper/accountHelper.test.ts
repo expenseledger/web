@@ -1,5 +1,6 @@
 import {
     mapAccountFromServer,
+    orderAccounts,
     replaceAccounts,
     sumBalancesByCurrency,
 } from "../../../service/helper/accountHelper";
@@ -18,6 +19,20 @@ describe("accountHelper", () => {
                     balance: { amount: 100, currency: "THB" },
                 })
             ).toEqual(cash);
+        });
+    });
+
+    describe("orderAccounts", () => {
+        it("keeps name order when nothing was arranged", () => {
+            expect(orderAccounts([bank, cash, wallet], [])).toEqual([bank, cash, wallet]);
+        });
+
+        it("puts arranged accounts first, then the rest by name", () => {
+            expect(orderAccounts([wallet, cash, bank], ["3"])).toEqual([wallet, bank, cash]);
+        });
+
+        it("ignores ids of accounts that are gone", () => {
+            expect(orderAccounts([bank, cash], ["9", "1", "2"])).toEqual([cash, bank]);
         });
     });
 

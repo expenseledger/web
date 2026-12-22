@@ -36,6 +36,7 @@ interface AccountArrangeProps {
     onDone: () => void;
 }
 
+/** No scroll snapping: it follows the snapped card on a reorder and hides the dropped one. */
 const Strip = styled.ul`
     display: flex;
     gap: 8px;
@@ -43,13 +44,11 @@ const Strip = styled.ul`
     padding: 4px 0 8px;
     list-style: none;
     overflow-x: auto;
-    scroll-snap-type: x proximity;
 `;
 
 const Item = styled.li`
     /* About 3.5 cards in view, so the cut-off one shows the strip scrolls. */
     flex: 0 0 calc((100% - 3 * 8px) / 3.5);
-    scroll-snap-align: start;
     touch-action: manipulation;
     user-select: none;
     -webkit-user-select: none;

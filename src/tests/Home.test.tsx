@@ -215,6 +215,25 @@ describe("Home", () => {
             expect(cardNames()).toEqual(["Cash", "Bank", "Wallet"]);
         });
 
+        it("doesn't let the strip snap, so a dropped card stays in view", async () => {
+            await renderWithAccounts();
+            fireEvent.keyDown(
+                screen.getByRole("button", { name: "Bank, hold to arrange accounts" }),
+                { key: "Enter" }
+            );
+            const strip = screen.getByRole("button", { name: "Bank" }).parentElement;
+            const css = [...document.styleSheets]
+                .flatMap((sheet) => [...sheet.cssRules] as CSSStyleRule[])
+                .filter((rule) => rule.selectorText && strip.matches(rule.selectorText))
+                .map((rule) => rule.cssText)
+                .join("\n");
+
+            // jsdom can't scroll. On a reorder, a snapping strip follows the card
+            // it was snapped to and scrolls away from the dropped one.
+            expect(css).toContain("overflow-x: auto");
+            expect(css).not.toContain("scroll-snap-type");
+        });
+
         it("keeps the front account selected when it moves", async () => {
             const { idOf } = await renderWithAccounts();
 

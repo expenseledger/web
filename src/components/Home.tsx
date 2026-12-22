@@ -149,15 +149,19 @@ const Home: React.FC = () => {
                 />
             </SwiperSlide>
         ));
-        const initialSlideIdx = accounts.findIndex((x) => x.id === backToHomeParam?.accountId);
+        const initialSlideIdx = Math.max(
+            accounts.findIndex((x) => x.id === backToHomeParam?.accountId),
+            0
+        );
 
+        // No centeredSlides: with loop and 3 or fewer slides, Swiper then moves
+        // two slides per forward swipe (`yarn swipe-check` covers this).
         return (
             <Swiper
                 modules={[Navigation, Pagination]}
                 loop
                 spaceBetween={10}
                 pagination={true}
-                centeredSlides={true}
                 onSlideChange={(swipe) => updateSelectedAccount(swipe.realIndex)}
                 initialSlide={initialSlideIdx}>
                 {accountCards}

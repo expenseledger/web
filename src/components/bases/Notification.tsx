@@ -53,15 +53,9 @@ function mapColor(type: NotificationType): string {
     }
 }
 
+/** Only the icon is coloured; step 11 is readable on the neutral card in light and dark. */
 function colorVars(type: NotificationType): Record<string, string> {
-    const hue = mapColor(type);
-
-    return {
-        "--toast-a8": `var(--${hue}-a8)`,
-        "--toast-9": `var(--${hue}-9)`,
-        // Readable on step 9: white for most scales, dark for light ones like amber and sky.
-        "--toast-contrast": `var(--${hue}-contrast)`,
-    };
+    return { "--toast-icon": `var(--${mapColor(type)}-11)` };
 }
 
 const TypeIcon: React.FC<{ type: NotificationType }> = ({ type }) => {
@@ -248,10 +242,6 @@ const bounce = keyframes`
     40% { transform: translateY(-3px); }
     70% { transform: translateY(1px); }
 `;
-const ripple = keyframes`
-    from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--toast-contrast) 60%, transparent); }
-    to { box-shadow: 0 0 0 10px transparent; }
-`;
 
 const ToastRoot = styled(RadixToast.Root)`
     position: absolute;
@@ -273,31 +263,27 @@ const ToastRoot = styled(RadixToast.Root)`
         outline-offset: 2px;
     }
 
-    /* Solid card on Radix Themes' Card: filled with the type's step-9 colour, like Radix's
-       "solid" variant, with text in that scale's contrast colour. */
+    /* Minimal solid card on Radix Themes' Card: opaque neutral panel, hairline edge. */
     .toast-card {
         --card-padding: var(--space-2);
-        --card-background-color: var(--toast-9);
-        color: var(--toast-contrast);
+        --card-background-color: var(--color-panel-solid);
+        color: var(--gray-12);
         width: 100%;
         height: 100%;
         padding-left: var(--space-3);
-        border-radius: var(--radius-5);
+        border-radius: var(--radius-4);
+        /* Not a --shadow-N token: those add a ring of their own outside the hairline. */
         box-shadow:
-            var(--shadow-4),
-            0 12px 28px -12px var(--toast-a8);
+            0 1px 2px var(--black-a2),
+            0 8px 24px -8px var(--black-a5);
         animation: ${cardIn} 450ms ${springOut} backwards;
 
-        /* A soft top highlight and a hairline edge give the flat fill some depth. */
         &::before {
             border-radius: inherit;
-            background-image: linear-gradient(180deg, rgb(255 255 255 / 0.14), transparent 60%);
         }
         &::after {
             border-radius: inherit;
-            box-shadow:
-                inset 0 0 0 1px rgb(0 0 0 / 0.08),
-                inset 0 1px 0 rgb(255 255 255 / 0.18);
+            box-shadow: inset 0 0 0 1px var(--gray-a5);
         }
     }
 
@@ -334,12 +320,9 @@ const ToastRoot = styled(RadixToast.Root)`
         display: grid;
         place-items: center;
         flex: none;
-        width: 28px;
-        height: 28px;
-        border-radius: 999px;
-        color: var(--toast-9);
-        background: var(--toast-contrast);
-        box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
+        width: 20px;
+        height: 20px;
+        color: var(--toast-icon);
         animation: ${badgePop} 400ms ${overshoot} 80ms backwards;
 
         svg {
@@ -359,11 +342,6 @@ const ToastRoot = styled(RadixToast.Root)`
             animation: ${dotPop} 300ms ${overshoot} 420ms backwards;
         }
     }
-    &[data-type="success"] .toast-badge {
-        animation:
-            ${badgePop} 400ms ${overshoot} 80ms backwards,
-            ${ripple} 700ms ease-out 450ms;
-    }
     &[data-type="danger"] .toast-badge {
         animation:
             ${badgePop} 400ms ${overshoot} 80ms backwards,
@@ -382,15 +360,9 @@ const ToastRoot = styled(RadixToast.Root)`
             ${bounce} 500ms ease-out 650ms;
     }
 
-    /* Dismiss button, in the card's contrast colour. */
     .toast-close {
         flex: none;
         margin: 0;
-        color: var(--toast-contrast);
-
-        &:hover {
-            background-color: color-mix(in srgb, var(--toast-contrast) 18%, transparent);
-        }
     }
 
     @media (prefers-reduced-motion: reduce) {

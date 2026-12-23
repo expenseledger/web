@@ -616,6 +616,14 @@ fixes" and deleted `fix-bug`; the `protect-paths.mjs` comment now points
 there. Updated [[Claude Code Setup]], [[AI-Native SDLC Gap Analysis]] and
 `index.md`.
 
+## [2026-12-23] update | Toasts are neutral and minimal
+
+The user didn't like the colour-filled cards and asked for "solid
+minimal". The card is now an opaque neutral panel for every type, and
+only the icon carries the type's colour. Removed the badge circle, the
+top highlight, the coloured glow and the success ripple. Behaviour is
+unchanged. Updated [[Notifications]].
+
 ## [2026-12-23] fix | Dropped card scrolled out of the arrange strip
 
 Dropping a card in the first slot scrolled the strip 126 px, hiding it.

@@ -2,7 +2,7 @@
 type: concept
 tags: [ui, feedback]
 sources: [src/service/helper/notificationHelper.ts, src/components/bases/Toast.tsx, src/components/bases/Notification.tsx]
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # Notifications
@@ -40,15 +40,15 @@ one copy.
   fixed, z-index 1100 (above Drawer/Menu at 1000), width
   `min(360px, 100vw − 24px)`, below the safe-area inset; landmark
   "Notifications (F8)".
-- **Card**: solid fill in the type's step-9 colour (Radix's "solid"
-  look: grass, red, amber, sky, blue, gray for `none`), with text and
-  ✕ in that scale's `--<color>-contrast`: white for most, dark for
-  amber and sky, so every type stays readable. A badge in the contrast
-  colour holds an animated icon (✓ draws itself, ✕ draws then shakes,
-  ! pulses, i bounces; `none` has no badge), and a plain dismiss
-  `IconButton`. The first version (same day) was a see-through glass
-  card with a countdown ring around ✕; the user switched to solid and
-  removed the ring because it looked like a loading spinner.
+- **Card**: minimal and neutral. Opaque `--color-panel-solid` with a
+  `--gray-a5` hairline, a soft shadow and `--gray-12` text, the same for
+  every type. (Not a `--shadow-N` token: those add a second outline.) Only the 20px icon is coloured, in the type's step 11
+  (`--toast-icon`): grass, red, amber, sky or blue. Icons animate (✓
+  draws itself, ✕ draws then shakes, ! pulses, i bounces; `none` has no
+  icon). The dismiss button is a plain gray ghost `IconButton`. Tried
+  and dropped at the user's request: see-through glass, a countdown ring
+  around ✕ (it looked like a loading spinner), and a card filled with
+  the type's colour.
 - **Deck**: newest in front; older toasts tuck behind it (10px lower,
   5% smaller, content hidden, at most 3 visible). Mouse hover or focus
   (a tap on touch: Radix gives each toast `tabIndex=0`) fans them into a

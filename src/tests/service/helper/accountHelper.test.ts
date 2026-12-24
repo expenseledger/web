@@ -1,5 +1,6 @@
 import {
     mapAccountFromServer,
+    mergeAccountOrder,
     orderAccounts,
     replaceAccounts,
     sumBalancesByCurrency,
@@ -33,6 +34,17 @@ describe("accountHelper", () => {
 
         it("ignores ids of accounts that are gone", () => {
             expect(orderAccounts([bank, cash], ["9", "1", "2"])).toEqual([cash, bank]);
+        });
+    });
+
+    describe("mergeAccountOrder", () => {
+        it("saves the new order and keeps ids it doesn't know, in their order", () => {
+            expect(mergeAccountOrder(["9", "1", "8", "2"], ["2", "1"])).toEqual([
+                "2",
+                "1",
+                "9",
+                "8",
+            ]);
         });
     });
 

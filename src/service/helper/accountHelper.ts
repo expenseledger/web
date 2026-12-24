@@ -24,6 +24,14 @@ export function orderAccounts(accounts: Account[], ids: string[]): Account[] {
     });
 }
 
+/**
+ * The order to save after the user arranged `ids`. Ids it doesn't know are
+ * kept at the end: they can belong to another user of this device.
+ */
+export function mergeAccountOrder(saved: string[], ids: string[]): string[] {
+    return [...ids, ...saved.filter((id) => !ids.includes(id))];
+}
+
 export function replaceAccounts(accounts: Account[], updated: Account[]): Account[] {
     const byId = new Map(updated.filter((a) => a).map((a) => [a.id, a]));
 

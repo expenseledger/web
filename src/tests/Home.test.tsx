@@ -263,6 +263,23 @@ describe("Home", () => {
             );
         });
 
+        it("keeps the order another user saved on this device", async () => {
+            const { store, idOf } = await renderWithAccounts();
+            act(() => store.set(accountOrderState, ["other-2", "other-1"]));
+
+            await moveBankRight();
+
+            await waitFor(() =>
+                expect(store.get(accountOrderState)).toEqual([
+                    idOf("Cash"),
+                    idOf("Bank"),
+                    idOf("Wallet"),
+                    "other-2",
+                    "other-1",
+                ])
+            );
+        });
+
         it("announces moves by account name and position", async () => {
             await renderWithAccounts();
             const said: string[] = [];

@@ -12,7 +12,7 @@ import { useLongPress } from "../common/useLongPress";
 import { formatNumber, toNumber } from "../common/utils";
 import dayjs from "../lib/dayjs";
 import { currencySymbols } from "../service/constants";
-import { replaceAccounts } from "../service/helper/accountHelper";
+import { mergeAccountOrder, replaceAccounts } from "../service/helper/accountHelper";
 import { categoriesFor } from "../service/helper/categoryHelper";
 import { useNotification } from "../service/helper/notificationHelper";
 import Account from "../service/model/Account";
@@ -189,7 +189,7 @@ const Home: React.FC = () => {
                     accounts={accounts}
                     colorIdxOf={colorIdxOf}
                     selectedId={selectedAccount?.id}
-                    onReorder={setAccountOrder}
+                    onReorder={(ids) => setAccountOrder((saved) => mergeAccountOrder(saved, ids))}
                     onDone={finishArranging}
                 />
             );

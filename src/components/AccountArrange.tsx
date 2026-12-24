@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
+    Announcements,
     DndContext,
     DragEndEvent,
     DragOverlay,
@@ -8,6 +9,7 @@ import {
     Modifier,
     MouseSensor,
     TouchSensor,
+    UniqueIdentifier,
     closestCenter,
     useSensor,
     useSensors,
@@ -156,6 +158,20 @@ const AccountArrange: React.FC<AccountArrangeProps> = (props) => {
         }
     };
 
+    const nameOf = (id: UniqueIdentifier) => props.accounts.find((a) => a.id === id)?.name;
+    const positionOf = (id: UniqueIdentifier) =>
+        `position ${ids.indexOf(String(id)) + 1} of ${ids.length}`;
+    /** For screen readers; dnd-kit's own messages read out the account ids. */
+    const announcements: Announcements = {
+        onDragStart: ({ active }) => `Picked up ${nameOf(active.id)}: ${positionOf(active.id)}.`,
+        onDragOver: ({ active, over }) =>
+            over ? `Moving ${nameOf(active.id)}: ${positionOf(over.id)}.` : undefined,
+        onDragEnd: ({ active, over }) =>
+            `${nameOf(active.id)} dropped at ${positionOf((over ?? active).id)}.`,
+        onDragCancel: ({ active }) =>
+            `Move cancelled. ${nameOf(active.id)} is back at ${positionOf(active.id)}.`,
+    };
+
     return (
         <Flex direction="column" gap="2" aria-label="Arrange accounts" role="region">
             <Flex justify="between" align="center">
@@ -165,6 +181,7 @@ const AccountArrange: React.FC<AccountArrangeProps> = (props) => {
                 <Button value="Done" type="primary" size="small" onClickHandler={props.onDone} />
             </Flex>
             <DndContext
+                accessibility={{ announcements }}
                 sensors={sensors}
                 collisionDetection={closestCenter}
                 modifiers={[horizontalOnly]}

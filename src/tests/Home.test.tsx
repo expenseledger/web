@@ -263,6 +263,30 @@ describe("Home", () => {
             );
         });
 
+        it("announces moves by account name and position", async () => {
+            await renderWithAccounts();
+            const said: string[] = [];
+            const observer = new MutationObserver(() => {
+                const text = document.querySelector("[id^=DndLiveRegion]")?.textContent;
+                if (text && text !== said[said.length - 1]) {
+                    said.push(text);
+                }
+            });
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true,
+                characterData: true,
+            });
+
+            await moveBankRight();
+            await nextTick();
+            observer.disconnect();
+
+            expect(said[0]).toMatch(/Bank.*position 1 of 3/);
+            expect(said).toContain("Moving Bank: position 2 of 3.");
+            expect(said[said.length - 1]).toBe("Bank dropped at position 2 of 3.");
+        });
+
         it("names each card with its balance", async () => {
             const { store } = await renderWithAccounts();
             const balances: Record<string, number> = { Bank: 25000, Cash: 120.5, Wallet: 0 };

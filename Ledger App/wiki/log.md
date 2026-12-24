@@ -564,3 +564,13 @@ Vite kept port 3100 and the next run failed with "Port 3100 is already in
 use". It now starts Vite directly and stops it when the script ends.
 Checked with back-to-back runs and a run that fails to open Chromium.
 Updated [[Build and Test]].
+
+## [2026-12-24] fix | Review findings on the account arrange view
+
+Five findings from the PR #142 review, each fixed with a failing test
+first. Home: Tab reaches only the selected card, and its label includes
+the balance. More holds its accounts by id, as an order change in another
+tab made it post to a different account than shown. The arrange view
+announces names and positions. Saving an order keeps other users' ids.
+The Tab bug was reproduced in headless Chromium. Updated [[Home Screen]],
+[[More Screen]] and [[State Management]].

@@ -2,7 +2,7 @@
 type: screen
 tags: [ui, screen]
 sources: [src/components/Home.tsx, src/components/AccountCard.tsx, src/components/AccountArrange.tsx, src/common/useLongPress.ts]
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 # Home Screen
@@ -29,6 +29,11 @@ Route `/`. The fast path: **add an expense** in a few taps.
     and hid a card dropped in the first slot.
   - Card colors follow the account's place in the name order, so a card
     keeps its color when moved.
+- **Accessibility** (2026-12-24): only the selected card is focusable.
+  Swiper ignores native scrolling, so tabbing to an off-screen card
+  showed it without selecting it. The card's label includes its balance,
+  because `aria-label` replaces the card's text. The arrange view passes
+  its own `announcements`; dnd-kit's defaults read out account ids.
 - Links for the selected account: **Transactions** →
   [[Transaction List Screen]], **Report** → [[Report Screen]] (passes
   `accountId` in router state).
@@ -37,8 +42,7 @@ Route `/`. The fast path: **add an expense** in a few taps.
 - **Add** → `addExpense` ([[Service Layer]]); on success patches the
   balance ([[Balance Sync]]), toasts, clears amount/description.
 - **More** → [[More Screen]], carrying the current form values in router
-  state (`accountIdx` = index in the ordered list, `categoryId`, `amount`,
-  `date`).
+  state (`accountId`, `categoryId`, `amount`, `date`).
 
 The picked category is held by id; with none picked, the first option
 (the one the dropdown shows) is used.

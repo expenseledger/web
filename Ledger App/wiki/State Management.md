@@ -2,7 +2,7 @@
 type: concept
 tags: [architecture, state]
 sources: [src/common/shareState.ts]
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 # State Management
@@ -23,7 +23,13 @@ copied into atoms.
 | `pageSettingState` | `atomWithStorage` `"pageSetting"` | `{ isDarkTheme }` |
 | `isHideBalanceOnMenuState` | `atomWithStorage` | Mask balances in menu |
 
-`atomWithStorage` → persisted in `localStorage`, per device.
+`atomWithStorage` → persisted in `localStorage`, per device. It also
+follows changes made in other tabs, so the account order can change under
+an open screen: hold accounts by id, never by index.
+
+`accountOrder` isn't tied to a user. `mergeAccountOrder` keeps ids it
+doesn't know when saving, so users sharing a device keep their orders.
+Ids of deleted accounts stay in it too; `orderAccounts` ignores them.
 
 ## Currency
 

@@ -1,6 +1,6 @@
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { createStore } from "jotai";
-import { MemoryRouter, Outlet, Route, Routes } from "react-router-dom";
+import { MemoryRouter, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import Home from "../components/Home";
 import { accountOrderState, accountsState, categoriesState } from "../common/shareState";
 import { createAccount } from "../service/accountService";
@@ -39,6 +39,8 @@ jest.mock("swiper/react", () => ({
 
 jest.mock("swiper/modules", () => ({}));
 
+const MoreStub = () => <output>{useLocation().state.accountId}</output>;
+
 async function renderHome(store = createStore()) {
     await createAccount({ name: "Cash", currency: "THB" });
     const { accounts, categories } = await getUserData();
@@ -49,6 +51,7 @@ async function renderHome(store = createStore()) {
             <Routes>
                 <Route element={<Outlet context={{ setBackToHomeParam: jest.fn() }} />}>
                     <Route path="/" element={<Home />} />
+                    <Route path="/more" element={<MoreStub />} />
                 </Route>
             </Routes>
         </MemoryRouter>,
@@ -91,6 +94,16 @@ describe("Home", () => {
 
         await waitFor(() => expect(mutate).toHaveBeenCalled());
         expect(mutate.mock.calls[0][0].variables.categoryId).toBe(bills.id);
+    });
+
+    it("opens More with the id of the account on the front card", async () => {
+        const store = await renderHome();
+
+        fireEvent.click(screen.getByRole("button", { name: "More" }));
+
+        expect((await screen.findByRole("status")).textContent).toBe(
+            store.get(accountsState)[0].id
+        );
     });
 
     describe("arranging accounts", () => {

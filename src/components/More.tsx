@@ -22,8 +22,9 @@ import { useAtom, useAtomValue } from "jotai";
 import AnimatedPage from "./AnimatedPage";
 import { describeError } from "../service/helper/errorHelper";
 interface CurrentValue {
-    fromAccountIdx: number;
-    toAccountIdx: number;
+    /** Held by id: the order can change while this screen is open. */
+    fromAccountId: string;
+    toAccountId: string;
     categoryId: string;
     amount: string;
     /** What the to account receives when the transfer crosses currencies. */
@@ -33,7 +34,7 @@ interface CurrentValue {
 }
 
 interface HomeProps {
-    accountIdx: number;
+    accountId: string;
     categoryId: string;
     amount: string;
     date: string;
@@ -51,10 +52,14 @@ const More: React.FC = () => {
     const [isLoading, setIsLoading] = React.useState(false);
     const location = useLocation();
     const homeProps = location.state as HomeProps;
-    const fromAccountIdx = homeProps?.accountIdx ?? 0;
+    const initialFromIdx = Math.max(
+        accounts.findIndex((x) => x.id === homeProps?.accountId),
+        0
+    );
     const initialCurrentValue: CurrentValue = {
-        fromAccountIdx,
-        toAccountIdx: accounts.length > 1 ? (fromAccountIdx + 1) % accounts.length : undefined,
+        fromAccountId: accounts[initialFromIdx]?.id,
+        toAccountId:
+            accounts.length > 1 ? accounts[(initialFromIdx + 1) % accounts.length].id : undefined,
         categoryId: homeProps?.categoryId,
         amount: homeProps?.amount ?? "",
         convertedAmount: "",
@@ -62,6 +67,8 @@ const More: React.FC = () => {
         description: "",
     };
     const [currentValue, setCurrentValue] = React.useState<CurrentValue>(initialCurrentValue);
+    const fromAccount = accounts.find((x) => x.id === currentValue.fromAccountId);
+    const toAccount = accounts.find((x) => x.id === currentValue.toAccountId);
     const [transactionTypeTabActive, setTransactionTypeTabActive] = React.useState([
         true,
         false,
@@ -94,16 +101,13 @@ const More: React.FC = () => {
         updateField("categoryId", category?.id);
     };
     const updateSelectedFromAccount = (value: string) => {
-        const idx = accounts.findIndex((x) => x.name === value);
-        setBackToHomeParam({
-            accountId: accounts[idx].id,
-        });
+        const { id } = accounts.find((x) => x.name === value);
+        setBackToHomeParam({ accountId: id });
 
-        updateField("fromAccountIdx", idx);
+        updateField("fromAccountId", id);
     };
     const updateSelectedToAccount = (value: string) => {
-        const idx = accounts.findIndex((x) => x.name === value);
-        updateField("toAccountIdx", idx);
+        updateField("toAccountId", accounts.find((x) => x.name === value).id);
     };
     const updateSelectedDate = (value: string) => updateField("date", value);
     const updateExpense = (value: string) => updateField("amount", value);
@@ -140,7 +144,7 @@ const More: React.FC = () => {
     };
 
     const doAddExpense = async () => {
-        const { fromAccountIdx, amount, date, description } = currentValue;
+        const { amount, date, description } = currentValue;
 
         try {
             const numberedAmount = toNumber(amount);
@@ -151,7 +155,7 @@ const More: React.FC = () => {
                 return false;
             }
 
-            const account = accounts[fromAccountIdx];
+            const account = fromAccount;
             const request: AddExpenseRequest = {
                 amount: { amount: numberedAmount, currency: account.currency },
                 categoryId: selectedCategory?.id,
@@ -178,7 +182,7 @@ const More: React.FC = () => {
     };
 
     const doAddIncome = async () => {
-        const { fromAccountIdx, amount, date, description } = currentValue;
+        const { amount, date, description } = currentValue;
 
         try {
             const numberedAmount = toNumber(amount);
@@ -189,7 +193,7 @@ const More: React.FC = () => {
                 return false;
             }
 
-            const account = accounts[fromAccountIdx];
+            const account = fromAccount;
             const request: AddIncomeRequest = {
                 amount: { amount: numberedAmount, currency: account.currency },
                 categoryId: selectedCategory?.id,
@@ -216,12 +220,9 @@ const More: React.FC = () => {
     };
 
     const doAddTransfer = async () => {
-        const { fromAccountIdx, toAccountIdx, amount, convertedAmount, date, description } =
-            currentValue;
+        const { amount, convertedAmount, date, description } = currentValue;
 
         try {
-            const fromAccount = accounts[fromAccountIdx];
-            const toAccount = accounts[toAccountIdx];
             const isCrossCurrency = fromAccount?.currency !== toAccount?.currency;
             const numberedAmount = toNumber(amount);
             const numberedConvertedAmount = toNumber(convertedAmount);
@@ -338,35 +339,29 @@ const More: React.FC = () => {
             <>
                 {render(
                     "From",
-                    accounts[currentValue.fromAccountIdx],
+                    fromAccount,
                     updateSelectedFromAccount,
-                    accounts[currentValue.fromAccountIdx]?.name,
-                    accounts.filter((x) => x.id !== accounts[currentValue.toAccountIdx]?.id)
+                    fromAccount?.name,
+                    accounts.filter((x) => x.id !== toAccount?.id)
                 )}
                 {render(
                     "To",
-                    accounts[currentValue.toAccountIdx],
+                    toAccount,
                     updateSelectedToAccount,
-                    accounts[currentValue.toAccountIdx]?.name,
-                    accounts.filter((x) => x.id !== accounts[currentValue.fromAccountIdx]?.id)
+                    toAccount?.name,
+                    accounts.filter((x) => x.id !== fromAccount?.id)
                 )}
                 {renderConvertedAmount()}
             </>
         ) : (
-            render(
-                "Account",
-                accounts[currentValue.fromAccountIdx],
-                updateSelectedFromAccount,
-                accounts[currentValue.fromAccountIdx]?.name,
-                null
-            )
+            render("Account", fromAccount, updateSelectedFromAccount, fromAccount?.name, null)
         );
     };
 
     const renderConvertedAmount = () => {
-        const toCurrency = accounts[currentValue.toAccountIdx]?.currency;
+        const toCurrency = toAccount?.currency;
 
-        if (toCurrency === accounts[currentValue.fromAccountIdx]?.currency) {
+        if (toCurrency === fromAccount?.currency) {
             return null;
         }
 
@@ -428,9 +423,7 @@ const More: React.FC = () => {
                             type="number"
                             value={currentValue.amount}
                             addOn={{
-                                text: currencySymbols[
-                                    accounts[currentValue.fromAccountIdx]?.currency
-                                ],
+                                text: currencySymbols[fromAccount?.currency],
                                 position: "front",
                             }}
                         />

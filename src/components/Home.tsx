@@ -169,7 +169,11 @@ const Home: React.FC = () => {
 
     const toMorePage = () => {
         navigate("/more", {
-            state: { ...currentValue, accountIdx: selectedIdx, categoryId: selectedCategory?.id },
+            state: {
+                ...currentValue,
+                accountId: selectedAccount?.id,
+                categoryId: selectedCategory?.id,
+            },
         });
     };
 

@@ -48,6 +48,17 @@ scrolls the strip. The order is saved on this device and used app-wide.
 - The strip has no scroll snapping: it hid a card dropped in the first
   slot.
 
+## Review fixes (PR #142, 2026-12-24)
+Each fix starts with a failing test.
+1. Home: Tab reaches only the selected card. Focusing an off-screen one
+   scrolled it into view without selecting it.
+2. Home: a card's label includes its balance.
+3. More: hold the from and to accounts by id. Home passes `accountId`,
+   not `accountIdx`, so the More tests change their router state.
+4. Arrange view: announce the account name and position, not its id.
+5. Saving an order keeps ids it doesn't know, so users sharing a device
+   keep theirs. Ids of deleted accounts stay in storage.
+
 ## Risks
 - Hold on a card vs Swiper's swipe: the hold must cancel if the
   finger moves; riskiest step.

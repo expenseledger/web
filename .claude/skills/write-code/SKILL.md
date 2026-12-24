@@ -25,7 +25,10 @@ Before any test, find where the behaviour belongs:
   reaches it.
 - **State** (`src/common/shareState.ts`): shared or persisted values;
   derive with an atom instead of copying state into components.
-- **Component**: rendering and wiring only. Reuse `src/components/bases/`.
+- **Component**: rendering and wiring only. Reuse `src/components/bases/`,
+  then Radix Themes: lay out with `Flex`, `Grid` and `Box` props. Use
+  styled-components only for visuals Radix has no prop for, such as
+  gradients and transitions.
 
 If the change is non-trivial, offer options with a recommendation and wait
 for the user to pick.

@@ -9,7 +9,7 @@ import {
     orderedAccountsState,
 } from "../common/shareState";
 import { useLongPress } from "../common/useLongPress";
-import { toNumber } from "../common/utils";
+import { formatNumber, toNumber } from "../common/utils";
 import dayjs from "../lib/dayjs";
 import { currencySymbols } from "../service/constants";
 import { replaceAccounts } from "../service/helper/accountHelper";
@@ -202,7 +202,7 @@ const Home: React.FC = () => {
                     role="button"
                     // Focusing an off-screen card would scroll it into view unselected.
                     tabIndex={selectedAccount?.id === x.id ? 0 : -1}
-                    aria-label={`${x.name}, hold to arrange accounts`}
+                    aria-label={`${x.name}, ${currencySymbols[x.currency]}${formatNumber(x.balance)}, hold to arrange accounts`}
                     onKeyDown={(e) => {
                         if (e.key === "Enter" || e.key === " ") {
                             e.preventDefault();

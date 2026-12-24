@@ -140,7 +140,7 @@ describe("Home", () => {
                 } as DOMRect;
             });
             fireEvent.keyDown(
-                screen.getByRole("button", { name: "Bank, hold to arrange accounts" }),
+                screen.getByRole("button", { name: /^Bank,.*hold to arrange accounts/ }),
                 {
                     key: "Enter",
                 }
@@ -179,7 +179,9 @@ describe("Home", () => {
             jest.useFakeTimers();
             try {
                 await renderWithAccounts();
-                const card = screen.getByRole("button", { name: "Bank, hold to arrange accounts" });
+                const card = screen.getByRole("button", {
+                    name: /^Bank,.*hold to arrange accounts/,
+                });
 
                 fireEvent.pointerDown(card);
                 act(() => jest.advanceTimersByTime(500));
@@ -194,7 +196,9 @@ describe("Home", () => {
             jest.useFakeTimers();
             try {
                 await renderWithAccounts();
-                const card = screen.getByRole("button", { name: "Bank, hold to arrange accounts" });
+                const card = screen.getByRole("button", {
+                    name: /^Bank,.*hold to arrange accounts/,
+                });
 
                 fireEvent.pointerDown(card);
                 act(() => jest.advanceTimersByTime(200));
@@ -231,7 +235,7 @@ describe("Home", () => {
         it("doesn't let the strip snap, so a dropped card stays in view", async () => {
             await renderWithAccounts();
             fireEvent.keyDown(
-                screen.getByRole("button", { name: "Bank, hold to arrange accounts" }),
+                screen.getByRole("button", { name: /^Bank,.*hold to arrange accounts/ }),
                 { key: "Enter" }
             );
             const strip = screen.getByRole("button", { name: "Bank" }).parentElement;
@@ -257,6 +261,26 @@ describe("Home", () => {
             expect(screen.getByRole("link", { name: "Transactions" }).getAttribute("href")).toBe(
                 `/account/${idOf("Bank")}/transactionList`
             );
+        });
+
+        it("names each card with its balance", async () => {
+            const { store } = await renderWithAccounts();
+            const balances: Record<string, number> = { Bank: 25000, Cash: 120.5, Wallet: 0 };
+            act(() =>
+                store.set(accountsState, (accounts) =>
+                    accounts.map((a) => ({ ...a, balance: balances[a.name] }))
+                )
+            );
+
+            expect(
+                screen
+                    .getAllByRole("button", { name: /hold to arrange accounts/ })
+                    .map((c) => c.getAttribute("aria-label"))
+            ).toEqual([
+                "Bank, ฿25,000.00, hold to arrange accounts",
+                "Cash, ฿120.50, hold to arrange accounts",
+                "Wallet, ฿0.00, hold to arrange accounts",
+            ]);
         });
 
         it("lets Tab reach only the selected card", async () => {

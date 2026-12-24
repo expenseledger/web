@@ -258,5 +258,16 @@ describe("Home", () => {
                 `/account/${idOf("Bank")}/transactionList`
             );
         });
+
+        it("lets Tab reach only the selected card", async () => {
+            await renderWithAccounts();
+
+            // Focusing an off-screen card would scroll it into view without selecting it.
+            expect(
+                screen
+                    .getAllByRole("button", { name: /hold to arrange accounts/ })
+                    .map((c) => c.tabIndex)
+            ).toEqual([0, -1, -1]);
+        });
     });
 });

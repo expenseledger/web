@@ -200,7 +200,8 @@ const Home: React.FC = () => {
                 <HoldArea
                     {...longPress}
                     role="button"
-                    tabIndex={0}
+                    // Focusing an off-screen card would scroll it into view unselected.
+                    tabIndex={selectedAccount?.id === x.id ? 0 : -1}
                     aria-label={`${x.name}, hold to arrange accounts`}
                     onKeyDown={(e) => {
                         if (e.key === "Enter" || e.key === " ") {

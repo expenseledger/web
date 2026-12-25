@@ -1,7 +1,7 @@
 ---
 type: meta
 tags: [index]
-updated: 2026-12-16
+updated: 2026-12-25
 ---
 
 # Index
@@ -56,7 +56,7 @@ Schema/conventions: `../CLAUDE.md`.
 ## Ops
 
 - [[Build and Test]] — scripts, Jest setup, coverage gaps, mock sign-in, `yarn ui-check`.
-- [[Claude Code Setup]] — CLAUDE.md, hooks, verifier agent, fix-bug and api-v3-service skills.
+- [[Claude Code Setup]] — CLAUDE.md, hooks, verifier agent, dev team plugin, fix-bug and api-v3-service skills.
 - [[CI and Deployment]] — GitHub Actions, Vercel, release-it.
 - [[Environment Variables]] — `VITE_*` config, dev proxy to API v3.
 - [[GraphQL Codegen]] — regenerating typed documents.

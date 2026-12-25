@@ -528,3 +528,14 @@ Added 72 tests (`yarn test:hooks`, now in CI), and set Jest `roots` to
 and `grep -r` over the repo are blocked, and the Read tool is denied.
 Updated [[Claude Code Setup]], [[Build and Test]], [[CI and Deployment]]
 and `../CLAUDE.md`.
+
+## [2026-12-25] update | Dev team plugin
+
+The user wants to lead a team of agents across many repos. Created the
+public plugin repo `oat9002/oat-dev-team` (`/dev-team:team`, developer,
+reviewer, verifier) and turned it on in `settings.json`. Gave this repo's
+`verifier` a memory. Found that cloud sessions turn agent memory off, so
+`settings.json` sets `CLAUDE_CODE_DISABLE_AUTO_MEMORY=0`. Tested in a
+throwaway repo: the hook blocked a reviewer edit, and a new reviewer
+recalled a saved lesson. Not yet tested: loading the plugin in a new cloud
+session, and a full team task. Updated [[Claude Code Setup]], `index.md`.

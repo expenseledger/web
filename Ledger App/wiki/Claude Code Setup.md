@@ -2,7 +2,7 @@
 type: ops
 tags: [ai, tooling, claude-code]
 sources: [CLAUDE.md, .claude/settings.json, .claude/hooks/, .claude/agents/, .claude/skills/, changes/README.md, .github/copilot-instructions.md]
-updated: 2026-12-16
+updated: 2026-12-25
 ---
 
 # Claude Code Setup
@@ -80,7 +80,32 @@ setup.
   lint, test and build, then `yarn ui-check` on the affected routes plus
   two neighbouring screens, and reads the screenshots. It checks the
   diff against `CLAUDE.md` conventions and `changes/<branch>/plan.md`,
-  then gives PASS/FAIL with findings. It never edits.
+  then gives PASS/FAIL with findings. It never edits code. It keeps its own
+  memory (see below).
+
+## Dev team plugin (`oat9002/oat-dev-team`)
+
+`/dev-team:team <task>` runs a task with a team of agents. The human is the
+lead: they approve the plan (Gate 1) and check the result (Gate 2). Use it for
+work with several steps. A normal session is cheaper for a small fix.
+
+- **Loop:** `developer` builds a task, then `reviewer` and `verifier` check it.
+  Findings go back to the developer until both pass. It stops and asks after 5
+  rounds, or when a problem survives 2 fixes. It uses this repo's `verifier`,
+  not the plugin's.
+- **Where it lives:** the agents and the skill are in the public repo
+  `oat9002/oat-dev-team`, shared by many projects. `extraKnownMarketplaces` and
+  `enabledPlugins` in `settings.json` load it. App rules stay here in
+  `CLAUDE.md` and the project skills.
+- **Memory:** each agent saves short lessons in `.claude/agent-memory/<agent>/`
+  (`dev-team-developer`, `dev-team-reviewer`, `verifier`). They come only from
+  confirmed results and the lead's feedback, and the lead sees them before they
+  are committed. This repo is public, so they are too.
+- **`CLAUDE_CODE_DISABLE_AUTO_MEMORY` is `0` in `settings.json`** because cloud
+  sessions turn agent memory off by default (seen 2026-12-25). It also turns on
+  Claude's own auto memory for the main session.
+- The plugin's hook blocks edits by `reviewer` and `verifier` outside their own
+  memory folder. It doesn't cover changes made through Bash.
 
 ## Skills (`.claude/skills/`)
 

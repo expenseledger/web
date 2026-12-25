@@ -1,5 +1,19 @@
 {
     "$schema": "https://json.schemastore.org/claude-code-settings.json",
+    "env": {
+        "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "0"
+    },
+    "extraKnownMarketplaces": {
+        "oat-dev-team": {
+            "source": {
+                "source": "github",
+                "repo": "oat9002/oat-dev-team"
+            }
+        }
+    },
+    "enabledPlugins": {
+        "dev-team@oat-dev-team": true
+    },
     "permissions": {
         "allow": [
             "Bash(yarn lint:*)",

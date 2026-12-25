@@ -2,7 +2,7 @@
 type: concept
 tags: [ui, feedback]
 sources: [src/service/helper/notificationHelper.ts, src/components/bases/Toast.tsx, src/components/bases/Notification.tsx]
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Notifications
@@ -40,15 +40,16 @@ one copy.
   fixed, z-index 1100 (above Drawer/Menu at 1000), width
   `min(360px, 100vw − 24px)`, below the safe-area inset; landmark
   "Notifications (F8)".
-- **Card**: minimal and neutral. Opaque `--color-panel-solid` with a
-  `--gray-a5` hairline, a soft shadow and `--gray-12` text, the same for
-  every type. (Not a `--shadow-N` token: those add a second outline.) Only the 20px icon is coloured, in the type's step 11
-  (`--toast-icon`): grass, red, amber, sky or blue. Icons animate (✓
-  draws itself, ✕ draws then shakes, ! pulses, i bounces; `none` has no
-  icon). The dismiss button is a plain gray ghost `IconButton`. Tried
-  and dropped at the user's request: see-through glass, a countdown ring
-  around ✕ (it looked like a loading spinner), and a card filled with
-  the type's colour.
+- **Card**: minimal, with a soft opaque tint of the type's colour (grass,
+  red, amber, sky, blue; gray for `none`). All from one Radix scale:
+  step 4 background, `a6` hairline, step 12 text, step 11 icon and ✕.
+  Contrast in light and dark: text at least 9:1, icons at least 3.9:1.
+  The shadow is not a `--shadow-N` token: those add a second outline.
+  Icons animate (✓ draws itself, ✕ draws then shakes, ! pulses, i
+  bounces; `none` has no icon). Tried and dropped at the user's request:
+  see-through glass, a countdown ring around ✕ (it looked like a loading
+  spinner), a strong step-9 fill, and a neutral card with no background
+  colour.
 - **Deck**: newest in front; older toasts tuck behind it (10px lower,
   5% smaller, content hidden, at most 3 visible). Mouse hover or focus
   (a tap on touch: Radix gives each toast `tabIndex=0`) fans them into a

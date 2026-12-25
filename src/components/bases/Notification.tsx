@@ -53,9 +53,16 @@ function mapColor(type: NotificationType): string {
     }
 }
 
-/** Only the icon is coloured; step 11 is readable on the neutral card in light and dark. */
+/** A soft tint of the type's colour, with text and icon from the same scale's readable steps. */
 function colorVars(type: NotificationType): Record<string, string> {
-    return { "--toast-icon": `var(--${mapColor(type)}-11)` };
+    const hue = mapColor(type);
+
+    return {
+        "--toast-bg": `var(--${hue}-4)`,
+        "--toast-border": `var(--${hue}-a6)`,
+        "--toast-icon": `var(--${hue}-11)`,
+        "--toast-text": `var(--${hue}-12)`,
+    };
 }
 
 const TypeIcon: React.FC<{ type: NotificationType }> = ({ type }) => {
@@ -263,11 +270,11 @@ const ToastRoot = styled(RadixToast.Root)`
         outline-offset: 2px;
     }
 
-    /* Minimal solid card on Radix Themes' Card: opaque neutral panel, hairline edge. */
+    /* Minimal solid card on Radix Themes' Card: opaque soft tint, hairline edge. */
     .toast-card {
         --card-padding: var(--space-2);
-        --card-background-color: var(--color-panel-solid);
-        color: var(--gray-12);
+        --card-background-color: var(--toast-bg);
+        color: var(--toast-text);
         width: 100%;
         height: 100%;
         padding-left: var(--space-3);
@@ -283,7 +290,7 @@ const ToastRoot = styled(RadixToast.Root)`
         }
         &::after {
             border-radius: inherit;
-            box-shadow: inset 0 0 0 1px var(--gray-a5);
+            box-shadow: inset 0 0 0 1px var(--toast-border);
         }
     }
 
@@ -363,6 +370,7 @@ const ToastRoot = styled(RadixToast.Root)`
     .toast-close {
         flex: none;
         margin: 0;
+        color: var(--toast-icon);
     }
 
     @media (prefers-reduced-motion: reduce) {

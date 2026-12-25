@@ -656,3 +656,10 @@ tab made it post to a different account than shown. The arrange view
 announces names and positions. Saving an order keeps other users' ids.
 The Tab bug was reproduced in headless Chromium. Updated [[Home Screen]],
 [[More Screen]] and [[State Management]].
+
+## [2026-12-25] update | Toasts get a soft background colour
+
+The user wanted a background colour after seeing the neutral cards. Each
+type now has a soft step-4 tint with step-12 text and a step-11 icon and
+✕, between the strong step-9 fill they disliked and the neutral card.
+Layout and behaviour are unchanged. Updated [[Notifications]].

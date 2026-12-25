@@ -84,17 +84,26 @@ setup.
 
 ## Skills (`.claude/skills/`)
 
-- `fix-bug`: a test-first loop. Reproduce, write a failing test, confirm
-  it fails for the right reason, `touch .claude/tests-locked`, fix,
-  unlock, verify, then record the fix in the wiki log.
+- `write-code` (2026-12-22, adapted from ledger-api-v3's): used for
+  every code change. Place the change (service, helper, state or
+  component), red–green–refactor in small slices, and commit each slice
+  as you go with `:gitmoji:` shortcode messages; never push. Its "Bug
+  fixes" section (merged from the old `fix-bug` skill): reproduce, a
+  failing test that shows the bug, `touch .claude/tests-locked`, fix,
+  unlock, one `:bug:` commit, then record the fix in the wiki log.
+- `open-pr` (2026-12-23): opens a PR when the user asks for one. Checks,
+  screenshots of only the screens that changed, push, description. The
+  user uploads the images. Its `scripts/pr-shots.mjs` runs a scenario on
+  the mock backend with touch `hold` and `drag`, which `yarn ui-check`
+  can't do, and saves to `.git/pr-shots/<topic>/`.
 - `api-v3-service`: how to add or change a service call. Covers schema
   provenance, `graphql()` documents, codegen, Requests/Responses, the
   no-throw rule, `roundMoney`, paging, keeping `mockV3` in step, the
   three kinds of test, and the wiki pages to update. See
   [[Service Layer]].
-- The unpushed `chore/tooling` branch has `write-code` and
-  `request-api-change` skills ([[PR Split]]). Merge or reconcile them
-  with these when that branch is rebased.
+- The unpushed `chore/tooling` branch had its own `write-code` and
+  `request-api-change` skills ([[PR Split]]). As of 2026-12-22 that
+  branch is in no ref or worktree of this repo, so it wasn't reconciled.
 
 ## MCP
 

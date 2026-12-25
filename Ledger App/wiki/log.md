@@ -528,3 +528,57 @@ Added 72 tests (`yarn test:hooks`, now in CI), and set Jest `roots` to
 and `grep -r` over the repo are blocked, and the Read tool is denied.
 Updated [[Claude Code Setup]], [[Build and Test]], [[CI and Deployment]]
 and `../CLAUDE.md`.
+
+## [2026-12-22] update | Arrange accounts on Home
+
+Holding a Home card opens an arrange view to drag accounts into order
+(`feat/account-arrange-view`, plan in
+`changes/feat/account-arrange-view/plan.md`). The order is kept per
+device in `accountOrderState`; `orderedAccountsState` feeds Home, More,
+the balances drawer and account settings. Home now tracks the selected
+account by id. Checked in headless Chromium: drag with edge scroll,
+Done, and the order after a reload. Updated [[Home Screen]],
+[[State Management]], [[Account]] and `index.md`.
+
+## [2026-12-22] update | write-code skill replaces fix-bug
+
+Added `.claude/skills/write-code/`, adapted from ledger-api-v3's
+`write-code` (sent by backend agent, 2026-12-22): place the change, TDD
+slices, gitmoji shortcode commits as you go, never push. Dropped its DDD,
+ktlint and domain-model-review parts. Merged `fix-bug` into it as "Bug
+fixes" and deleted `fix-bug`; the `protect-paths.mjs` comment now points
+there. Updated [[Claude Code Setup]], [[AI-Native SDLC Gap Analysis]] and
+`index.md`.
+
+## [2026-12-23] fix | Dropped card scrolled out of the arrange strip
+
+Dropping a card in the first slot scrolled the strip 126 px, hiding it.
+Cause: CSS scroll snapping follows the snapped card when the order
+changes. Removed snapping from `AccountArrange`. jsdom can't scroll, so
+the test in `Home.test.tsx` checks the strip's styles; the drags were
+measured in headless Chromium. Updated [[Home Screen]].
+
+## [2026-12-23] update | open-pr skill
+
+Added `.claude/skills/open-pr/` with `scripts/pr-shots.mjs`, a scenario
+runner for PR screenshots. Tried it on the account arrange view (PR #142).
+Kept apart from code-writing skills because opening a PR pushes. Updated
+[[Claude Code Setup]] and `index.md`.
+
+## [2026-12-23] fix | ui-check left its dev server running
+
+`yarn ui-check` started Vite through `yarn` and killed only `yarn`, so
+Vite kept port 3100 and the next run failed with "Port 3100 is already in
+use". It now starts Vite directly and stops it when the script ends.
+Checked with back-to-back runs and a run that fails to open Chromium.
+Updated [[Build and Test]].
+
+## [2026-12-24] fix | Review findings on the account arrange view
+
+Five findings from the PR #142 review, each fixed with a failing test
+first. Home: Tab reaches only the selected card, and its label includes
+the balance. More holds its accounts by id, as an order change in another
+tab made it post to a different account than shown. The arrange view
+announces names and positions. Saving an order keeps other users' ids.
+The Tab bug was reproduced in headless Chromium. Updated [[Home Screen]],
+[[More Screen]] and [[State Management]].

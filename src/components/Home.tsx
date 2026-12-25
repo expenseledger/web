@@ -1,16 +1,24 @@
-import React, { useCallback, useEffect } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import styled from "styled-components";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { accountsState, categoriesState } from "../common/shareState";
-import { toNumber } from "../common/utils";
+import {
+    accountOrderState,
+    accountsState,
+    categoriesState,
+    orderedAccountsState,
+} from "../common/shareState";
+import { useLongPress } from "../common/useLongPress";
+import { formatNumber, toNumber } from "../common/utils";
 import dayjs from "../lib/dayjs";
 import { currencySymbols } from "../service/constants";
-import { replaceAccounts } from "../service/helper/accountHelper";
+import { mergeAccountOrder, replaceAccounts } from "../service/helper/accountHelper";
 import { categoriesFor } from "../service/helper/categoryHelper";
 import { useNotification } from "../service/helper/notificationHelper";
+import Account from "../service/model/Account";
 import { AddExpenseRequest } from "../service/model/Requests";
 import { addExpense } from "../service/transactionService";
+import AccountArrange from "./AccountArrange";
 import AccountCard from "./AccountCard";
 import Button from "./bases/Button";
 import DateBox from "./bases/DateBox";
@@ -20,13 +28,14 @@ import { Box, Flex, Grid, Text } from "@radix-ui/themes";
 import { FileIcon, ListBulletIcon } from "@radix-ui/react-icons";
 import { color } from "../common/constants";
 import { BackToHomeParam, useBackToHome } from "./Layout";
-import { useAtom } from "jotai";
+import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import AnimatedPage from "./AnimatedPage";
 import { Navigation, Pagination } from "swiper/modules";
 import { describeError } from "../service/helper/errorHelper";
 
 interface CurrentValue {
-    accountIdx: number;
+    /** The account on the front card; the first account when unset. */
+    accountId: string;
     categoryId: string;
     amount: string;
     date: string;
@@ -45,22 +54,34 @@ const StyledMoreButton = styled(Button)`
     width: 100px;
 `;
 
+const HoldArea = styled.div`
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+`;
+
 const Home: React.FC = () => {
+    const backToHomeParam = useLocation().state as BackToHomeParam;
     const initialState: CurrentValue = {
-        accountIdx: 0,
+        // Coming back from another screen, start on the account used there.
+        accountId: backToHomeParam?.accountId,
         categoryId: undefined,
         amount: "",
         date: dayjs().format("YYYY-MM-DD"),
         description: "",
     };
-    const [accounts, setAccounts] = useAtom(accountsState);
+    const [baseAccounts, setAccounts] = useAtom(accountsState);
+    const accounts = useAtomValue(orderedAccountsState);
+    const setAccountOrder = useSetAtom(accountOrderState);
+    const [isArranging, setIsArranging] = useState(false);
+    /** Bumped when arranging ends, so the carousel restarts on the selected card. */
+    const [carouselKey, setCarouselKey] = useState(0);
     const [categories] = useAtom(categoriesState);
     const categoryOptions = categoriesFor(categories, "EXPENSE");
     const { addNotification } = useNotification();
     const [currentValue, setCurrentValue] = React.useState<CurrentValue>(initialState);
     const [isLoading, setIsLoading] = React.useState(false);
     const navigate = useNavigate();
-    const backToHomeParam = useLocation().state as BackToHomeParam;
     const { setBackToHomeParam } = useBackToHome();
 
     const updateField = useCallback((field: keyof CurrentValue, value: any) => {
@@ -72,9 +93,22 @@ const Home: React.FC = () => {
     const updateDescription = (value: string) => updateField("description", value);
     const updateSelectedDate = (value: string) => updateField("date", value);
     const updateSelectedAccount = useCallback(
-        (idx: number) => updateField("accountIdx", idx),
+        (id: string) => updateField("accountId", id),
         [updateField]
     );
+    const selectedIdx = Math.max(
+        accounts.findIndex((x) => x.id === currentValue.accountId),
+        0
+    );
+    const selectedAccount = accounts[selectedIdx];
+    const startArranging = () => {
+        // Pin the front card, so it stays selected wherever it moves.
+        updateSelectedAccount(selectedAccount?.id);
+        setIsArranging(true);
+    };
+    const longPress = useLongPress(startArranging);
+    /** Colors follow the name order, so a card keeps its color when it moves. */
+    const colorIdxOf = (account: Account) => baseAccounts.findIndex((x) => x.id === account.id);
     const selectedCategory =
         categoryOptions.find((x) => x.id === currentValue.categoryId) ?? categoryOptions[0];
     const updateSelectedCategory = (value: string) => {
@@ -85,7 +119,7 @@ const Home: React.FC = () => {
     const updateExpense = (value: string) => updateField("amount", value);
 
     const addTransaction = async () => {
-        const { accountIdx, amount, date, description } = currentValue;
+        const { amount, date, description } = currentValue;
 
         setIsLoading(true);
 
@@ -101,7 +135,7 @@ const Home: React.FC = () => {
                 setIsLoading(false);
                 return;
             }
-            const account = accounts[accountIdx];
+            const account = selectedAccount;
             const request: AddExpenseRequest = {
                 amount: { amount: numberedAmount, currency: account.currency },
                 categoryId: selectedCategory?.id,
@@ -113,7 +147,7 @@ const Home: React.FC = () => {
             const response = await addExpense(request);
 
             if (response.transaction) {
-                setAccounts(replaceAccounts(accounts, [response.transaction.fromAccount]));
+                setAccounts(replaceAccounts(baseAccounts, [response.transaction.fromAccount]));
                 addNotification("AddExpense sucess", "success");
 
                 setCurrentValue({
@@ -134,32 +168,67 @@ const Home: React.FC = () => {
     };
 
     const toMorePage = () => {
-        navigate("/more", { state: { ...currentValue, categoryId: selectedCategory?.id } });
+        navigate("/more", {
+            state: {
+                ...currentValue,
+                accountId: selectedAccount?.id,
+                categoryId: selectedCategory?.id,
+            },
+        });
+    };
+
+    const finishArranging = () => {
+        setIsArranging(false);
+        setCarouselKey((k) => k + 1);
     };
 
     const renderAccountCards = () => {
-        const accountCards = accounts.map((x, idx) => (
-            <SwiperSlide key={idx}>
-                <AccountCard
-                    key={idx}
-                    id={idx}
-                    balance={currentValue.accountIdx === idx ? x.balance : 0}
-                    currency={currencySymbols[x.currency]}
-                    name={x.name}
+        if (isArranging) {
+            return (
+                <AccountArrange
+                    accounts={accounts}
+                    colorIdxOf={colorIdxOf}
+                    selectedId={selectedAccount?.id}
+                    onReorder={(ids) => setAccountOrder((saved) => mergeAccountOrder(saved, ids))}
+                    onDone={finishArranging}
                 />
+            );
+        }
+
+        const accountCards = accounts.map((x) => (
+            <SwiperSlide key={x.id}>
+                <HoldArea
+                    {...longPress}
+                    role="button"
+                    // Focusing an off-screen card would scroll it into view unselected.
+                    tabIndex={selectedAccount?.id === x.id ? 0 : -1}
+                    aria-label={`${x.name}, ${currencySymbols[x.currency]}${formatNumber(x.balance)}, hold to arrange accounts`}
+                    onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            startArranging();
+                        }
+                    }}>
+                    <AccountCard
+                        id={colorIdxOf(x)}
+                        balance={selectedAccount?.id === x.id ? x.balance : 0}
+                        currency={currencySymbols[x.currency]}
+                        name={x.name}
+                    />
+                </HoldArea>
             </SwiperSlide>
         ));
-        const initialSlideIdx = accounts.findIndex((x) => x.id === backToHomeParam?.accountId);
 
         return (
             <Swiper
+                key={carouselKey}
                 modules={[Navigation, Pagination]}
                 loop
                 spaceBetween={10}
                 pagination={true}
                 centeredSlides={true}
-                onSlideChange={(swipe) => updateSelectedAccount(swipe.realIndex)}
-                initialSlide={initialSlideIdx}>
+                onSlideChange={(swipe) => updateSelectedAccount(accounts[swipe.realIndex]?.id)}
+                initialSlide={selectedIdx}>
                 {accountCards}
             </Swiper>
         );
@@ -167,11 +236,10 @@ const Home: React.FC = () => {
 
     useEffect(() => {
         if (backToHomeParam) {
-            const idx = accounts.findIndex((x) => x.id === backToHomeParam?.accountId);
-            updateSelectedAccount(idx);
+            updateSelectedAccount(backToHomeParam.accountId);
             setBackToHomeParam(null);
         }
-    }, [backToHomeParam, accounts, setBackToHomeParam, updateSelectedAccount]);
+    }, [backToHomeParam, setBackToHomeParam, updateSelectedAccount]);
 
     return (
         <AnimatedPage>
@@ -180,9 +248,7 @@ const Home: React.FC = () => {
                 <Text weight="bold" color={color.primary as any}>
                     <Link
                         to={{
-                            pathname: `account/${
-                                accounts[currentValue.accountIdx]?.id ?? 0
-                            }/transactionList`,
+                            pathname: `account/${selectedAccount?.id ?? 0}/transactionList`,
                         }}>
                         <Flex align="center" gap="1">
                             <ListBulletIcon />
@@ -191,9 +257,7 @@ const Home: React.FC = () => {
                     </Link>
                 </Text>
                 <Text weight="bold" color={color.primary as any}>
-                    <Link
-                        to="/report"
-                        state={{ accountId: accounts[currentValue.accountIdx]?.id ?? 0 }}>
+                    <Link to="/report" state={{ accountId: selectedAccount?.id ?? 0 }}>
                         <Flex align="center" gap="1">
                             <FileIcon />
                             <LinkText>Report</LinkText>
@@ -216,7 +280,7 @@ const Home: React.FC = () => {
                             type="number"
                             value={currentValue.amount}
                             addOn={{
-                                text: currencySymbols[accounts[currentValue.accountIdx]?.currency],
+                                text: currencySymbols[selectedAccount?.currency],
                                 position: "front",
                             }}
                         />

@@ -71,7 +71,7 @@ const TypeIcon: React.FC<{ type: NotificationType }> = ({ type }) => {
         viewBox: "0 0 16 16",
         fill: "none",
         stroke: "currentColor",
-        strokeWidth: 2,
+        strokeWidth: 1.5,
         strokeLinecap: "round" as const,
         strokeLinejoin: "round" as const,
     };
@@ -80,25 +80,44 @@ const TypeIcon: React.FC<{ type: NotificationType }> = ({ type }) => {
         case "success":
             return (
                 <svg {...svgProps}>
-                    <path className="draw" pathLength={1} d="M4 8.5l2.75 2.75L12 5.25" />
+                    <circle className="draw" pathLength={1} cx="8" cy="8" r="7" />
+                    <path
+                        className="draw draw--second"
+                        pathLength={1}
+                        d="M5 8.25l2.1 2.1L11 6.15"
+                    />
                 </svg>
             );
         case "danger":
             return (
+                // Not a ✕: that would repeat the dismiss button on the other side.
                 <svg {...svgProps}>
-                    <path className="draw" pathLength={1} d="M5 5l6 6" />
-                    <path className="draw draw--second" pathLength={1} d="M11 5l-6 6" />
+                    <circle className="draw" pathLength={1} cx="8" cy="8" r="7" />
+                    <path className="draw draw--second" pathLength={1} d="M8 4.5v4" />
+                    <circle
+                        className="dot"
+                        cx="8"
+                        cy="11.25"
+                        r="1"
+                        fill="currentColor"
+                        stroke="none"
+                    />
                 </svg>
             );
         case "warning":
             return (
                 <svg {...svgProps}>
-                    <path className="draw" pathLength={1} d="M8 3.75v5" />
+                    <path
+                        className="draw"
+                        pathLength={1}
+                        d="M8 1.5l6.75 12a.6.6 0 0 1-.5.9H1.75a.6.6 0 0 1-.5-.9z"
+                    />
+                    <path className="draw draw--second" pathLength={1} d="M8 6v3.5" />
                     <circle
                         className="dot"
                         cx="8"
-                        cy="12"
-                        r="1.1"
+                        cy="11.9"
+                        r="0.9"
                         fill="currentColor"
                         stroke="none"
                     />
@@ -109,15 +128,16 @@ const TypeIcon: React.FC<{ type: NotificationType }> = ({ type }) => {
         case "link":
             return (
                 <svg {...svgProps}>
+                    <circle className="draw" pathLength={1} cx="8" cy="8" r="7" />
                     <circle
                         className="dot"
                         cx="8"
-                        cy="4.25"
-                        r="1.1"
+                        cy="4.75"
+                        r="1"
                         fill="currentColor"
                         stroke="none"
                     />
-                    <path className="draw" pathLength={1} d="M8 7.25v5" />
+                    <path className="draw draw--second" pathLength={1} d="M8 7.5v4" />
                 </svg>
             );
         case "none":

@@ -2,7 +2,7 @@
 type: ops
 tags: [ai, tooling, claude-code]
 sources: [CLAUDE.md, .claude/settings.json, .claude/hooks/, .claude/agents/, .claude/skills/, changes/README.md, .github/copilot-instructions.md]
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Claude Code Setup
@@ -89,14 +89,20 @@ setup.
 lead: they approve the plan (Gate 1) and check the result (Gate 2). Use it for
 work with several steps. A normal session is cheaper for a small fix.
 
+`/dev-team:plan <idea>` only plans. It shows the lead an HTML page (summary, mock
+UI or diagram, files, then full detail for the agents) and saves the approved
+plan as a GitHub issue. `/dev-team:team #<issue>` builds it.
+
 - **Loop:** `developer` builds a task, then `reviewer` and `verifier` check it.
   Findings go back to the developer until both pass. It stops and asks after 5
   rounds, or when a problem survives 2 fixes. It uses this repo's `verifier`,
   not the plugin's.
 - **Where it lives:** the agents and the skill are in the public repo
-  `oat9002/oat-dev-team`, shared by many projects. `extraKnownMarketplaces` and
-  `enabledPlugins` in `settings.json` load it. App rules stay here in
-  `CLAUDE.md` and the project skills.
+  `oat9002/oat-dev-team`, shared by many projects. Each person loads it from
+  their claude.ai account (**Save plugin**), or with `/plugin install` on their
+  own computer. Cloud sessions ignore plugins named in a repo's `settings.json`
+  (tested 2026-12-25). App rules stay here in `CLAUDE.md` and the project
+  skills.
 - **Memory:** each agent saves short lessons in `.claude/agent-memory/<agent>/`
   (`dev-team-developer`, `dev-team-reviewer`, `verifier`). They come only from
   confirmed results and the lead's feedback, and the lead sees them before they

@@ -539,3 +539,12 @@ reviewer, verifier) and turned it on in `settings.json`. Gave this repo's
 throwaway repo: the hook blocked a reviewer edit, and a new reviewer
 recalled a saved lesson. Not yet tested: loading the plugin in a new cloud
 session, and a full team task. Updated [[Claude Code Setup]], `index.md`.
+
+## [2026-12-26] update | Dev team loads from the account, plan skill
+
+A test cloud session showed that plugins named in `settings.json` are not
+installed there, so those settings are removed. The plugin is saved to the
+user's claude.ai account instead, and its agents then loaded. Added
+`/dev-team:plan` to the plugin. Updated [[Claude Code Setup]]. A trial plan
+found that [[Known Issues]] items 6 and 10 look fixed already; not yet
+checked or closed.

@@ -192,3 +192,8 @@ On branch `claude/ecstatic-cray-c37q1q`:
   turn agent memory off by default, which the plan didn't expect.
 - Plugin agents' memory folders include the plugin's name, such as
   `.claude/agent-memory/dev-team-developer/`.
+- Cloud sessions don't install plugins from `settings.json`, so
+  `extraKnownMarketplaces` and `enabledPlugins` are gone from it. The plugin is
+  saved to the user's claude.ai account instead.
+- Added later at the user's request: `/dev-team:plan`, which makes an HTML review
+  page and saves the approved plan as a GitHub issue.

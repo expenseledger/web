@@ -663,3 +663,9 @@ The user wanted a background colour after seeing the neutral cards. Each
 type now has a soft step-4 tint with step-12 text and a step-11 icon and
 ✕, between the strong step-9 fill they disliked and the neutral card.
 Layout and behaviour are unchanged. Updated [[Notifications]].
+
+## [2026-12-26] update | Toasts lose their border
+
+At the user's request, removed the hairline around each toast, and the
+1px gap Radix Themes' `Card` keeps for its own border. The soft shadow
+now separates stacked cards. Updated [[Notifications]].

@@ -2,7 +2,7 @@
 type: concept
 tags: [ui, feedback]
 sources: [src/service/helper/notificationHelper.ts, src/components/bases/Toast.tsx, src/components/bases/Notification.tsx]
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Notifications
@@ -42,9 +42,12 @@ one copy.
   "Notifications (F8)".
 - **Card**: minimal, with a soft opaque tint of the type's colour (grass,
   red, amber, sky, blue; gray for `none`). All from one Radix scale:
-  step 4 background, `a6` hairline, step 12 text, step 11 icon and ✕.
+  step 4 background, step 12 text, step 11 icon and ✕. No border:
+  `--card-border-width: 0px` also closes the 1px gap Themes' `Card` leaves
+  around its fill.
   Contrast in light and dark: text at least 9:1, icons at least 3.9:1.
-  The shadow is not a `--shadow-N` token: those add a second outline.
+  The shadow is not a `--shadow-N` token: those draw a ring that looks
+  like a border.
   Icons animate (✓ draws itself, ✕ draws then shakes, ! pulses, i
   bounces; `none` has no icon). Tried and dropped at the user's request:
   see-through glass, a countdown ring around ✕ (it looked like a loading

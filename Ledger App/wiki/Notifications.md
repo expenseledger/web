@@ -48,8 +48,11 @@ one copy.
   Contrast in light and dark: text at least 9:1, icons at least 3.9:1.
   The shadow is not a `--shadow-N` token: those draw a ring that looks
   like a border.
-  Icons animate (✓ draws itself, ✕ draws then shakes, ! pulses, i
-  bounces; `none` has no icon). Tried and dropped at the user's request:
+  Icons are a matching framed set: ✓ in a circle, ! in a circle for
+  danger, ! in a triangle for warning, i in a circle; `none` has no icon.
+  Each frame and mark draws itself, then danger shakes, warning pulses
+  and info bounces. Danger is deliberately not a ✕, which would repeat
+  the dismiss button. Tried and dropped at the user's request:
   see-through glass, a countdown ring around ✕ (it looked like a loading
   spinner), a strong step-9 fill, and a neutral card with no background
   colour.

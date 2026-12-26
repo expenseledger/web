@@ -669,3 +669,9 @@ Layout and behaviour are unchanged. Updated [[Notifications]].
 At the user's request, removed the hairline around each toast, and the
 1px gap Radix Themes' `Card` keeps for its own border. The soft shadow
 now separates stacked cards. Updated [[Notifications]].
+
+## [2026-12-26] update | Toast icons no longer repeat the ✕
+
+Error toasts showed ✕ twice: as the type icon and as the dismiss button.
+Danger is now ! in a circle and warning ! in a triangle; success and info
+got circles to match. Updated [[Notifications]].

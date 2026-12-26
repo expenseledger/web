@@ -98,11 +98,11 @@ Staging:
 
 Order:
 
-1. The approved plan (`changes/<branch>/plan.md`) as the first commit,
-   `:memo:`.
-2. The slices and refactors.
-3. The wiki update for a change as its own `:memo:` commit, right after
-   the code it describes. A change to `plan.md` goes in the commit of the
-   work that departed from it.
+1. The slices and refactors.
+2. The wiki update for a change as its own `:memo:` commit, right after
+   the code it describes.
+
+The approved plan is a GitHub issue, never a committed file. If the work
+departs from it, edit the issue and add a comment (see `CLAUDE.md`).
 
 Never push. The user reviews and ships.

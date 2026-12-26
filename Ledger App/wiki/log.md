@@ -595,6 +595,13 @@ created/updated/deleted, Category created/updated/deleted, Transaction
 updated/deleted. Error toasts keep their wording. Updated
 [[Notifications]].
 
+## [2026-12-22] update | Merge #137 (PWA safe areas) into the toast redesign
+
+#137 gave the old toast top and right safe-area insets. The redesigned
+viewport only had top and bottom; it now uses the inset of every edge it
+sits on, and its width allows for both sides. Updated [[Notifications]],
+[[PWA]].
+
 ## [2026-12-22] update | Arrange accounts on Home
 
 Holding a Home card opens an arrange view to drag accounts into order
@@ -663,6 +670,14 @@ The user wanted a background colour after seeing the neutral cards. Each
 type now has a soft step-4 tint with step-12 text and a step-11 icon and
 ✕, between the strong step-9 fill they disliked and the neutral card.
 Layout and behaviour are unchanged. Updated [[Notifications]].
+
+## [2026-12-25] update | Merge #142 (arrange accounts) into the toast redesign
+
+Kept #142's `baseAccounts` handling in Home and More together with the
+plain toast wording. The new `write-code` skill still told Claude to
+commit `changes/<branch>/plan.md`; it now follows the plan-issue rule.
+#142's own plan file stays in `changes/`. Updated
+[[AI-Native SDLC Gap Analysis]].
 
 ## [2026-12-26] update | Toasts lose their border
 

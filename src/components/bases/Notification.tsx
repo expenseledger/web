@@ -59,7 +59,6 @@ function colorVars(type: NotificationType): Record<string, string> {
 
     return {
         "--toast-bg": `var(--${hue}-4)`,
-        "--toast-border": `var(--${hue}-a6)`,
         "--toast-icon": `var(--${hue}-11)`,
         "--toast-text": `var(--${hue}-12)`,
     };
@@ -270,16 +269,17 @@ const ToastRoot = styled(RadixToast.Root)`
         outline-offset: 2px;
     }
 
-    /* Minimal solid card on Radix Themes' Card: opaque soft tint, hairline edge. */
+    /* Minimal solid card on Radix Themes' Card: opaque soft tint, no border. */
     .toast-card {
         --card-padding: var(--space-2);
+        --card-border-width: 0px;
         --card-background-color: var(--toast-bg);
         color: var(--toast-text);
         width: 100%;
         height: 100%;
         padding-left: var(--space-3);
         border-radius: var(--radius-4);
-        /* Not a --shadow-N token: those add a ring of their own outside the hairline. */
+        /* Not a --shadow-N token: those draw a ring that looks like a border. */
         box-shadow:
             0 1px 2px var(--black-a2),
             0 8px 24px -8px var(--black-a5);
@@ -290,7 +290,7 @@ const ToastRoot = styled(RadixToast.Root)`
         }
         &::after {
             border-radius: inherit;
-            box-shadow: inset 0 0 0 1px var(--toast-border);
+            box-shadow: none;
         }
     }
 

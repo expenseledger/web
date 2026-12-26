@@ -2,7 +2,7 @@
 type: synthesis
 tags: [process, ai, ci, roadmap]
 sources: [CLAUDE.md, .github/workflows/, .github/copilot-instructions.md, .mcp.json, package.json, raw article "The AI-native SDLC playbook" (claude.com, 2026-08-21)]
-updated: 2026-12-16
+updated: 2026-12-20
 ---
 
 # AI-Native SDLC Gap Analysis
@@ -55,11 +55,12 @@ OpenTelemetry dashboards) are marked optional.
   wrong* and *Verifying your work*. The Copilot file only points to it.
 - ✅ `.claude/settings.json` hooks: block protected paths, format and
   lint each edited file, optional test lock.
-- ✅ `plan.md` convention (`changes/<branch>/plan.md`,
-  `changes/README.md`).
+- ✅ Plan convention: one GitHub issue per branch, label `plan`,
+  template `.github/ISSUE_TEMPLATE/plan.md` (was `changes/<branch>/plan.md`
+  until 2026-12-20).
 - ✅ Skills: `write-code` (includes bug fixes), `api-v3-service`.
   ✅ Subagent: `verifier`.
-- ⬜ No hook yet keeps `plan.md` in step with the diff. For now that rule
+- ⬜ No hook yet keeps the plan issue in step with the diff. For now that rule
   lives in `CLAUDE.md` and the verifier checks it.
 - ⬜ Reconcile with the unpushed `chore/tooling` branch (its own skills
   and lint fix; [[PR Split]], [[Tech Stack]]).
@@ -121,8 +122,9 @@ OpenTelemetry dashboards) are marked optional.
 
 1. **Guardrails:** ~~lint in CI, `CLAUDE.md`, hooks~~ (done
    2026-12-16). Still open: protect `main`, PR template.
-2. **Loop artifacts:** ~~`plan.md`, `verifier`, UI check~~ (done).
-   Still open: `intent.md`/`spec.md` templates (in `changes/<branch>/`)
+2. **Loop artifacts:** ~~plan, `verifier`, UI check~~ (done).
+   Still open: intent and spec (as sections of the plan issue, or issue
+   templates)
    and `/intent` and `/spec` commands.
 3. **Review:** `REVIEW.md`, `claude-code-action` (`@claude`, auto-review),
    failure triage, `CODEOWNERS`.

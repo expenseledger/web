@@ -137,7 +137,7 @@ export const TransactionList: React.FC = () => {
             return;
         }
 
-        addNotification("Delete transaction succes", "success");
+        addNotification("Transaction deleted", "success");
         setTransactions(transactions.filter((x) => x.id !== id));
 
         // deleteTransaction returns only the id, so reload the balances.
@@ -158,7 +158,7 @@ export const TransactionList: React.FC = () => {
         const updated = result.updatedTransaction;
         setTransactions(replaceTransaction(transactions, updated, monthYearList[monthYearIdx]));
         setAccounts(replaceAccounts(accounts, [updated.fromAccount, updated.toAccount]));
-        addNotification("Update transaction success", "success");
+        addNotification("Transaction updated", "success");
     };
     const getAmount = (tx: Transaction) => {
         switch (tx.type) {

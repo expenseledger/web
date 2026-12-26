@@ -32,7 +32,7 @@ const AccountSetting: React.FC = () => {
             .sort((a, b) => a.name.localeCompare(b.name));
 
         setAccounts(newAccounts);
-        addNotification("Create account success", "success");
+        addNotification("Account created", "success");
     };
 
     const editAccountHandler = async (account: Account, name: string, balance: number) => {
@@ -60,7 +60,7 @@ const AccountSetting: React.FC = () => {
                 a.name.localeCompare(b.name)
             )
         );
-        addNotification("Edit account success", "success");
+        addNotification("Account updated", "success");
     };
     const editAccountModal = (id: string, triggerer: React.ReactElement) => {
         const account = accounts.find((a) => a.id === id);
@@ -86,7 +86,7 @@ const AccountSetting: React.FC = () => {
         }
 
         setAccounts(accounts.filter((x) => x.id !== id));
-        addNotification("Delete account success", "success");
+        addNotification("Account deleted", "success");
     };
 
     return (

@@ -2,7 +2,7 @@
 type: concept
 tags: [architecture, pwa]
 sources: [vite.config.ts, index.html, public/, src/components/App.tsx, src/components/menu/Menu.tsx, src/components/bases/Drawer.tsx, src/components/bases/Toast.tsx]
-updated: 2026-12-15
+updated: 2026-12-22
 ---
 
 # PWA
@@ -34,8 +34,8 @@ dark (Radix Themes' `--color-background`). See [[State Management]].
 `viewport-fit=cover` in `index.html` turns on `env(safe-area-inset-*)`.
 Without it the insets are 0, so the [[Bottom Menu]]'s existing
 `padding-bottom: env(safe-area-inset-bottom)` did nothing. Also offset:
-the drawer (`bottom: 94px + inset`) and the top-right [[Notifications]]
-toast (top and right insets).
+the drawer (`bottom: 94px + inset`) and the [[Notifications]] toasts (the
+insets of whichever edges they sit on; the width allows for both sides).
 
 ## Service worker
 

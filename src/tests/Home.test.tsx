@@ -1,6 +1,7 @@
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { createStore } from "jotai";
 import { MemoryRouter, Outlet, Route, Routes, useLocation } from "react-router-dom";
+import { cardThemeFor } from "../components/AccountCard";
 import Home from "../components/Home";
 import { accountOrderState, accountsState, categoriesState } from "../common/shareState";
 import { createAccount } from "../service/accountService";
@@ -222,6 +223,26 @@ describe("Home", () => {
             } finally {
                 jest.useRealTimers();
             }
+        });
+
+        it("keeps each account's color in the arrange view", async () => {
+            const { idOf } = await renderWithAccounts();
+            const expected = ["Bank", "Cash", "Wallet"].map((n) => cardThemeFor(idOf(n)).color);
+            const colorOf = (name: string) =>
+                screen
+                    .getByText(name)
+                    .closest("[data-accent-color]")
+                    .getAttribute("data-accent-color");
+            const colors = () => ["Bank", "Cash", "Wallet"].map(colorOf);
+
+            expect(colors()).toEqual(expected);
+            fireEvent.keyDown(
+                screen.getByRole("button", { name: /^Bank,.*hold to arrange accounts/ }),
+                { key: "Enter" }
+            );
+
+            expect(arrangedNames()).toEqual(["Bank", "Cash", "Wallet"]);
+            expect(colors()).toEqual(expected);
         });
 
         it("saves the new order and shows it after Done", async () => {

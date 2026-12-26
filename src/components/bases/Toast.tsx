@@ -172,11 +172,13 @@ const Toast: React.FC<ToastProps> = ({ position }) => {
 const edge = "12px";
 const safeTop = `calc(env(safe-area-inset-top, 0px) + ${edge})`;
 const safeBottom = `calc(env(safe-area-inset-bottom, 0px) + ${edge})`;
+const safeLeft = `calc(env(safe-area-inset-left, 0px) + ${edge})`;
+const safeRight = `calc(env(safe-area-inset-right, 0px) + ${edge})`;
 
 const Viewport = styled(RadixToast.Viewport)`
     position: fixed;
     z-index: 1100;
-    width: min(360px, calc(100vw - 2 * ${edge}));
+    width: min(360px, calc(100vw - ${safeLeft} - ${safeRight}));
     margin: 0;
     padding: 0;
     list-style: none;
@@ -185,19 +187,19 @@ const Viewport = styled(RadixToast.Viewport)`
 
     &[data-position="top-right"] {
         top: ${safeTop};
-        right: ${edge};
+        right: ${safeRight};
     }
     &[data-position="top-left"] {
         top: ${safeTop};
-        left: ${edge};
+        left: ${safeLeft};
     }
     &[data-position="bottom-right"] {
         bottom: ${safeBottom};
-        right: ${edge};
+        right: ${safeRight};
     }
     &[data-position="bottom-left"] {
         bottom: ${safeBottom};
-        left: ${edge};
+        left: ${safeLeft};
     }
 `;
 

@@ -38,7 +38,8 @@ one copy.
   show on loading screens and `/signIn`. Before 2026-12-15 it lived in
   `Layout` and toasts raised while loading were never seen. Viewport:
   fixed, z-index 1100 (above Drawer/Menu at 1000), width
-  `min(360px, 100vw − 24px)`, below the safe-area inset; landmark
+  `min(360px, 100vw − 24px − side insets)`, 12px inside the safe area
+  ([[PWA]]); landmark
   "Notifications (F8)".
 - **Card**: minimal, with a soft opaque tint of the type's colour (grass,
   red, amber, sky, blue; gray for `none`). All from one Radix scale:

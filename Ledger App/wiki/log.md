@@ -607,3 +607,11 @@ within 300 ms, or Swiper rightly springs back.
 The user asked to keep the plan in a GitHub issue: #141 replaces
 `changes/claude/kind-mendel-ma7p6k/plan.md`.
 Updated [[Home Screen]], [[Known Issues]].
+
+## [2026-12-26] update | Card redesign rebased onto the arrange view
+
+Rebased the card redesign onto #142. The arrange strip now uses the
+carousel's Radix colors through `cardThemeFor(account.id)`, which replaces
+`cardColors` and the color-by-name-order rule: that one shifted colors when
+an account was added. Card labels read negative balances as `-฿1,234.00`,
+like the card. Updated [[Home Screen]] and [[Account]].

@@ -1,19 +1,20 @@
 import React from "react";
 import { animated, config, useSpring } from "react-spring";
 import {
-    BackpackIcon,
-    CookieIcon,
-    GlobeIcon,
-    HeartFilledIcon,
-    LayersIcon,
-    LightningBoltIcon,
-    MagicWandIcon,
-    MoonIcon,
-    PaperPlaneIcon,
-    RocketIcon,
-    StarFilledIcon,
-    SunIcon,
-} from "@radix-ui/react-icons";
+    BanknoteIcon,
+    CalculatorIcon,
+    ChartLineIcon,
+    CoinsIcon,
+    GemIcon,
+    HandCoinsIcon,
+    LandmarkIcon,
+    LucideIcon,
+    PercentIcon,
+    PiggyBankIcon,
+    ReceiptTextIcon,
+    VaultIcon,
+    WalletIcon,
+} from "lucide-react";
 import { Box, Flex, Text } from "@radix-ui/themes";
 import { formatNumber } from "../common/utils";
 
@@ -26,25 +27,28 @@ interface AccountCardProps {
 
 interface CardTheme {
     color: React.ComponentProps<typeof Text>["color"];
-    Icon: typeof SunIcon;
+    Icon: LucideIcon;
 }
 
 const ICON_SIZE = 120;
 
-/** Radix color scales, ordered so that neighbours differ in hue. */
+/**
+ * Radix color scales, ordered so that neighbours differ in hue. The icon comes with the
+ * color, not the account's type, so none may name one type or currency (a credit card, `$`).
+ */
 export const cardThemes: CardTheme[] = [
-    { color: "pink", Icon: HeartFilledIcon },
-    { color: "mint", Icon: LayersIcon },
-    { color: "violet", Icon: StarFilledIcon },
-    { color: "amber", Icon: SunIcon },
-    { color: "sky", Icon: PaperPlaneIcon },
-    { color: "tomato", Icon: RocketIcon },
-    { color: "lime", Icon: GlobeIcon },
-    { color: "plum", Icon: MagicWandIcon },
-    { color: "grass", Icon: BackpackIcon },
-    { color: "indigo", Icon: MoonIcon },
-    { color: "orange", Icon: LightningBoltIcon },
-    { color: "bronze", Icon: CookieIcon },
+    { color: "pink", Icon: PiggyBankIcon },
+    { color: "mint", Icon: LandmarkIcon },
+    { color: "violet", Icon: GemIcon },
+    { color: "amber", Icon: CoinsIcon },
+    { color: "sky", Icon: BanknoteIcon },
+    { color: "tomato", Icon: CalculatorIcon },
+    { color: "lime", Icon: WalletIcon },
+    { color: "plum", Icon: HandCoinsIcon },
+    { color: "grass", Icon: VaultIcon },
+    { color: "indigo", Icon: ReceiptTextIcon },
+    { color: "orange", Icon: ChartLineIcon },
+    { color: "bronze", Icon: PercentIcon },
 ];
 
 /** Picks by account id, so an account keeps its color when the list changes. */
@@ -93,7 +97,7 @@ const AccountCardComponent: React.FC<AccountCardProps> = (props) => {
                     color: `var(--${color}-7)`,
                     transform: "translateY(-50%) rotate(-12deg)",
                 }}>
-                <Icon width={ICON_SIZE} height={ICON_SIZE} aria-hidden />
+                <Icon size={ICON_SIZE} strokeWidth={1.75} aria-hidden />
             </Flex>
             {/* Positioned, so the text is painted over the icon. */}
             <Box position="relative">

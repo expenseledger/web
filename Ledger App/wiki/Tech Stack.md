@@ -2,7 +2,7 @@
 type: concept
 tags: [architecture, tooling]
 sources: [package.json, eslint.config.js, vite.config.ts, babel.config.json, jest.config.json]
-updated: 2026-12-20
+updated: 2026-12-27
 ---
 
 # Tech Stack
@@ -13,6 +13,7 @@ updated: 2026-12-20
 | Build | Vite 8 (+ rolldown babel plugin), output `build/`, dev port 3000 |
 | PWA | `vite-plugin-pwa` (autoUpdate, standalone) — see [[PWA]]; `vite-plugin-svgr` |
 | Components | `@radix-ui/themes` (+ icons, toggle-group, toast) — see [[Base Components]] |
+| Card icons | `lucide-react`, only for the balance cards ([[Home Screen]]); use Radix icons elsewhere |
 | Styling | styled-components 6, SCSS (`src/index.scss`), `src/styles.css` |
 | Animation | `motion` (page/menu transitions), `@react-spring/web` (card balances) |
 | Carousels | `swiper` (account cards) |

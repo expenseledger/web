@@ -2,7 +2,7 @@
 type: screen
 tags: [ui, screen]
 sources: [src/components/Home.tsx, src/components/AccountCard.tsx, src/components/AccountArrange.tsx, src/common/useLongPress.ts]
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # Home Screen
@@ -20,12 +20,15 @@ Route `/`. The fast path: **add an expense** in a few taps.
   index (2026-12-22), so reordering keeps it.
 - **Don't turn `loop` back on**: with two or three slides, quick flicks get
   lost or land on the wrong card ([[Known Issues]] 16).
-- **Card look**: Radix only. `cardThemes` in `AccountCard.tsx` pairs 12 Radix
-  colors with 12 Radix icons: background is step 5, text step 12
-  (`highContrast`), icon step 7. A test checks that text contrast is at
-  least 4.5:1 in light and dark. `cardThemeFor(account.id)` hashes the id, so
-  an account keeps its color when the list changes; two accounts can share
-  one. A negative balance reads `-฿1,234.00`.
+- **Card look**: Radix colors and layout, with money icons from
+  `lucide-react` (2026-12-27; Radix has few money icons). `cardThemes` in
+  `AccountCard.tsx` pairs 12 Radix colors with 12 icons: background is
+  step 5, text step 12 (`highContrast`), icon step 7. A test checks that
+  text contrast is at least 4.5:1 in light and dark.
+  `cardThemeFor(account.id)` hashes the id, so an account keeps its color
+  and icon when the list changes; two accounts can share one. The icon
+  doesn't follow the account's type, so avoid icons that name one type or
+  currency (a credit card, `$`). A negative balance reads `-฿1,234.00`.
 - **Arrange view** (2026-12-22): hold a card 500 ms (`useLongPress`;
   moving 10 px cancels, so swipes don't trigger it), or press Enter/Space
   on it. The carousel becomes `AccountArrange`: a strip of name-only

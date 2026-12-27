@@ -769,3 +769,12 @@ carousel's Radix colors through `cardThemeFor(account.id)`, which replaces
 `cardColors` and the color-by-name-order rule: that one shifted colors when
 an account was added. Card labels read negative balances as `-฿1,234.00`,
 like the card. Updated [[Home Screen]] and [[Account]].
+
+## [2026-12-27] update | Money icons on the balance cards
+
+The user picked Lucide's money icons over a Radix-only set and the old
+decorative ones (heart, rocket, moon). Added `lucide-react`; only the 12
+icons used are bundled. A calculator and a plain receipt replace the
+credit card and the `$` receipt from the mock-up, because an icon comes
+with the color, not the account's type. Updated [[Home Screen]],
+[[Tech Stack]].

@@ -554,3 +554,9 @@ checked or closed.
 `/dev-team:team` is now `/dev-team:implement`. It also opens the pull request
 when the lead agrees, and handles its comments. The plugin supports GitLab
 too. Updated [[Claude Code Setup]].
+
+## [2026-12-28] update | Plans go straight to an issue
+
+`/dev-team:plan` now creates the issue without asking, and the lead reviews it
+there instead of on an HTML page. "Approve" in the chat starts the build.
+Updated [[Claude Code Setup]].

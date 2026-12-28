@@ -89,9 +89,11 @@ setup.
 lead: they approve the plan (Gate 1) and check the result (Gate 2). Use it for
 work with several steps. A normal session is cheaper for a small fix.
 
-`/dev-team:plan <idea>` only plans. It shows the lead an HTML page (summary, mock
-UI or diagram, files, then full detail for the agents) and saves the approved
-plan as a GitHub issue. `/dev-team:implement #<issue>` builds it. After Gate 2 it can open the pull
+`/dev-team:plan <idea>` creates a GitHub issue with the plan, without asking first:
+a summary, pictures of the mock UI or diagrams, the files, then full detail for the
+agents. The lead reviews it there, asks for changes in the chat, and says
+"approve" to start the build. Pictures are saved on the `dev-team-assets` branch;
+don't merge or delete it. `/dev-team:implement #<issue>` builds it. After Gate 2 it can open the pull
 request and look after its comments. For an existing one, run
 `/dev-team:implement <PR link>`.
 

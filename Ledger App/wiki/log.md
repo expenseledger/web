@@ -560,3 +560,9 @@ too. Updated [[Claude Code Setup]].
 `/dev-team:plan` now creates the issue without asking, and the lead reviews it
 there instead of on an HTML page. "Approve" in the chat starts the build.
 Updated [[Claude Code Setup]].
+
+## [2026-12-28] update | Dev team asks less
+
+After the plan is approved, `/dev-team:implement` decides low-risk steps itself,
+commits the agents' memory and opens the pull request without asking. The lead
+still approves the plan and merges. Updated [[Claude Code Setup]].

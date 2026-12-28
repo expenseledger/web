@@ -86,15 +86,17 @@ setup.
 ## Dev team plugin (`oat9002/oat-dev-team`)
 
 `/dev-team:implement <task>` runs a task with a team of agents. The human is the
-lead: they approve the plan (Gate 1) and check the result (Gate 2). Use it for
+lead: they approve the plan (Gate 1) and merge the result (Gate 2). In between, the
+team decides low-risk steps itself and reports them. It asks only before it changes
+what was approved, does something hard to undo, or touches security. Use it for
 work with several steps. A normal session is cheaper for a small fix.
 
 `/dev-team:plan <idea>` creates a GitHub issue with the plan, without asking first:
 a summary, pictures of the mock UI or diagrams, the files, then full detail for the
 agents. The lead reviews it there, asks for changes in the chat, and says
 "approve" to start the build. Pictures are saved on the `dev-team-assets` branch;
-don't merge or delete it. `/dev-team:implement #<issue>` builds it. After Gate 2 it can open the pull
-request and look after its comments. For an existing one, run
+don't merge or delete it. `/dev-team:implement #<issue>` builds it, opens the pull
+request and looks after its comments. For an existing one, run
 `/dev-team:implement <PR link>`.
 
 - **Loop:** `developer` builds a task, then `reviewer` and `verifier` check it.
@@ -109,8 +111,7 @@ request and look after its comments. For an existing one, run
   skills.
 - **Memory:** each agent saves short lessons in `.claude/agent-memory/<agent>/`
   (`dev-team-developer`, `dev-team-reviewer`, `verifier`). They come only from
-  confirmed results and the lead's feedback, and the lead sees them before they
-  are committed. This repo is public, so they are too.
+  confirmed results and the lead's feedback, and are part of the pull request. This repo is public, so they are too.
 - **`CLAUDE_CODE_DISABLE_AUTO_MEMORY` is `0` in `settings.json`** because cloud
   sessions turn agent memory off by default (seen 2026-12-25). It also turns on
   Claude's own auto memory for the main session.

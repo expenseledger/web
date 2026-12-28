@@ -148,7 +148,7 @@ const Home: React.FC = () => {
 
             if (response.transaction) {
                 setAccounts(replaceAccounts(baseAccounts, [response.transaction.fromAccount]));
-                addNotification("AddExpense sucess", "success");
+                addNotification("Expense added", "success");
 
                 setCurrentValue({
                     ...currentValue,

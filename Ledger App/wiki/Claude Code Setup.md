@@ -1,8 +1,8 @@
 ---
 type: ops
 tags: [ai, tooling, claude-code]
-sources: [CLAUDE.md, .claude/settings.json, .claude/hooks/, .claude/agents/, .claude/skills/, changes/README.md, .github/copilot-instructions.md]
-updated: 2026-12-16
+sources: [CLAUDE.md, .claude/settings.json, .claude/hooks/, .claude/agents/, .claude/skills/, .github/ISSUE_TEMPLATE/plan.md, .github/copilot-instructions.md]
+updated: 2026-12-20
 ---
 
 # Claude Code Setup
@@ -16,13 +16,18 @@ setup.
 
 - `CLAUDE.md` (root) contains: commands; "Verifying your work" (lint,
   test, build, `yarn ui-check`, each with its expected last line); the
-  `plan.md` rule; conventions; and **Things Claude gets wrong**. Add a
+  plan-issue rule; conventions; and **Things Claude gets wrong**. Add a
   correction there when Claude repeats a mistake. The wiki holds the
   depth.
 - `.github/copilot-instructions.md` only points to `CLAUDE.md`. Its old
   copy described Postgraphile/API v2.
-- `changes/README.md`: one folder per branch. `plan.md` is in use now;
-  `intent.md` and `spec.md` are planned.
+- Plans are **GitHub issues** labelled `plan` (since 2026-12-20), one
+  per branch, in the format of `.github/ISSUE_TEMPLATE/plan.md` with a
+  `Branch:` line. They are never committed. Departures are recorded by
+  editing the body and adding a comment; the PR closes the issue with
+  `Closes #N`. The repo is public, so plans hold no secrets. Before
+  this, plans were `changes/<branch>/plan.md` files, committed with the
+  change; the user asked to stop committing them. First plan issue: #140.
 
 ## Hooks (`.claude/settings.json`)
 
@@ -79,7 +84,7 @@ setup.
 - `verifier`: a fresh-context final check after implementation. It runs
   lint, test and build, then `yarn ui-check` on the affected routes plus
   two neighbouring screens, and reads the screenshots. It checks the
-  diff against `CLAUDE.md` conventions and `changes/<branch>/plan.md`,
+  diff against `CLAUDE.md` conventions and the branch's plan issue,
   then gives PASS/FAIL with findings. It never edits.
 
 ## Skills (`.claude/skills/`)

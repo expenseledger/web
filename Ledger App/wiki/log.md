@@ -529,6 +529,79 @@ and `grep -r` over the repo are blocked, and the Read tool is denied.
 Updated [[Claude Code Setup]], [[Build and Test]], [[CI and Deployment]]
 and `../CLAUDE.md`.
 
+## [2026-12-20] update | Toast redesign on Radix Toast
+
+The user asked for better-looking, easier-to-use toasts, kept top-right,
+glass style with animated icons, stacked as a deck, built on Radix.
+`Notification`/`Toast` now use `@radix-ui/react-toast` (pinned to the
+version Themes uses) with a Themes `Card`. Added: type icons, a labelled
+dismiss button with a countdown ring, 5 s for errors, pause on
+hover/focus, swipe to dismiss, screen-reader announcements, a deck that
+fans out, duplicate drop and a cap of 3 in `addNotification`. Fixed on
+the way: z-index under Drawer/Menu, `.reverse()` mutating the atom, the
+1 s gap after a toast left. Found while building: React synthetic events
+from portalled toasts don't reach the viewport (use DOM listeners), and
+Radix keeps timers paused while focus sits on an empty viewport. Updated
+[[Notifications]], [[Tech Stack]].
+
+## [2026-12-20] update | Plans move from files to GitHub issues
+
+The user asked not to commit plan files, then chose GitHub issues for
+them. A plan is now an issue labelled `plan` with a `Branch:` line, in
+the format of `.github/ISSUE_TEMPLATE/plan.md`; `changes/` is removed.
+CLAUDE.md says how to create one with `gh api` (cloud sessions refuse
+`gh issue`) and that the public repo means no secrets in plans. The
+`verifier` agent finds the plan by label and branch. The toast redesign
+plan is #140. Updated [[Claude Code Setup]] and
+[[AI-Native SDLC Gap Analysis]].
+
+## [2026-12-20] update | Toasts switch from glass to solid
+
+The user asked for a solid style and chose the type's colour as a fill
+(Radix "solid") over an opaque neutral card. The card is now step 9 of
+the type's scale, with text, badge, ✕ and ring in `--<color>-contrast`;
+amber and sky get dark text automatically. Behaviour is unchanged.
+Updated [[Notifications]]; plan issue #140 has a comment on the change.
+
+## [2026-12-20] update | Toast message typos
+
+Fixed four misspelled success toasts: "AddExpense sucess" (Home, More),
+"AddIncome sucess" (More) and "Delete transaction succes"
+(TransactionList) now say "success". No test checked these strings.
+Updated [[Known Issues]]; the identifier typos listed there remain.
+
+## [2026-12-20] update | Remove the countdown ring from toasts
+
+The user asked to remove the "loading" from toasts: the ring that drained
+around ✕ read as a loading spinner. Removed it with its keyframes and the
+`onPause`/`onResume` state that only fed it. The ✕ is a plain
+`IconButton` in the contrast colour. Auto-hide, pause on hover/tap, swipe
+and the deck are unchanged (rechecked in the browser). Also fixed the
+previous entry's header type (`fix` is not one of ingest/query/lint/update).
+Updated [[Notifications]].
+
+## [2026-12-20] update | "AddExpense success" toast now says "Expense added"
+
+At the user's request, the success toast after adding an expense (Home
+and More) now reads "Expense added". The other success toasts
+("AddIncome success", "AddTransfer success", …) keep their wording for
+now.
+
+## [2026-12-22] update | Plain wording for every success toast
+
+At the user's request, all success toasts now follow "<Thing> <past
+verb>", like "Expense added": Income added, Transfer added, Account
+created/updated/deleted, Category created/updated/deleted, Transaction
+updated/deleted. Error toasts keep their wording. Updated
+[[Notifications]].
+
+## [2026-12-22] update | Merge #137 (PWA safe areas) into the toast redesign
+
+#137 gave the old toast top and right safe-area insets. The redesigned
+viewport only had top and bottom; it now uses the inset of every edge it
+sits on, and its width allows for both sides. Updated [[Notifications]],
+[[PWA]].
+
 ## [2026-12-22] update | Arrange accounts on Home
 
 Holding a Home card opens an arrange view to drag accounts into order
@@ -549,6 +622,14 @@ ktlint and domain-model-review parts. Merged `fix-bug` into it as "Bug
 fixes" and deleted `fix-bug`; the `protect-paths.mjs` comment now points
 there. Updated [[Claude Code Setup]], [[AI-Native SDLC Gap Analysis]] and
 `index.md`.
+
+## [2026-12-23] update | Toasts are neutral and minimal
+
+The user didn't like the colour-filled cards and asked for "solid
+minimal". The card is now an opaque neutral panel for every type, and
+only the icon carries the type's colour. Removed the badge circle, the
+top highlight, the coloured glow and the success ripple. Behaviour is
+unchanged. Updated [[Notifications]].
 
 ## [2026-12-23] fix | Dropped card scrolled out of the arrange strip
 
@@ -582,3 +663,30 @@ tab made it post to a different account than shown. The arrange view
 announces names and positions. Saving an order keeps other users' ids.
 The Tab bug was reproduced in headless Chromium. Updated [[Home Screen]],
 [[More Screen]] and [[State Management]].
+
+## [2026-12-25] update | Toasts get a soft background colour
+
+The user wanted a background colour after seeing the neutral cards. Each
+type now has a soft step-4 tint with step-12 text and a step-11 icon and
+✕, between the strong step-9 fill they disliked and the neutral card.
+Layout and behaviour are unchanged. Updated [[Notifications]].
+
+## [2026-12-25] update | Merge #142 (arrange accounts) into the toast redesign
+
+Kept #142's `baseAccounts` handling in Home and More together with the
+plain toast wording. The new `write-code` skill still told Claude to
+commit `changes/<branch>/plan.md`; it now follows the plan-issue rule.
+#142's own plan file stays in `changes/`. Updated
+[[AI-Native SDLC Gap Analysis]].
+
+## [2026-12-26] update | Toasts lose their border
+
+At the user's request, removed the hairline around each toast, and the
+1px gap Radix Themes' `Card` keeps for its own border. The soft shadow
+now separates stacked cards. Updated [[Notifications]].
+
+## [2026-12-26] update | Toast icons no longer repeat the ✕
+
+Error toasts showed ✕ twice: as the type icon and as the dismiss button.
+Danger is now ! in a circle and warning ! in a triangle; success and info
+got circles to match. Updated [[Notifications]].

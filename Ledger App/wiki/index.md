@@ -1,7 +1,7 @@
 ---
 type: meta
 tags: [index]
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 # Index
@@ -29,7 +29,7 @@ Schema/conventions: `../CLAUDE.md`.
 - [[State Management]] — Jotai atoms, persisted settings, currency.
 - [[Balance Sync]] — how local account balances are patched.
 - [[Base Components]] — reusable UI wrappers over Radix.
-- [[Notifications]] — toast system.
+- [[Notifications]] — toast system: Radix Toast, soft tinted cards, deck stack.
 - [[PWA]] — manifest, icons, theme colour, safe areas, service worker.
 
 ## Domain (entity)

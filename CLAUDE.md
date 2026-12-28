@@ -43,9 +43,17 @@ the bug without editing that test.
 ## Plans
 
 For a change to more than one file, or any change in behavior, start in
-plan mode. Once the plan is approved, save it as
-`changes/<branch-name>/plan.md` (format in `changes/README.md`) and commit
-it with the change. If the work departs from the plan, update the plan.
+plan mode. Once the plan is approved, save it as a GitHub issue, not a
+file: title `Plan: <change title>`, label `plan`, body in the format of
+`.github/ISSUE_TEMPLATE/plan.md`, with a `Branch:` line. Never commit a
+plan file. In a cloud session only `gh api` works (`gh issue` is
+refused): `gh api repos/expenseledger/web/issues -f title=… -F body=@file
+-f 'labels[]=plan'`. The repository is public, so a plan never holds
+secrets, env values or internal hostnames.
+
+If the work departs from the plan, edit the issue body and add a comment
+saying what changed and why. The PR description links the plan with
+`Closes #N`.
 
 ## Conventions
 
@@ -71,7 +79,7 @@ it with the change. If the work departs from the plan, update the plan.
   add `--exclude='.env*'`, or use the Grep tool. Python or Node code that
   names an env file is treated as a read.
 - PR descriptions use `## Problem` / `## Summary`. Say how the change
-  was verified.
+  was verified, and link the plan issue with `Closes #N`.
 
 ## Things Claude gets wrong
 

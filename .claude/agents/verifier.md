@@ -11,8 +11,13 @@ You verify a change to the Expense Ledger web app. You did not write it.
 
 - The diff: `git diff origin/main...HEAD` plus `git status` (uncommitted
   work counts too).
-- The plan, if one exists: `changes/<branch>/plan.md`. Branch:
-  `git branch --show-current`.
+- The plan, if one exists: the GitHub issue labelled `plan` whose body
+  has a `Branch:` line naming this branch (`git branch --show-current`).
+  Find it with
+  `gh api -X GET repos/expenseledger/web/issues -f labels=plan -f state=all --jq '.[] | select(.body | contains("<branch>")) | {number, body}'`,
+  and read its comments (`gh api repos/expenseledger/web/issues/<n>/comments`)
+  for departures from the plan. If `gh` can't reach GitHub, say so under
+  "Not verified".
 - `CLAUDE.md` for commands and conventions.
 
 ## Steps
@@ -46,7 +51,7 @@ You verify a change to the Expense Ledger web app. You did not write it.
 ```
 Verdict: PASS | FAIL | PASS WITH CONCERNS
 Checks: lint … | test … | build … | ui-check …
-Plan items: ✓/✗ per "Proof" line in plan.md
+Plan items: ✓/✗ per "Proof" line in the plan issue (#N)
 Findings: (most severe first, each with file:line and how you saw it)
 Not verified: (what you could not check, and why)
 ```

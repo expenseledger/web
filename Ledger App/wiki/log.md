@@ -548,3 +548,9 @@ user's claude.ai account instead, and its agents then loaded. Added
 `/dev-team:plan` to the plugin. Updated [[Claude Code Setup]]. A trial plan
 found that [[Known Issues]] items 6 and 10 look fixed already; not yet
 checked or closed.
+
+## [2026-12-28] update | Dev team command renamed
+
+`/dev-team:team` is now `/dev-team:implement`. It also opens the pull request
+when the lead agrees, and handles its comments. The plugin supports GitLab
+too. Updated [[Claude Code Setup]].

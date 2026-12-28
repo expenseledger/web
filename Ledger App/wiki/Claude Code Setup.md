@@ -2,7 +2,7 @@
 type: ops
 tags: [ai, tooling, claude-code]
 sources: [CLAUDE.md, .claude/settings.json, .claude/hooks/, .claude/agents/, .claude/skills/, changes/README.md, .github/copilot-instructions.md]
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 # Claude Code Setup
@@ -85,13 +85,15 @@ setup.
 
 ## Dev team plugin (`oat9002/oat-dev-team`)
 
-`/dev-team:team <task>` runs a task with a team of agents. The human is the
+`/dev-team:implement <task>` runs a task with a team of agents. The human is the
 lead: they approve the plan (Gate 1) and check the result (Gate 2). Use it for
 work with several steps. A normal session is cheaper for a small fix.
 
 `/dev-team:plan <idea>` only plans. It shows the lead an HTML page (summary, mock
 UI or diagram, files, then full detail for the agents) and saves the approved
-plan as a GitHub issue. `/dev-team:team #<issue>` builds it.
+plan as a GitHub issue. `/dev-team:implement #<issue>` builds it. After Gate 2 it can open the pull
+request and look after its comments. For an existing one, run
+`/dev-team:implement <PR link>`.
 
 - **Loop:** `developer` builds a task, then `reviewer` and `verifier` check it.
   Findings go back to the developer until both pass. It stops and asks after 5

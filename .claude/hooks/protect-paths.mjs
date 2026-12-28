@@ -3,7 +3,7 @@
 // Blocks edits to generated, vendored and secret files. While tests are
 // locked (the file .claude/tests-locked exists, or CLAUDE_LOCK_TESTS=1) it
 // also blocks edits to tests, so a bug fix cannot pass by changing its test
-// (see the fix-bug skill).
+// (see "Bug fixes" in the write-code skill).
 // Exit 2 blocks the edit, and the message on stderr goes to Claude.
 import { existsSync } from "node:fs";
 import path from "node:path";

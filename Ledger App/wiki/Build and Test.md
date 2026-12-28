@@ -67,6 +67,8 @@ Firebase.
 `yarn ui-check` (`scripts/ui-check.mjs`) works like this:
 
 1. Starts Vite on port 3100 with the mock API and mock sign-in.
+   Vite is run directly, not through `yarn`: killing `yarn` left Vite on
+   the port and broke the next run (fixed 2026-12-23).
 2. Opens each screen in headless Chromium at 390×844, with service
    workers blocked: `/`, `/more`, `/report`, `/account/setting`,
    `/category/setting`, `/page/setting`, and the first mock account's

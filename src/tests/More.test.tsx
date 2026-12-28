@@ -2,7 +2,7 @@ import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { createStore } from "jotai";
 import { MemoryRouter, Outlet, Route, Routes } from "react-router-dom";
 import More from "../components/More";
-import { accountsState, categoriesState } from "../common/shareState";
+import { accountOrderState, accountsState, categoriesState } from "../common/shareState";
 import { createAccount, patchAccount } from "../service/accountService";
 import { Currency } from "../service/constants";
 import { getUserData } from "../service/userService";
@@ -37,7 +37,7 @@ async function account(name: string, currency: Currency, balance: number) {
     await patchAccount({ id: account.id, balance: { amount: balance, currency } });
 }
 
-async function renderMore(state?: { accountIdx: number; categoryId?: string }) {
+async function renderMore(state?: { accountId: string; categoryId?: string }) {
     const { accounts, categories } = await getUserData();
     const store = createStore();
     store.set(accountsState, accounts);
@@ -59,6 +59,7 @@ async function renderMore(state?: { accountIdx: number; categoryId?: string }) {
 describe("More", () => {
     beforeEach(async () => {
         jest.restoreAllMocks();
+        localStorage.clear();
         await resetMockV3();
         await initializeUserWithoutAccounts();
     });
@@ -122,13 +123,60 @@ describe("More", () => {
         for (const name of ["A", "B", "C"]) {
             await account(name, "THB", 0);
         }
-        await renderMore({ accountIdx: 2 });
+        const { accounts } = await getUserData();
+        await renderMore({ accountId: accounts.find((a) => a.name === "C").id });
 
         fireEvent.click(screen.getByRole("tab", { name: /Transfer/ }));
         const [from, to] = screen.getAllByRole("combobox");
 
         expect(from).toHaveTextContent("C");
         expect(to).toHaveTextContent("A");
+    });
+
+    describe("when the account order changes while More is open", () => {
+        /** What another tab's arrange view does, through the storage event. */
+        async function renderThenMoveCashFirst() {
+            await account("Bank", "THB", 100);
+            await account("Cash", "THB", 100);
+            await account("Wallet", "THB", 100);
+            const store = await renderMore();
+            const idOf = (name: string) => store.get(accountsState).find((a) => a.name === name).id;
+            const balances = () =>
+                Object.fromEntries(store.get(accountsState).map((a) => [a.name, a.balance]));
+
+            return {
+                balances,
+                moveCashFirst: () =>
+                    act(() => store.set(accountOrderState, ["Cash", "Wallet", "Bank"].map(idOf))),
+            };
+        }
+
+        it("adds the expense to the account shown", async () => {
+            const { balances, moveCashFirst } = await renderThenMoveCashFirst();
+
+            moveCashFirst();
+            expect(screen.getAllByRole("combobox")[0]).toHaveTextContent("Bank");
+            fireEvent.change(screen.getByLabelText("Amount"), { target: { value: "30" } });
+            fireEvent.click(screen.getByRole("button", { name: "Add" }));
+
+            await waitFor(() => expect(Object.values(balances())).toContain(70));
+            expect(balances()).toEqual({ Bank: 70, Cash: 100, Wallet: 100 });
+        });
+
+        it("transfers between the accounts shown", async () => {
+            const { balances, moveCashFirst } = await renderThenMoveCashFirst();
+
+            fireEvent.click(screen.getByRole("tab", { name: /Transfer/ }));
+            moveCashFirst();
+            const [from, to] = screen.getAllByRole("combobox");
+            expect(from).toHaveTextContent("Bank");
+            expect(to).toHaveTextContent("Cash");
+            fireEvent.change(screen.getByLabelText("Amount"), { target: { value: "30" } });
+            fireEvent.click(screen.getByRole("button", { name: "Add" }));
+
+            await waitFor(() => expect(Object.values(balances())).toContain(70));
+            expect(balances()).toEqual({ Bank: 70, Cash: 130, Wallet: 100 });
+        });
     });
 
     it("lists only the categories that fit the transaction type", async () => {
@@ -164,9 +212,9 @@ describe("More", () => {
 
     it("starts with the category picked on Home", async () => {
         await account("Cash", "THB", 100);
-        const { categories } = await getUserData();
+        const { accounts, categories } = await getUserData();
         const food = categories.find((c) => c.name === "Food");
-        await renderMore({ accountIdx: 0, categoryId: food.id });
+        await renderMore({ accountId: accounts[0].id, categoryId: food.id });
 
         expect(screen.getAllByRole("combobox")[1]).toHaveTextContent("Food");
     });

@@ -4,9 +4,18 @@ import type { NotificationProps } from "../components/bases/Notification";
 import type Account from "../service/model/Account";
 import type Category from "../service/model/Category";
 import type PageSetting from "../service/model/configs/PageSetting";
-import { sumBalancesByCurrency } from "../service/helper/accountHelper";
+import { orderAccounts, sumBalancesByCurrency } from "../service/helper/accountHelper";
 
+/** Accounts as the server sends them, sorted by name. */
 export const accountsState = atom<Account[]>([]);
+
+/** Account ids in the order the user arranged them on Home, saved on this device. */
+export const accountOrderState = atomWithStorage<string[]>("accountOrder", []);
+
+/** Accounts in the user's order; use it wherever accounts are listed. */
+export const orderedAccountsState = atom((get) =>
+    orderAccounts(get(accountsState), get(accountOrderState))
+);
 
 /** Account balances summed per currency; accounts in different currencies can't be added up. */
 export const totalBalancesByCurrencyState = atom((get) =>

@@ -36,7 +36,9 @@ const givenBase = baseIdx >= 0 ? args.splice(baseIdx, 2)[1] : undefined;
 const routes = args.length ? args : DEFAULT_ROUTES;
 
 async function startServer() {
-    const server = spawn("yarn", ["vite", "--port", String(PORT), "--strictPort"], {
+    // Run vite directly: killing yarn would leave vite running on the port.
+    const vite = ["node_modules/vite/bin/vite.js", "--port", String(PORT), "--strictPort"];
+    const server = spawn(process.execPath, vite, {
         env: {
             ...process.env,
             BROWSER: "none",
@@ -45,6 +47,7 @@ async function startServer() {
         },
         stdio: ["ignore", "pipe", "pipe"],
     });
+    process.on("exit", () => server.kill()); // also when startup fails
     let log = "";
     const ready = new Promise((resolve, reject) => {
         const onData = (chunk) => {

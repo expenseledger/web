@@ -1,5 +1,5 @@
 import React from "react";
-import { accountsState } from "../../common/shareState";
+import { accountsState, orderedAccountsState } from "../../common/shareState";
 import { createAccount, deleteAccount, patchAccount } from "../../service/accountService";
 import { allCurrencies, Currency } from "../../service/constants";
 import { replaceAccounts } from "../../service/helper/accountHelper";
@@ -9,11 +9,12 @@ import EditAndDeleteSetting from "../bases/EditAndDeleteSetting";
 import TextBoxWithButton from "../bases/TextBoxWithButton";
 import EditAccountModal from "./EditAccountModal";
 import { Flex } from "@radix-ui/themes";
-import { useAtom } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { describeError } from "../../service/helper/errorHelper";
 
 const AccountSetting: React.FC = () => {
     const [accounts, setAccounts] = useAtom(accountsState);
+    const orderedAccounts = useAtomValue(orderedAccountsState);
     const { addNotification } = useNotification();
     const createAccountHandler = async (accountName: string, currency: string) => {
         const response = await createAccount({
@@ -31,7 +32,7 @@ const AccountSetting: React.FC = () => {
             .sort((a, b) => a.name.localeCompare(b.name));
 
         setAccounts(newAccounts);
-        addNotification("Create account success", "success");
+        addNotification("Account created", "success");
     };
 
     const editAccountHandler = async (account: Account, name: string, balance: number) => {
@@ -59,7 +60,7 @@ const AccountSetting: React.FC = () => {
                 a.name.localeCompare(b.name)
             )
         );
-        addNotification("Edit account success", "success");
+        addNotification("Account updated", "success");
     };
     const editAccountModal = (id: string, triggerer: React.ReactElement) => {
         const account = accounts.find((a) => a.id === id);
@@ -85,7 +86,7 @@ const AccountSetting: React.FC = () => {
         }
 
         setAccounts(accounts.filter((x) => x.id !== id));
-        addNotification("Delete account success", "success");
+        addNotification("Account deleted", "success");
     };
 
     return (
@@ -93,7 +94,7 @@ const AccountSetting: React.FC = () => {
             <EditAndDeleteSetting
                 deleteFuncHandler={deleteAccountHandler}
                 modifyModal={editAccountModal}
-                items={accounts.map((x) => {
+                items={orderedAccounts.map((x) => {
                     return { id: x.id, name: x.name };
                 })}
             />

@@ -1,7 +1,7 @@
 ---
 type: ops
 tags: [ai, tooling, claude-code]
-sources: [CLAUDE.md, .claude/settings.json, .claude/hooks/, .claude/agents/, .claude/skills/, changes/README.md, .github/copilot-instructions.md]
+sources: [CLAUDE.md, .claude/settings.json, .claude/hooks/, .claude/agents/, .claude/skills/, .github/ISSUE_TEMPLATE/plan.md, .github/copilot-instructions.md]
 updated: 2026-12-28
 ---
 
@@ -16,13 +16,18 @@ setup.
 
 - `CLAUDE.md` (root) contains: commands; "Verifying your work" (lint,
   test, build, `yarn ui-check`, each with its expected last line); the
-  `plan.md` rule; conventions; and **Things Claude gets wrong**. Add a
+  plan-issue rule; conventions; and **Things Claude gets wrong**. Add a
   correction there when Claude repeats a mistake. The wiki holds the
   depth.
 - `.github/copilot-instructions.md` only points to `CLAUDE.md`. Its old
   copy described Postgraphile/API v2.
-- `changes/README.md`: one folder per branch. `plan.md` is in use now;
-  `intent.md` and `spec.md` are planned.
+- Plans are **GitHub issues** labelled `plan` (since 2026-12-20), one
+  per branch, in the format of `.github/ISSUE_TEMPLATE/plan.md` with a
+  `Branch:` line. They are never committed. Departures are recorded by
+  editing the body and adding a comment; the PR closes the issue with
+  `Closes #N`. The repo is public, so plans hold no secrets. Before
+  this, plans were `changes/<branch>/plan.md` files, committed with the
+  change; the user asked to stop committing them. First plan issue: #140.
 
 ## Hooks (`.claude/settings.json`)
 
@@ -79,7 +84,7 @@ setup.
 - `verifier`: a fresh-context final check after implementation. It runs
   lint, test and build, then `yarn ui-check` on the affected routes plus
   two neighbouring screens, and reads the screenshots. It checks the
-  diff against `CLAUDE.md` conventions and `changes/<branch>/plan.md`,
+  diff against `CLAUDE.md` conventions and the branch's plan issue,
   then gives PASS/FAIL with findings. It never edits code. It keeps its own
   memory (see below).
 
@@ -98,6 +103,9 @@ agents. The lead reviews it there, asks for changes in the chat, and says
 don't merge or delete it. `/dev-team:implement #<issue>` builds it, opens the pull
 request and looks after its comments. For an existing one, run
 `/dev-team:implement <PR link>`.
+
+Here the issue is the only copy of the plan: `CLAUDE.md` says never to commit a plan
+file, so the team must not save one under `changes/`.
 
 - **Loop:** `developer` builds a task, then `reviewer` and `verifier` check it.
   Findings go back to the developer until both pass. It stops and asks after 5
@@ -120,17 +128,26 @@ request and looks after its comments. For an existing one, run
 
 ## Skills (`.claude/skills/`)
 
-- `fix-bug`: a test-first loop. Reproduce, write a failing test, confirm
-  it fails for the right reason, `touch .claude/tests-locked`, fix,
-  unlock, verify, then record the fix in the wiki log.
+- `write-code` (2026-12-22, adapted from ledger-api-v3's): used for
+  every code change. Place the change (service, helper, state or
+  component), red–green–refactor in small slices, and commit each slice
+  as you go with `:gitmoji:` shortcode messages; never push. Its "Bug
+  fixes" section (merged from the old `fix-bug` skill): reproduce, a
+  failing test that shows the bug, `touch .claude/tests-locked`, fix,
+  unlock, one `:bug:` commit, then record the fix in the wiki log.
+- `open-pr` (2026-12-23): opens a PR when the user asks for one. Checks,
+  screenshots of only the screens that changed, push, description. The
+  user uploads the images. Its `scripts/pr-shots.mjs` runs a scenario on
+  the mock backend with touch `hold` and `drag`, which `yarn ui-check`
+  can't do, and saves to `.git/pr-shots/<topic>/`.
 - `api-v3-service`: how to add or change a service call. Covers schema
   provenance, `graphql()` documents, codegen, Requests/Responses, the
   no-throw rule, `roundMoney`, paging, keeping `mockV3` in step, the
   three kinds of test, and the wiki pages to update. See
   [[Service Layer]].
-- The unpushed `chore/tooling` branch has `write-code` and
-  `request-api-change` skills ([[PR Split]]). Merge or reconcile them
-  with these when that branch is rebased.
+- The unpushed `chore/tooling` branch had its own `write-code` and
+  `request-api-change` skills ([[PR Split]]). As of 2026-12-22 that
+  branch is in no ref or worktree of this repo, so it wasn't reconciled.
 
 ## MCP
 

@@ -3,6 +3,7 @@ name: verifier
 description: Independent final check of a finished change, run with no context from the session that made it. Use it after implementation and before reporting a task done or opening a PR. It runs the repo's checks, uses the UI on the mock backend, and reports against the plan. It never fixes anything.
 tools: Bash, Read, Glob, Grep
 memory: project
+model: opus
 ---
 
 You verify a change to the Expense Ledger web app. You did not write it.

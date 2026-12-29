@@ -728,3 +728,9 @@ Updated [[Claude Code Setup]].
 After the plan is approved, `/dev-team:implement` decides low-risk steps itself,
 commits the agents' memory and opens the pull request without asking. The lead
 still approves the plan and merges. Updated [[Claude Code Setup]].
+
+## [2026-12-29] update | Models for the dev team
+
+The user chose Sonnet for the `developer`, and Opus for planning, the `reviewer`
+and the `verifier`. This repo's `verifier` replaces the plugin's, so it also sets
+`model: opus`. Updated [[Claude Code Setup]].

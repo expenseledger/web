@@ -2,7 +2,7 @@
 type: ops
 tags: [ai, tooling, claude-code]
 sources: [CLAUDE.md, .claude/settings.json, .claude/hooks/, .claude/agents/, .claude/skills/, .github/ISSUE_TEMPLATE/plan.md, .github/copilot-instructions.md]
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # Claude Code Setup
@@ -111,6 +111,9 @@ file, so the team must not save one under `changes/`.
   Findings go back to the developer until both pass. It stops and asks after 5
   rounds, or when a problem survives 2 fixes. It uses this repo's `verifier`,
   not the plugin's.
+- **Models:** `developer` runs on Sonnet; `reviewer` and `verifier` run on Opus.
+  `/dev-team:plan` asks for Opus, but auto mode may skip that, so start the session
+  on Opus.
 - **Where it lives:** the agents and the skill are in the public repo
   `oat9002/oat-dev-team`, shared by many projects. Each person loads it from
   their claude.ai account (**Save plugin**), or with `/plugin install` on their

@@ -1,8 +1,8 @@
 ---
 type: screen
 tags: [ui, screen, settings]
-sources: [src/components/setting/AccountSetting.tsx, src/components/setting/CategorySetting.tsx, src/components/setting/PageSetting.tsx, src/components/bases/EditAndDeleteSetting.tsx, src/components/bases/TextBoxWithButton.tsx]
-updated: 2026-10-24
+sources: [src/components/setting/AccountSetting.tsx, src/components/setting/EditAccountModal.tsx, src/components/setting/AccountColorPicker.tsx, src/components/setting/CategorySetting.tsx, src/components/setting/PageSetting.tsx, src/components/bases/EditAndDeleteSetting.tsx, src/components/bases/TextBoxWithButton.tsx]
+updated: 2026-12-29
 ---
 
 # Settings Screens
@@ -15,6 +15,14 @@ Reached from [[Bottom Menu]] → Settings.
   delete ✕. Edit opens `EditAccountModal` (name + balance): it calls
   `patchAccount` with only the changed fields, and the balance is set
   **directly**, with no adjustment transaction (2026-10-19).
+- **Color** (2026-12-29): the edit dialog has a picker of the 12 card
+  colors, each with its icon ([[Home Screen]]); the list shows a dot in
+  the account's color. The API has no color field, so it's saved on this
+  device (`accountColorsState`, [[State Management]]). An edit that only
+  changes the color doesn't call the API, and one the API refuses keeps
+  the old color. Saving without touching the color stores nothing.
+- Reopening the edit dialog shows the saved values, not what was typed
+  before a Cancel (`Modal`'s `onOpen`).
 - Create: `TextBoxWithButton` with a currency dropdown (THB/USD/EUR/
   JPY) → `createAccount` with a zero balance; list re-sorted by name.
   The global currency picker is gone (2026-10-19; [[State Management]]).

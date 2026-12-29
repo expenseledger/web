@@ -2,7 +2,7 @@
 type: screen
 tags: [ui, screen]
 sources: [src/components/Home.tsx, src/components/AccountCard.tsx, src/components/AccountArrange.tsx, src/common/useLongPress.ts]
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 
 # Home Screen
@@ -25,8 +25,10 @@ Route `/`. The fast path: **add an expense** in a few taps.
   `AccountCard.tsx` pairs 12 Radix colors with 12 icons: background is
   step 5, text step 12 (`highContrast`), icon step 7. A test checks that
   text contrast is at least 4.5:1 in light and dark.
-  `cardThemeFor(account.id)` hashes the id, so an account keeps its color
-  and icon when the list changes; two accounts can share one. The icon
+  `useCardTheme(account.id)` gives the color chosen in
+  [[Settings Screens]], else `cardThemeFor` hashes the id, so an account
+  keeps its color and icon when the list changes; two accounts can share
+  one. The icon
   doesn't follow the account's type, so avoid icons that name one type or
   currency (a credit card, `$`). A negative balance reads `-฿1,234.00`.
 - **Arrange view** (2026-12-22): hold a card 500 ms (`useLongPress`;
@@ -42,7 +44,7 @@ Route `/`. The fast path: **add an expense** in a few taps.
     browser re-snapped to the card it was on, so the strip scrolled away
     and hid a card dropped in the first slot.
   - The strip uses the same color per account as the carousel
-    (`cardThemeFor`), so a card keeps its color when moved.
+    (`useCardTheme`), so a card keeps its color when moved.
 - **Accessibility** (2026-12-24): only the selected card is focusable.
   Swiper ignores native scrolling, so tabbing to an off-screen card
   showed it without selecting it. The card's label includes its balance,

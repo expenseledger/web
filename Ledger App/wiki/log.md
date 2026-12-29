@@ -778,3 +778,15 @@ icons used are bundled. A calculator and a plain receipt replace the
 credit card and the `$` receipt from the mock-up, because an icon comes
 with the color, not the account's type. Updated [[Home Screen]],
 [[Tech Stack]].
+
+## [2026-12-29] update | Choose an account's color in settings
+
+The edit account dialog has a color picker, and the settings list shows
+each account's color (plan: issue #146). The user chose the dialog over
+tapping the dot, and saving on the device over waiting for an API field.
+A browser check found that after a reload only the first card had its
+saved color: Jotai 3 loads `atomWithStorage` on the first subscription
+and doesn't tell the others. Fixed with `getOnInit`; test in
+`src/tests/common/shareState.test.ts`. Reopening the dialog after a
+Cancel now shows the saved values. Updated [[Settings Screens]],
+[[State Management]], [[Home Screen]], [[Account]] and `index.md`.

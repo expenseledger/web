@@ -69,7 +69,17 @@ describe("<AccountCard>", () => {
             expect(cardThemes).toContain(cardThemeFor(id));
             expect(cardThemeFor(id)).toBe(cardThemeFor(id));
         }
-        expect(new Set(ids.map(cardThemeFor)).size).toBeGreaterThan(1);
+        expect(new Set(ids.map((id) => cardThemeFor(id))).size).toBeGreaterThan(1);
+    });
+
+    it("uses the color saved for the account, if there is one", () => {
+        const automatic = cardThemeFor("8");
+        const other = cardThemes.find((x) => x !== automatic);
+
+        expect(cardThemeFor("8", other.color)).toBe(other);
+        expect(cardThemeFor("8", undefined)).toBe(automatic);
+        // E.g. a color that a later version of the app no longer has.
+        expect(cardThemeFor("8", "no-such-color")).toBe(automatic);
     });
 
     it("negative balance puts the minus before the currency", () => {

@@ -12,6 +12,12 @@ export const accountsState = atom<Account[]>([]);
 /** Account ids in the order the user arranged them on Home, saved on this device. */
 export const accountOrderState = atomWithStorage<string[]>("accountOrder", []);
 
+/**
+ * Card colors the user chose, by account id, saved on this device. An account that isn't
+ * here gets an automatic color; read colors with `useCardTheme`.
+ */
+export const accountColorsState = atomWithStorage<Record<string, string>>("accountColors", {});
+
 /** Accounts in the user's order; use it wherever accounts are listed. */
 export const orderedAccountsState = atom((get) =>
     orderAccounts(get(accountsState), get(accountOrderState))

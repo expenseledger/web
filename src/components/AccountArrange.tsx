@@ -25,7 +25,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { Flex, Text } from "@radix-ui/themes";
 import styled from "styled-components";
 import Account from "../service/model/Account";
-import { cardThemeFor } from "./AccountCard";
+import { useCardTheme } from "./AccountCard";
 import Button from "./bases/Button";
 
 interface AccountArrangeProps {
@@ -61,7 +61,7 @@ interface CardFaceProps {
 }
 
 const CardFace: React.FC<CardFaceProps> = ({ account, isLifted = false }) => {
-    const { color } = cardThemeFor(account.id);
+    const { color } = useCardTheme(account.id);
 
     return (
         <Flex

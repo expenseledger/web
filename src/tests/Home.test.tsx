@@ -1,9 +1,14 @@
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { createStore } from "jotai";
 import { MemoryRouter, Outlet, Route, Routes, useLocation } from "react-router-dom";
-import { cardThemeFor } from "../components/AccountCard";
+import { cardThemeFor, cardThemes } from "../components/AccountCard";
 import Home from "../components/Home";
-import { accountOrderState, accountsState, categoriesState } from "../common/shareState";
+import {
+    accountColorsState,
+    accountOrderState,
+    accountsState,
+    categoriesState,
+} from "../common/shareState";
 import { createAccount } from "../service/accountService";
 import { getUserData } from "../service/userService";
 import { renderWithProviders } from "./bases/testUtils";
@@ -243,6 +248,29 @@ describe("Home", () => {
 
             expect(arrangedNames()).toEqual(["Bank", "Cash", "Wallet"]);
             expect(colors()).toEqual(expected);
+        });
+
+        it("shows the color saved for an account, also after it moves", async () => {
+            const { store, idOf } = await renderWithAccounts();
+            const automatic = cardThemeFor(idOf("Bank")).color;
+            const saved = cardThemes.find((x) => x.color !== automatic).color;
+            const colorOfBank = () =>
+                screen
+                    .getByText("Bank")
+                    .closest("[data-accent-color]")
+                    .getAttribute("data-accent-color");
+            expect(colorOfBank()).toBe(automatic);
+
+            act(() => store.set(accountColorsState, { [idOf("Bank")]: saved }));
+            expect(colorOfBank()).toBe(saved);
+
+            await moveBankRight();
+            await waitFor(() => expect(arrangedNames()).toEqual(["Cash", "Bank", "Wallet"]));
+            expect(colorOfBank()).toBe(saved);
+
+            fireEvent.click(screen.getByRole("button", { name: "Done" }));
+            expect(cardNames()).toEqual(["Cash", "Bank", "Wallet"]);
+            expect(colorOfBank()).toBe(saved);
         });
 
         it("saves the new order and shows it after Done", async () => {

@@ -16,6 +16,8 @@ import {
     WalletIcon,
 } from "lucide-react";
 import { Box, Flex, Text } from "@radix-ui/themes";
+import { useAtomValue } from "jotai";
+import { accountColorsState } from "../common/shareState";
 import { formatNumber } from "../common/utils";
 
 interface AccountCardProps {
@@ -51,11 +53,25 @@ export const cardThemes: CardTheme[] = [
     { color: "bronze", Icon: PercentIcon },
 ];
 
-/** Picks by account id, so an account keeps its color when the list changes. */
-export function cardThemeFor(accountId: string): CardTheme {
+/**
+ * The theme with the saved color. Without one, picks by account id, so an account keeps
+ * its color when the list changes.
+ */
+export function cardThemeFor(accountId: string, savedColor?: string): CardTheme {
+    const saved = cardThemes.find((theme) => theme.color === savedColor);
+
+    if (saved) {
+        return saved;
+    }
+
     const hash = Array.from(accountId).reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 0);
 
     return cardThemes[hash % cardThemes.length];
+}
+
+/** The account's theme, with the color the user chose in account settings. */
+export function useCardTheme(accountId: string): CardTheme {
+    return cardThemeFor(accountId, useAtomValue(accountColorsState)[accountId]);
 }
 
 export function formatCardBalance(value: number, symbol: string): string {
@@ -73,7 +89,7 @@ const AccountCardComponent: React.FC<AccountCardProps> = (props) => {
         delay: 200,
         config: config.default,
     });
-    const { color, Icon } = cardThemeFor(props.accountId);
+    const { color, Icon } = useCardTheme(props.accountId);
 
     return (
         <Flex

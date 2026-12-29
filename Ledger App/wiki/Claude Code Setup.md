@@ -112,6 +112,7 @@ file, so the team must not save one under `changes/`.
   rounds, or when a problem survives 2 fixes. It uses this repo's `verifier`,
   not the plugin's.
 - **Models:** `developer` runs on Sonnet; `reviewer` and `verifier` run on Opus.
+  `researcher` looks things up on the internet, on Haiku.
   `/dev-team:plan` asks for Opus, but auto mode may skip that, so start the session
   on Opus.
 - **Where it lives:** the agents and the skill are in the public repo

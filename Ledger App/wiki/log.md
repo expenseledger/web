@@ -733,4 +733,5 @@ still approves the plan and merges. Updated [[Claude Code Setup]].
 
 The user chose Sonnet for the `developer`, and Opus for planning, the `reviewer`
 and the `verifier`. This repo's `verifier` replaces the plugin's, so it also sets
-`model: opus`. Updated [[Claude Code Setup]].
+`model: opus`. Internet lookups go to a new `researcher` agent on Haiku.
+Updated [[Claude Code Setup]].

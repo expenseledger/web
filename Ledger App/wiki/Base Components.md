@@ -2,7 +2,7 @@
 type: concept
 tags: [ui, components]
 sources: [src/components/bases/]
-updated: 2026-10-23
+updated: 2026-12-28
 ---
 
 # Base Components
@@ -15,7 +15,7 @@ has a test in `src/tests/bases/` ([[Build and Test]]).
 | `Button` | Radix button; `type`: primary, info, link, success, danger, default; `variant` (default solid); `isLoading` |
 | `TextBox` / `TextField` | Text input with optional front/back add-on (currency prefix) |
 | `DateBox` | Native date input, value `YYYY-MM-DD` |
-| `Dropdown` | Radix `Select` over `string[]`. Keeps its own value; if the current value disappears from `options`, it auto-selects `options[0]` **and calls `updateSelectedValue`** |
+| `Dropdown` | Radix `Select` over `string[]`. Keeps its own value, but follows `defaultValue` when the parent changes it; if the current value disappears from `options`, it auto-selects `options[0]` **and calls `updateSelectedValue`** |
 | `Modal` | Radix `Dialog` with trigger element; confirm awaits `onConfirmHandler` then closes |
 | `Drawer` | Motion-animated bottom sheet + backdrop, used by [[Bottom Menu]] |
 | `Switch` | Toggle with label, rounded/size/RTL options |

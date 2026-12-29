@@ -37,7 +37,15 @@ async function account(name: string, currency: Currency, balance: number) {
     await patchAccount({ id: account.id, balance: { amount: balance, currency } });
 }
 
-async function renderMore(state?: { accountId: string; categoryId?: string }) {
+function pick(dropdown: HTMLElement, option: string) {
+    fireEvent.click(dropdown);
+    fireEvent.click(screen.getByRole("option", { name: option }));
+}
+
+async function renderMore(
+    state?: { accountId: string; categoryId?: string },
+    setBackToHomeParam = jest.fn()
+) {
     const { accounts, categories } = await getUserData();
     const store = createStore();
     store.set(accountsState, accounts);
@@ -45,7 +53,7 @@ async function renderMore(state?: { accountId: string; categoryId?: string }) {
     renderWithProviders(
         <MemoryRouter initialEntries={[{ pathname: "/more", state }]}>
             <Routes>
-                <Route element={<Outlet context={{ setBackToHomeParam: jest.fn() }} />}>
+                <Route element={<Outlet context={{ setBackToHomeParam }} />}>
                     <Route path="/more" element={<More />} />
                 </Route>
             </Routes>
@@ -177,6 +185,49 @@ describe("More", () => {
             await waitFor(() => expect(Object.values(balances())).toContain(70));
             expect(balances()).toEqual({ Bank: 70, Cash: 130, Wallet: 100 });
         });
+    });
+
+    it.each([
+        ["From", 0, "Cash"],
+        ["To", 1, "Bank"],
+    ])("swaps From and To when %s is set to the other account", async (_, dropdownIdx, option) => {
+        await account("Bank", "THB", 100);
+        await account("Cash", "THB", 100);
+        const setBackToHomeParam = jest.fn();
+        const store = await renderMore(undefined, setBackToHomeParam);
+        const cash = store.get(accountsState).find((a) => a.name === "Cash");
+
+        fireEvent.click(screen.getByRole("tab", { name: /Transfer/ }));
+        pick(screen.getAllByRole("combobox")[dropdownIdx], option);
+
+        const [from, to] = screen.getAllByRole("combobox");
+        expect(from).toHaveTextContent("Cash");
+        expect(to).toHaveTextContent("Bank");
+        expect(setBackToHomeParam).toHaveBeenLastCalledWith({ accountId: cash.id });
+
+        fireEvent.change(screen.getByLabelText("Amount"), { target: { value: "30" } });
+        fireEvent.click(screen.getByRole("button", { name: "Add" }));
+
+        await waitFor(() =>
+            expect(store.get(accountsState).map((a) => [a.name, a.balance])).toEqual([
+                ["Bank", 130],
+                ["Cash", 70],
+            ])
+        );
+    });
+
+    it("keeps To when From changes to a third account", async () => {
+        for (const name of ["A", "B", "C"]) {
+            await account(name, "THB", 0);
+        }
+        await renderMore();
+
+        fireEvent.click(screen.getByRole("tab", { name: /Transfer/ }));
+        pick(screen.getAllByRole("combobox")[0], "C");
+        const [from, to] = screen.getAllByRole("combobox");
+
+        expect(from).toHaveTextContent("C");
+        expect(to).toHaveTextContent("B");
     });
 
     it("lists only the categories that fit the transaction type", async () => {

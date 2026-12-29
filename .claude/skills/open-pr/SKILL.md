@@ -67,6 +67,10 @@ already open, use `gh pr edit` and keep images the user has uploaded.
                         browser, and what you did not check)
 ```
 
+- Nothing goes above "Problem". Say what the user sees, with an example;
+  for a bug, end with the root cause.
+- `Closes #N` goes at the end of "Summary".
+
 The user uploads the images: never upload or commit them.
 
 ## 4. Report

@@ -100,14 +100,25 @@ const More: React.FC = () => {
         const category = categoryOptions.find((x) => x.name === value);
         updateField("categoryId", category?.id);
     };
+    const updateTransferAccounts = (fromAccountId: string, toAccountId: string) => {
+        if (fromAccountId !== currentValue.fromAccountId) {
+            setBackToHomeParam({ accountId: fromAccountId });
+        }
+
+        setCurrentValue({ ...currentValue, fromAccountId, toAccountId });
+    };
+    /** Picking the account on the other side swaps the two, so they never match. */
     const updateSelectedFromAccount = (value: string) => {
         const { id } = accounts.find((x) => x.name === value);
-        setBackToHomeParam({ accountId: id });
+        const { fromAccountId, toAccountId } = currentValue;
 
-        updateField("fromAccountId", id);
+        updateTransferAccounts(id, id === toAccountId ? fromAccountId : toAccountId);
     };
     const updateSelectedToAccount = (value: string) => {
-        updateField("toAccountId", accounts.find((x) => x.name === value).id);
+        const { id } = accounts.find((x) => x.name === value);
+        const { fromAccountId, toAccountId } = currentValue;
+
+        updateTransferAccounts(id === fromAccountId ? toAccountId : fromAccountId, id);
     };
     const updateSelectedDate = (value: string) => updateField("date", value);
     const updateExpense = (value: string) => updateField("amount", value);
@@ -307,7 +318,7 @@ const More: React.FC = () => {
             account: Account,
             updateAccount: (value: string) => void,
             value: string,
-            overrideOptions: Account[]
+            options: Account[]
         ) => (
             <Flex direction="column">
                 <Box>
@@ -318,9 +329,7 @@ const More: React.FC = () => {
                 <Flex align="center" gap="3">
                     <Box>
                         <Dropdown
-                            options={
-                                overrideOptions?.map((x) => x.name) ?? accounts.map((x) => x.name)
-                            }
+                            options={options.map((x) => x.name)}
                             defaultValue={value}
                             updateSelectedValue={updateAccount}
                         />
@@ -342,19 +351,19 @@ const More: React.FC = () => {
                     fromAccount,
                     updateSelectedFromAccount,
                     fromAccount?.name,
-                    accounts.filter((x) => x.id !== toAccount?.id)
+                    accounts
                 )}
                 {render(
                     "To",
                     toAccount,
                     updateSelectedToAccount,
                     toAccount?.name,
-                    accounts.filter((x) => x.id !== fromAccount?.id)
+                    accounts.length > 1 ? accounts : []
                 )}
                 {renderConvertedAmount()}
             </>
         ) : (
-            render("Account", fromAccount, updateSelectedFromAccount, fromAccount?.name, null)
+            render("Account", fromAccount, updateSelectedFromAccount, fromAccount?.name, accounts)
         );
     };
 

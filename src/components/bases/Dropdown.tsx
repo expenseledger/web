@@ -6,6 +6,7 @@ interface DropdownProps {
     updateSelectedValue: (value: string) => void;
     className?: string;
     variant?: DropdownVariant;
+    /** The dropdown follows this when the parent changes it. */
     defaultValue?: string;
     ariaLabel?: string;
 }
@@ -25,6 +26,12 @@ const Dropdown: React.FC<DropdownProps> = (props) => {
                 {option}
             </Select.Item>
         ));
+
+    React.useEffect(() => {
+        if (props.defaultValue !== undefined) {
+            setValue(props.defaultValue);
+        }
+    }, [props.defaultValue]);
 
     React.useEffect(() => {
         const isExist = props.options.includes(value);

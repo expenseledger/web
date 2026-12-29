@@ -742,6 +742,14 @@ After the plan is approved, `/dev-team:implement` decides low-risk steps itself,
 commits the agents' memory and opens the pull request without asking. The lead
 still approves the plan and merges. Updated [[Claude Code Setup]].
 
+## [2026-12-28] fix | Swap From and To in a transfer
+
+With two accounts, neither From nor To could be changed, because each
+dropdown hid the other's account. Both now list every account, and picking
+the one on the other side swaps them. `Dropdown` now follows its
+`defaultValue`. Plan: issue #144. Updated [[More Screen]],
+[[Base Components]], [[Known Issues]].
+
 ## [2026-12-29] update | Merge main (arrange accounts) into the swipe fix
 
 #142 rewrote the carousel to select accounts by id and already starts on

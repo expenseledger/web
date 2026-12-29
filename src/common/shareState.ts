@@ -16,7 +16,14 @@ export const accountOrderState = atomWithStorage<string[]>("accountOrder", []);
  * Card colors the user chose, by account id, saved on this device. An account that isn't
  * here gets an automatic color; read colors with `useCardTheme`.
  */
-export const accountColorsState = atomWithStorage<Record<string, string>>("accountColors", {});
+export const accountColorsState = atomWithStorage<Record<string, string>>(
+    "accountColors",
+    {},
+    undefined,
+    // Every card reads this, and Jotai doesn't tell cards that mount together about a
+    // value loaded on the first one's subscription.
+    { getOnInit: true }
+);
 
 /** Accounts in the user's order; use it wherever accounts are listed. */
 export const orderedAccountsState = atom((get) =>

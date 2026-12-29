@@ -219,6 +219,8 @@ const Home: React.FC = () => {
             </SwiperSlide>
         ));
 
+        // No centeredSlides: with loop and 3 or fewer slides, Swiper then moves
+        // two slides per forward swipe (`yarn swipe-check` covers this).
         return (
             <Swiper
                 key={carouselKey}
@@ -226,7 +228,6 @@ const Home: React.FC = () => {
                 loop
                 spaceBetween={10}
                 pagination={true}
-                centeredSlides={true}
                 onSlideChange={(swipe) => updateSelectedAccount(accounts[swipe.realIndex]?.id)}
                 initialSlide={selectedIdx}>
                 {accountCards}

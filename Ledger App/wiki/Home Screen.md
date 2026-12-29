@@ -2,7 +2,7 @@
 type: screen
 tags: [ui, screen]
 sources: [src/components/Home.tsx, src/components/AccountCard.tsx, src/components/AccountArrange.tsx, src/common/useLongPress.ts]
-updated: 2026-12-24
+updated: 2026-12-29
 ---
 
 # Home Screen
@@ -11,10 +11,15 @@ Route `/`. The fast path: **add an expense** in a few taps.
 
 - **Account carousel**: Swiper (loop, pagination) of `AccountCard`s. Only
   the selected card shows its balance (others animate to 0 via
-  `@react-spring/web`). Initial slide = `backToHomeParam.accountId` if present
-  ([[Routing and Layout]]). Cards follow `orderedAccountsState`
+  `@react-spring/web`). Initial slide = `backToHomeParam.accountId` if present,
+  else the first account ([[Routing and Layout]]). Cards follow `orderedAccountsState`
   ([[State Management]]). The selected account is held by **id**, not
   index (2026-12-22), so reordering keeps it.
+- **No `centeredSlides`**: with loop and 3 or fewer slides, Swiper then
+  moves two slides per forward swipe, so with 2 accounts a forward swipe
+  lands on the same account. Every Swiper version from 12.2 to 14.5 does
+  this. Slides are full width, so centering changed nothing on screen.
+  `yarn swipe-check` guards it ([[Build and Test]]).
 - **Arrange view** (2026-12-22): hold a card 500 ms (`useLongPress`;
   moving 10 px cancels, so swipes don't trigger it), or press Enter/Space
   on it. The carousel becomes `AccountArrange`: a strip of name-only

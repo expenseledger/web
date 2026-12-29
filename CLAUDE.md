@@ -21,6 +21,7 @@ schema in `Ledger App/CLAUDE.md`.
 | Tests | `yarn test`, one file: `yarn jest src/tests/x.test.tsx` |
 | Type-check / build | `yarn compile` / `yarn build` |
 | UI check (screens + screenshots) | `yarn ui-check [routes…]` |
+| Swipe check (Home account carousel) | `yarn swipe-check` |
 | Regenerate GraphQL types | `yarn gen-gql-model` |
 
 ## Verifying your work
@@ -35,6 +36,9 @@ final lines.
   `UI check passed.` Open the screenshots in `.ui-check/` and check that
   the change looks right. In a cloud session, set
   `CHROMIUM_PATH=/opt/pw-browsers/chromium`.
+- If the change touches the Home account carousel: `yarn swipe-check`
+  ends with `Swipe check passed.` Jest replaces Swiper with a plain list,
+  so only this check catches swipe bugs.
 
 If a test fails, fix the code, not the test. For a bug fix, write the
 failing test first and confirm it fails for the expected reason. Then fix

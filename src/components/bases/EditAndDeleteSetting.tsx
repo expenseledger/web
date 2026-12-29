@@ -7,6 +7,8 @@ import { color } from "../../common/constants";
 export interface Item {
     id: string;
     name: string;
+    /** A Radix color, shown as a dot before the name. */
+    color?: string;
     undeletable?: boolean;
     uneditable?: boolean;
 }
@@ -92,7 +94,20 @@ const ItemBox: React.FC<ItemBoxProps> = (props) => {
     return (
         <>
             <Flex width="100%" justify="between">
-                <Text>{props.item.name}</Text>
+                <Text>
+                    {props.item.color ? (
+                        <Box
+                            aria-hidden
+                            data-accent-color={props.item.color}
+                            display="inline-block"
+                            width="12px"
+                            height="12px"
+                            mr="2"
+                            style={{ backgroundColor: "var(--accent-9)", borderRadius: "50%" }}
+                        />
+                    ) : null}
+                    {props.item.name}
+                </Text>
                 {renderButtonGroup()}
             </Flex>
         </>

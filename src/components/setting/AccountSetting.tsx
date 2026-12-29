@@ -1,10 +1,11 @@
 import React from "react";
-import { accountsState, orderedAccountsState } from "../../common/shareState";
+import { accountColorsState, accountsState, orderedAccountsState } from "../../common/shareState";
 import { createAccount, deleteAccount, patchAccount } from "../../service/accountService";
 import { allCurrencies, Currency } from "../../service/constants";
 import { replaceAccounts } from "../../service/helper/accountHelper";
 import { useNotification } from "../../service/helper/notificationHelper";
 import Account from "../../service/model/Account";
+import { cardThemeFor } from "../AccountCard";
 import EditAndDeleteSetting from "../bases/EditAndDeleteSetting";
 import TextBoxWithButton from "../bases/TextBoxWithButton";
 import EditAccountModal from "./EditAccountModal";
@@ -15,6 +16,8 @@ import { describeError } from "../../service/helper/errorHelper";
 const AccountSetting: React.FC = () => {
     const [accounts, setAccounts] = useAtom(accountsState);
     const orderedAccounts = useAtomValue(orderedAccountsState);
+    const [accountColors, setAccountColors] = useAtom(accountColorsState);
+    const colorOf = (id: string) => cardThemeFor(id, accountColors[id]).color;
     const { addNotification } = useNotification();
     const createAccountHandler = async (accountName: string, currency: string) => {
         const response = await createAccount({
@@ -35,31 +38,44 @@ const AccountSetting: React.FC = () => {
         addNotification("Account created", "success");
     };
 
-    const editAccountHandler = async (account: Account, name: string, balance: number) => {
+    const editAccountHandler = async (
+        account: Account,
+        name: string,
+        balance: number,
+        color: string
+    ) => {
         if (Number.isNaN(balance)) {
             addNotification("Balance should be a number", "danger");
             return;
         }
 
-        const response = await patchAccount({
-            id: account.id,
-            name: name !== account.name ? name : undefined,
-            balance:
-                balance !== account.balance
-                    ? { amount: balance, currency: account.currency }
-                    : undefined,
-        });
+        if (name !== account.name || balance !== account.balance) {
+            const response = await patchAccount({
+                id: account.id,
+                name: name !== account.name ? name : undefined,
+                balance:
+                    balance !== account.balance
+                        ? { amount: balance, currency: account.currency }
+                        : undefined,
+            });
 
-        if (!response.account) {
-            addNotification(describeError(response.errorCode, "Edit account failed"), "danger");
-            return;
+            if (!response.account) {
+                addNotification(describeError(response.errorCode, "Edit account failed"), "danger");
+                return;
+            }
+
+            setAccounts(
+                replaceAccounts(accounts, [response.account]).sort((a, b) =>
+                    a.name.localeCompare(b.name)
+                )
+            );
         }
 
-        setAccounts(
-            replaceAccounts(accounts, [response.account]).sort((a, b) =>
-                a.name.localeCompare(b.name)
-            )
-        );
+        // The API has no color field, so the color is only saved on this device.
+        if (color !== colorOf(account.id)) {
+            setAccountColors((saved) => ({ ...saved, [account.id]: color }));
+        }
+
         addNotification("Account updated", "success");
     };
     const editAccountModal = (id: string, triggerer: React.ReactElement) => {
@@ -69,7 +85,7 @@ const AccountSetting: React.FC = () => {
             <EditAccountModal
                 key={`${account.name}-${account.balance}`}
                 account={account}
-                onSave={(name, balance) => editAccountHandler(account, name, balance)}
+                onSave={(name, balance, color) => editAccountHandler(account, name, balance, color)}
                 triggerer={triggerer}
             />
         );
@@ -95,7 +111,7 @@ const AccountSetting: React.FC = () => {
                 deleteFuncHandler={deleteAccountHandler}
                 modifyModal={editAccountModal}
                 items={orderedAccounts.map((x) => {
-                    return { id: x.id, name: x.name };
+                    return { id: x.id, name: x.name, color: colorOf(x.id) };
                 })}
             />
             <TextBoxWithButton

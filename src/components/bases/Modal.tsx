@@ -11,6 +11,8 @@ interface Props {
     cancelBtnTxt: string;
     cancelBtnType: ButtonType;
     onConfirmHandler: () => Promise<void>;
+    /** Called when the modal opens, e.g. to drop what was typed before a cancel. */
+    onOpen?: () => void;
     triggerer: React.ReactElement;
 }
 
@@ -26,8 +28,15 @@ const Modal: React.FC<ModalProps> = (props) => {
         setIsOpen(false);
     };
 
+    const onOpenChange = (open: boolean) => {
+        if (open) {
+            props.onOpen?.();
+        }
+        setIsOpen(open);
+    };
+
     return (
-        <Dialog.Root open={isOpen} onOpenChange={(open) => setIsOpen(open)}>
+        <Dialog.Root open={isOpen} onOpenChange={onOpenChange}>
             <Dialog.Trigger>{props.triggerer}</Dialog.Trigger>
             <AnimatePresence>
                 {isOpen && (

@@ -4,23 +4,33 @@ import { currencySymbols } from "../../service/constants";
 import Account from "../../service/model/Account";
 import Modal from "../bases/Modal";
 import TextBox from "../bases/TextBox";
-import { Box, Grid, Text } from "@radix-ui/themes";
+import { useCardTheme } from "../AccountCard";
+import AccountColorPicker from "./AccountColorPicker";
+import { Box, Flex, Grid, Text } from "@radix-ui/themes";
 
 interface EditAccountModalProps {
     account: Account;
-    onSave: (name: string, balance: number) => Promise<void>;
+    onSave: (name: string, balance: number, color: string) => Promise<void>;
     triggerer: React.ReactElement;
 }
 
-/** Edits an account's name and sets its balance directly (no transaction). */
+/** Edits an account's name and color, and sets its balance directly (no transaction). */
 const EditAccountModal: React.FC<EditAccountModalProps> = (props) => {
+    const { color: savedColor } = useCardTheme(props.account.id);
     const [name, setName] = React.useState(props.account.name);
     const [balance, setBalance] = React.useState(props.account.balance.toString());
+    const [color, setColor] = React.useState<string>(savedColor);
+    const showSavedValues = () => {
+        setName(props.account.name);
+        setBalance(props.account.balance.toString());
+        setColor(savedColor);
+    };
 
     return (
         <Modal
             title="Edit Account"
-            onConfirmHandler={() => props.onSave(name, toNumber(balance))}
+            onOpen={showSavedValues}
+            onConfirmHandler={() => props.onSave(name, toNumber(balance), color)}
             cancelBtnTxt="Cancel"
             cancelBtnType="default"
             confirmBtnTxt="Save"
@@ -51,6 +61,11 @@ const EditAccountModal: React.FC<EditAccountModalProps> = (props) => {
                         value={balance}
                     />
                 </Box>
+                {/* Full width, so the 12 options stay easy to tap on a phone. */}
+                <Flex direction="column" gap="2" gridColumn="1 / -1">
+                    <Text>Color</Text>
+                    <AccountColorPicker value={color} onChange={setColor} />
+                </Flex>
             </Grid>
         </Modal>
     );

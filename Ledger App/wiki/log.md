@@ -529,6 +529,131 @@ and `grep -r` over the repo are blocked, and the Read tool is denied.
 Updated [[Claude Code Setup]], [[Build and Test]], [[CI and Deployment]]
 and `../CLAUDE.md`.
 
+## [2026-12-20] update | Toast redesign on Radix Toast
+
+The user asked for better-looking, easier-to-use toasts, kept top-right,
+glass style with animated icons, stacked as a deck, built on Radix.
+`Notification`/`Toast` now use `@radix-ui/react-toast` (pinned to the
+version Themes uses) with a Themes `Card`. Added: type icons, a labelled
+dismiss button with a countdown ring, 5 s for errors, pause on
+hover/focus, swipe to dismiss, screen-reader announcements, a deck that
+fans out, duplicate drop and a cap of 3 in `addNotification`. Fixed on
+the way: z-index under Drawer/Menu, `.reverse()` mutating the atom, the
+1 s gap after a toast left. Found while building: React synthetic events
+from portalled toasts don't reach the viewport (use DOM listeners), and
+Radix keeps timers paused while focus sits on an empty viewport. Updated
+[[Notifications]], [[Tech Stack]].
+
+## [2026-12-20] update | Plans move from files to GitHub issues
+
+The user asked not to commit plan files, then chose GitHub issues for
+them. A plan is now an issue labelled `plan` with a `Branch:` line, in
+the format of `.github/ISSUE_TEMPLATE/plan.md`; `changes/` is removed.
+CLAUDE.md says how to create one with `gh api` (cloud sessions refuse
+`gh issue`) and that the public repo means no secrets in plans. The
+`verifier` agent finds the plan by label and branch. The toast redesign
+plan is #140. Updated [[Claude Code Setup]] and
+[[AI-Native SDLC Gap Analysis]].
+
+## [2026-12-20] update | Toasts switch from glass to solid
+
+The user asked for a solid style and chose the type's colour as a fill
+(Radix "solid") over an opaque neutral card. The card is now step 9 of
+the type's scale, with text, badge, ✕ and ring in `--<color>-contrast`;
+amber and sky get dark text automatically. Behaviour is unchanged.
+Updated [[Notifications]]; plan issue #140 has a comment on the change.
+
+## [2026-12-20] update | Toast message typos
+
+Fixed four misspelled success toasts: "AddExpense sucess" (Home, More),
+"AddIncome sucess" (More) and "Delete transaction succes"
+(TransactionList) now say "success". No test checked these strings.
+Updated [[Known Issues]]; the identifier typos listed there remain.
+
+## [2026-12-20] update | Remove the countdown ring from toasts
+
+The user asked to remove the "loading" from toasts: the ring that drained
+around ✕ read as a loading spinner. Removed it with its keyframes and the
+`onPause`/`onResume` state that only fed it. The ✕ is a plain
+`IconButton` in the contrast colour. Auto-hide, pause on hover/tap, swipe
+and the deck are unchanged (rechecked in the browser). Also fixed the
+previous entry's header type (`fix` is not one of ingest/query/lint/update).
+Updated [[Notifications]].
+
+## [2026-12-20] update | "AddExpense success" toast now says "Expense added"
+
+At the user's request, the success toast after adding an expense (Home
+and More) now reads "Expense added". The other success toasts
+("AddIncome success", "AddTransfer success", …) keep their wording for
+now.
+
+## [2026-12-22] update | Plain wording for every success toast
+
+At the user's request, all success toasts now follow "<Thing> <past
+verb>", like "Expense added": Income added, Transfer added, Account
+created/updated/deleted, Category created/updated/deleted, Transaction
+updated/deleted. Error toasts keep their wording. Updated
+[[Notifications]].
+
+## [2026-12-22] update | Merge #137 (PWA safe areas) into the toast redesign
+
+#137 gave the old toast top and right safe-area insets. The redesigned
+viewport only had top and bottom; it now uses the inset of every edge it
+sits on, and its width allows for both sides. Updated [[Notifications]],
+[[PWA]].
+
+## [2026-12-22] update | Arrange accounts on Home
+
+Holding a Home card opens an arrange view to drag accounts into order
+(`feat/account-arrange-view`, plan in
+`changes/feat/account-arrange-view/plan.md`). The order is kept per
+device in `accountOrderState`; `orderedAccountsState` feeds Home, More,
+the balances drawer and account settings. Home now tracks the selected
+account by id. Checked in headless Chromium: drag with edge scroll,
+Done, and the order after a reload. Updated [[Home Screen]],
+[[State Management]], [[Account]] and `index.md`.
+
+## [2026-12-22] update | write-code skill replaces fix-bug
+
+Added `.claude/skills/write-code/`, adapted from ledger-api-v3's
+`write-code` (sent by backend agent, 2026-12-22): place the change, TDD
+slices, gitmoji shortcode commits as you go, never push. Dropped its DDD,
+ktlint and domain-model-review parts. Merged `fix-bug` into it as "Bug
+fixes" and deleted `fix-bug`; the `protect-paths.mjs` comment now points
+there. Updated [[Claude Code Setup]], [[AI-Native SDLC Gap Analysis]] and
+`index.md`.
+
+## [2026-12-23] update | Toasts are neutral and minimal
+
+The user didn't like the colour-filled cards and asked for "solid
+minimal". The card is now an opaque neutral panel for every type, and
+only the icon carries the type's colour. Removed the badge circle, the
+top highlight, the coloured glow and the success ripple. Behaviour is
+unchanged. Updated [[Notifications]].
+
+## [2026-12-23] fix | Dropped card scrolled out of the arrange strip
+
+Dropping a card in the first slot scrolled the strip 126 px, hiding it.
+Cause: CSS scroll snapping follows the snapped card when the order
+changes. Removed snapping from `AccountArrange`. jsdom can't scroll, so
+the test in `Home.test.tsx` checks the strip's styles; the drags were
+measured in headless Chromium. Updated [[Home Screen]].
+
+## [2026-12-23] update | open-pr skill
+
+Added `.claude/skills/open-pr/` with `scripts/pr-shots.mjs`, a scenario
+runner for PR screenshots. Tried it on the account arrange view (PR #142).
+Kept apart from code-writing skills because opening a PR pushes. Updated
+[[Claude Code Setup]] and `index.md`.
+
+## [2026-12-23] fix | ui-check left its dev server running
+
+`yarn ui-check` started Vite through `yarn` and killed only `yarn`, so
+Vite kept port 3100 and the next run failed with "Port 3100 is already in
+use". It now starts Vite directly and stops it when the script ends.
+Checked with back-to-back runs and a run that fails to open Chromium.
+Updated [[Build and Test]].
+
 ## [2026-12-23] fix | Home carousel forward swipe skipped an account
 
 Source: a screen recording from the user (Firefox, 2 accounts): swiping
@@ -541,3 +666,84 @@ the initial slide to 0 (it was -1 with no account passed back). New
 `yarn swipe-check` failed before the fix and passes after, with 2 and 3
 accounts. Updated [[Home Screen]], [[Build and Test]],
 [[Claude Code Setup]] and `../CLAUDE.md`.
+
+## [2026-12-24] fix | Review findings on the account arrange view
+
+Five findings from the PR #142 review, each fixed with a failing test
+first. Home: Tab reaches only the selected card, and its label includes
+the balance. More holds its accounts by id, as an order change in another
+tab made it post to a different account than shown. The arrange view
+announces names and positions. Saving an order keeps other users' ids.
+The Tab bug was reproduced in headless Chromium. Updated [[Home Screen]],
+[[More Screen]] and [[State Management]].
+
+## [2026-12-25] update | Toasts get a soft background colour
+
+The user wanted a background colour after seeing the neutral cards. Each
+type now has a soft step-4 tint with step-12 text and a step-11 icon and
+✕, between the strong step-9 fill they disliked and the neutral card.
+Layout and behaviour are unchanged. Updated [[Notifications]].
+
+## [2026-12-25] update | Merge #142 (arrange accounts) into the toast redesign
+
+Kept #142's `baseAccounts` handling in Home and More together with the
+plain toast wording. The new `write-code` skill still told Claude to
+commit `changes/<branch>/plan.md`; it now follows the plan-issue rule.
+#142's own plan file stays in `changes/`. Updated
+[[AI-Native SDLC Gap Analysis]].
+
+## [2026-12-26] update | Toasts lose their border
+
+At the user's request, removed the hairline around each toast, and the
+1px gap Radix Themes' `Card` keeps for its own border. The soft shadow
+now separates stacked cards. Updated [[Notifications]].
+
+## [2026-12-26] update | Toast icons no longer repeat the ✕
+
+Error toasts showed ✕ twice: as the type icon and as the dismiss button.
+Danger is now ! in a circle and warning ! in a triangle; success and info
+got circles to match. Updated [[Notifications]].
+
+## [2026-12-25] update | Dev team plugin
+
+The user wants to lead a team of agents across many repos. Created the
+public plugin repo `oat9002/oat-dev-team` (`/dev-team:team`, developer,
+reviewer, verifier) and turned it on in `settings.json`. Gave this repo's
+`verifier` a memory. Found that cloud sessions turn agent memory off, so
+`settings.json` sets `CLAUDE_CODE_DISABLE_AUTO_MEMORY=0`. Tested in a
+throwaway repo: the hook blocked a reviewer edit, and a new reviewer
+recalled a saved lesson. Not yet tested: loading the plugin in a new cloud
+session, and a full team task. Updated [[Claude Code Setup]], `index.md`.
+
+## [2026-12-26] update | Dev team loads from the account, plan skill
+
+A test cloud session showed that plugins named in `settings.json` are not
+installed there, so those settings are removed. The plugin is saved to the
+user's claude.ai account instead, and its agents then loaded. Added
+`/dev-team:plan` to the plugin. Updated [[Claude Code Setup]]. A trial plan
+found that [[Known Issues]] items 6 and 10 look fixed already; not yet
+checked or closed.
+
+## [2026-12-28] update | Dev team command renamed
+
+`/dev-team:team` is now `/dev-team:implement`. It also opens the pull request
+when the lead agrees, and handles its comments. The plugin supports GitLab
+too. Updated [[Claude Code Setup]].
+
+## [2026-12-28] update | Plans go straight to an issue
+
+`/dev-team:plan` now creates the issue without asking, and the lead reviews it
+there instead of on an HTML page. "Approve" in the chat starts the build.
+Updated [[Claude Code Setup]].
+
+## [2026-12-28] update | Dev team asks less
+
+After the plan is approved, `/dev-team:implement` decides low-risk steps itself,
+commits the agents' memory and opens the pull request without asking. The lead
+still approves the plan and merges. Updated [[Claude Code Setup]].
+
+## [2026-12-29] update | Merge main (arrange accounts) into the swipe fix
+
+#142 rewrote the carousel to select accounts by id and already starts on
+the first one when none is passed back, so the merge keeps its code and
+only drops `centeredSlides`. Updated [[Home Screen]].

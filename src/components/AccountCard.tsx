@@ -25,7 +25,7 @@ const Card = styled.div`
     text-align: right;
 ` as unknown as React.ComponentType<React.PropsWithChildren<CardProps>>;
 
-const colors = [
+export const cardColors = [
     ["#bdd4e7", "linear-gradient(315deg, #bdd4e7 0%, #8693ab 74%)"],
     ["#c7e9fb", "linear-gradient(315deg, #c7e9fb 0%, #e61d8c 74%)"],
     ["#89d4cf", "linear-gradient(315deg, #89d4cf 0%, #6e45e1 74%)"],
@@ -42,7 +42,7 @@ const AccountCardComponent: React.FC<AccountCardProps> = (props) => {
         delay: 200,
         config: config.default,
     });
-    const [backgroundColor, backgroundImage] = colors[props.id % colors.length];
+    const [backgroundColor, backgroundImage] = cardColors[props.id % cardColors.length];
 
     return (
         <Card $backgroundColor={backgroundColor} $backgroundImage={backgroundImage}>

@@ -2,7 +2,7 @@
 type: entity
 tags: [domain]
 sources: [src/service/model/Account.ts, src/service/constants.ts, src/service/accountService.ts, src/components/setting/AccountSetting.tsx]
-updated: 2026-10-30
+updated: 2026-12-22
 ---
 
 # Account
@@ -35,7 +35,12 @@ interface Account { id: string; name: string; balance: number; currency: Currenc
   posted a phantom INCOME/EXPENSE under category "Other"). Back on v3
   via `patchAccount` (2026-10-19; [[Settings Screens]]).
 - Home shows accounts as a swipeable card carousel (6 gradient colors
-  cycling by index) — [[Home Screen]].
+  cycling by name order) — [[Home Screen]].
+- **Order** (2026-12-22): set by dragging on Home, saved per device in
+  `localStorage` (`accountOrderState`), and used by Home, More's pickers,
+  the balances drawer and account settings. Unarranged accounts follow
+  by name. A server-side "last used" order would need `createdAt` on
+  transactions; `occurredAt` can be backdated.
 
 ## In API v3
 

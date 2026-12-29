@@ -1,8 +1,8 @@
 ---
 type: ops
 tags: [ai, tooling, claude-code]
-sources: [CLAUDE.md, .claude/settings.json, .claude/hooks/, .claude/agents/, .claude/skills/, changes/README.md, .github/copilot-instructions.md]
-updated: 2026-12-16
+sources: [CLAUDE.md, .claude/settings.json, .claude/hooks/, .claude/agents/, .claude/skills/, .github/ISSUE_TEMPLATE/plan.md, .github/copilot-instructions.md]
+updated: 2026-12-28
 ---
 
 # Claude Code Setup
@@ -17,13 +17,18 @@ setup.
 - `CLAUDE.md` (root) contains: commands; "Verifying your work" (lint,
   test, build, `yarn ui-check`, and `yarn swipe-check` for the Home
   carousel, each with its expected last line); the
-  `plan.md` rule; conventions; and **Things Claude gets wrong**. Add a
+  plan-issue rule; conventions; and **Things Claude gets wrong**. Add a
   correction there when Claude repeats a mistake. The wiki holds the
   depth.
 - `.github/copilot-instructions.md` only points to `CLAUDE.md`. Its old
   copy described Postgraphile/API v2.
-- `changes/README.md`: one folder per branch. `plan.md` is in use now;
-  `intent.md` and `spec.md` are planned.
+- Plans are **GitHub issues** labelled `plan` (since 2026-12-20), one
+  per branch, in the format of `.github/ISSUE_TEMPLATE/plan.md` with a
+  `Branch:` line. They are never committed. Departures are recorded by
+  editing the body and adding a comment; the PR closes the issue with
+  `Closes #N`. The repo is public, so plans hold no secrets. Before
+  this, plans were `changes/<branch>/plan.md` files, committed with the
+  change; the user asked to stop committing them. First plan issue: #140.
 
 ## Hooks (`.claude/settings.json`)
 
@@ -80,22 +85,70 @@ setup.
 - `verifier`: a fresh-context final check after implementation. It runs
   lint, test and build, then `yarn ui-check` on the affected routes plus
   two neighbouring screens, and reads the screenshots. It checks the
-  diff against `CLAUDE.md` conventions and `changes/<branch>/plan.md`,
-  then gives PASS/FAIL with findings. It never edits.
+  diff against `CLAUDE.md` conventions and the branch's plan issue,
+  then gives PASS/FAIL with findings. It never edits code. It keeps its own
+  memory (see below).
+
+## Dev team plugin (`oat9002/oat-dev-team`)
+
+`/dev-team:implement <task>` runs a task with a team of agents. The human is the
+lead: they approve the plan (Gate 1) and merge the result (Gate 2). In between, the
+team decides low-risk steps itself and reports them. It asks only before it changes
+what was approved, does something hard to undo, or touches security. Use it for
+work with several steps. A normal session is cheaper for a small fix.
+
+`/dev-team:plan <idea>` creates a GitHub issue with the plan, without asking first:
+a summary, pictures of the mock UI or diagrams, the files, then full detail for the
+agents. The lead reviews it there, asks for changes in the chat, and says
+"approve" to start the build. Pictures are saved on the `dev-team-assets` branch;
+don't merge or delete it. `/dev-team:implement #<issue>` builds it, opens the pull
+request and looks after its comments. For an existing one, run
+`/dev-team:implement <PR link>`.
+
+Here the issue is the only copy of the plan: `CLAUDE.md` says never to commit a plan
+file, so the team must not save one under `changes/`.
+
+- **Loop:** `developer` builds a task, then `reviewer` and `verifier` check it.
+  Findings go back to the developer until both pass. It stops and asks after 5
+  rounds, or when a problem survives 2 fixes. It uses this repo's `verifier`,
+  not the plugin's.
+- **Where it lives:** the agents and the skill are in the public repo
+  `oat9002/oat-dev-team`, shared by many projects. Each person loads it from
+  their claude.ai account (**Save plugin**), or with `/plugin install` on their
+  own computer. Cloud sessions ignore plugins named in a repo's `settings.json`
+  (tested 2026-12-25). App rules stay here in `CLAUDE.md` and the project
+  skills.
+- **Memory:** each agent saves short lessons in `.claude/agent-memory/<agent>/`
+  (`dev-team-developer`, `dev-team-reviewer`, `verifier`). They come only from
+  confirmed results and the lead's feedback, and are part of the pull request. This repo is public, so they are too.
+- **`CLAUDE_CODE_DISABLE_AUTO_MEMORY` is `0` in `settings.json`** because cloud
+  sessions turn agent memory off by default (seen 2026-12-25). It also turns on
+  Claude's own auto memory for the main session.
+- The plugin's hook blocks edits by `reviewer` and `verifier` outside their own
+  memory folder. It doesn't cover changes made through Bash.
 
 ## Skills (`.claude/skills/`)
 
-- `fix-bug`: a test-first loop. Reproduce, write a failing test, confirm
-  it fails for the right reason, `touch .claude/tests-locked`, fix,
-  unlock, verify, then record the fix in the wiki log.
+- `write-code` (2026-12-22, adapted from ledger-api-v3's): used for
+  every code change. Place the change (service, helper, state or
+  component), red–green–refactor in small slices, and commit each slice
+  as you go with `:gitmoji:` shortcode messages; never push. Its "Bug
+  fixes" section (merged from the old `fix-bug` skill): reproduce, a
+  failing test that shows the bug, `touch .claude/tests-locked`, fix,
+  unlock, one `:bug:` commit, then record the fix in the wiki log.
+- `open-pr` (2026-12-23): opens a PR when the user asks for one. Checks,
+  screenshots of only the screens that changed, push, description. The
+  user uploads the images. Its `scripts/pr-shots.mjs` runs a scenario on
+  the mock backend with touch `hold` and `drag`, which `yarn ui-check`
+  can't do, and saves to `.git/pr-shots/<topic>/`.
 - `api-v3-service`: how to add or change a service call. Covers schema
   provenance, `graphql()` documents, codegen, Requests/Responses, the
   no-throw rule, `roundMoney`, paging, keeping `mockV3` in step, the
   three kinds of test, and the wiki pages to update. See
   [[Service Layer]].
-- The unpushed `chore/tooling` branch has `write-code` and
-  `request-api-change` skills ([[PR Split]]). Merge or reconcile them
-  with these when that branch is rebased.
+- The unpushed `chore/tooling` branch had its own `write-code` and
+  `request-api-change` skills ([[PR Split]]). As of 2026-12-22 that
+  branch is in no ref or worktree of this repo, so it wasn't reconciled.
 
 ## MCP
 

@@ -2,7 +2,7 @@
 type: ops
 tags: [ai, tooling, claude-code]
 sources: [CLAUDE.md, .claude/settings.json, .claude/hooks/, .claude/agents/, .claude/skills/, .github/ISSUE_TEMPLATE/plan.md, .github/copilot-instructions.md]
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Claude Code Setup
@@ -99,8 +99,10 @@ work with several steps. A normal session is cheaper for a small fix.
 `/dev-team:plan <idea>` creates a GitHub issue with the plan, without asking first:
 a summary, pictures of the mock UI or diagrams, the files, then full detail for the
 agents. The lead reviews it there, asks for changes in the chat, and says
-"approve" to start the build. Pictures are saved on the `dev-team-assets` branch;
-don't merge or delete it. `/dev-team:implement #<issue>` builds it, opens the pull
+"approve" to start the build. Pictures go into the issue or pull
+request itself, never on a branch. Cloud sessions can't upload files to GitHub (their
+GitHub access only takes JSON, seen 2026-12-31), so the lead gets them in the chat and
+drags them in. `/dev-team:implement #<issue>` builds it, opens the pull
 request and looks after its comments. For an existing one, run
 `/dev-team:implement <PR link>`.
 

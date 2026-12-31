@@ -788,5 +788,7 @@ A browser check found that after a reload only the first card had its
 saved color: Jotai 3 loads `atomWithStorage` on the first subscription
 and doesn't tell the others. Fixed with `getOnInit`; test in
 `src/tests/common/shareState.test.ts`. Reopening the dialog after a
-Cancel now shows the saved values. Updated [[Settings Screens]],
-[[State Management]], [[Home Screen]], [[Account]] and `index.md`.
+Cancel now shows the saved values; after a refused save it still shows
+what was typed (`Modal`'s new `onCancel`; corrected 2026-12-31). Updated
+[[Settings Screens]], [[Base Components]], [[State Management]],
+[[Home Screen]], [[Account]] and `index.md`.

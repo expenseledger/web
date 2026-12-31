@@ -44,7 +44,8 @@ exports[`<AccountCard> renders without crashing 1`] = `
       </svg>
     </div>
     <div
-      class="rt-Box rt-r-position-relative"
+      class="rt-Box rt-r-max-w rt-r-position-relative"
+      style="--max-width: 100%;"
     >
       <div
         class="rt-Text rt-r-size-8 rt-r-weight-bold rt-high-contrast"

@@ -115,8 +115,9 @@ const AccountCardComponent: React.FC<AccountCardProps> = (props) => {
                 }}>
                 <Icon size={ICON_SIZE} strokeWidth={1.75} aria-hidden />
             </Flex>
-            {/* Positioned, so the text is painted over the icon. */}
-            <Box position="relative">
+            {/* Positioned, so the text is painted over the icon. The width limit wraps a long
+                name without spaces, which would otherwise be cut off on the left. */}
+            <Box position="relative" maxWidth="100%">
                 <Text as="div" weight="bold" size="8" color={color} highContrast>
                     {props.name}
                 </Text>

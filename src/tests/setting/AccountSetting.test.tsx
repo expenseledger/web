@@ -89,6 +89,134 @@ describe("AccountSetting", () => {
         expect(screen.getByLabelText("Balance")).toHaveValue(0);
     });
 
+    describe("reopening the edit dialog", () => {
+        const openCash = () => fireEvent.click(screen.getByLabelText("Edit Cash"));
+        const type = (label: string, value: string) =>
+            fireEvent.change(screen.getByLabelText(label), { target: { value } });
+        const save = () => fireEvent.click(screen.getByRole("button", { name: "Save" }));
+        const waitForClose = () =>
+            waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+        const radio = (color: string) =>
+            screen.getByRole("radio", { name: new RegExp(`^${color}$`, "i") });
+        const cashId = (store: ReturnType<typeof createStore>) =>
+            store.get(accountsState).find((a) => a.name === "Cash").id;
+        /** Two colors that aren't Cash's automatic one. */
+        const otherColors = (store: ReturnType<typeof createStore>) =>
+            cardThemes
+                .map((x) => x.color)
+                .filter((color) => color !== cardThemeFor(cashId(store)).color);
+
+        it("keeps what was typed when the API refused the save", async () => {
+            const store = await renderWithAccounts("Bank", "Cash");
+            const [color] = otherColors(store);
+
+            openCash();
+            type("Name", "Bank");
+            type("Balance", "99");
+            fireEvent.click(radio(color));
+            save();
+            await waitForClose();
+            openCash();
+
+            expect(screen.getByLabelText("Name")).toHaveValue("Bank");
+            expect(screen.getByLabelText("Balance")).toHaveValue(99);
+            expect(radio(color)).toBeChecked();
+        });
+
+        it("keeps what was typed when the balance was invalid", async () => {
+            const store = await renderWithAccounts("Cash");
+            const [color] = otherColors(store);
+
+            openCash();
+            type("Name", "Wallet");
+            type("Balance", "");
+            fireEvent.click(radio(color));
+            save();
+            await waitForClose();
+            openCash();
+
+            expect(screen.getByLabelText("Name")).toHaveValue("Wallet");
+            expect(screen.getByLabelText("Balance")).toHaveValue(null);
+            expect(radio(color)).toBeChecked();
+        });
+
+        it.each([
+            ["Cancel", () => fireEvent.click(screen.getByRole("button", { name: "Cancel" }))],
+            ["Escape", () => fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" })],
+            [
+                "a tap outside",
+                async () => {
+                    // Radix listens for taps outside from the next tick on.
+                    await act(() => new Promise((resolve) => setTimeout(resolve)));
+                    fireEvent.pointerDown(document.body);
+                    fireEvent.click(document.body);
+                },
+            ],
+        ])("drops the refused name, balance and color after %s", async (_, dismiss) => {
+            const store = await renderWithAccounts("Bank", "Cash");
+
+            openCash();
+            type("Name", "Bank");
+            type("Balance", "99");
+            fireEvent.click(radio(otherColors(store)[0]));
+            save();
+            await waitForClose();
+            openCash();
+            await dismiss();
+            await waitForClose();
+            openCash();
+
+            expect(screen.getByLabelText("Name")).toHaveValue("Cash");
+            expect(screen.getByLabelText("Balance")).toHaveValue(0);
+            expect(radio(cardThemeFor(cashId(store)).color)).toBeChecked();
+        });
+
+        it("shows the saved values after a save, not the text as typed", async () => {
+            const store = await renderWithAccounts("Cash");
+            const [color] = otherColors(store);
+
+            openCash();
+            // The API trims the name, so the account doesn't change.
+            type("Name", " Cash ");
+            fireEvent.click(radio(color));
+            save();
+            await waitForClose();
+            openCash();
+
+            expect(screen.getByLabelText("Name")).toHaveValue("Cash");
+            expect(radio(color)).toBeChecked();
+        });
+
+        it("shows a color changed elsewhere after a refused save that didn't touch it", async () => {
+            const store = await renderWithAccounts("Bank", "Cash");
+            const [color] = otherColors(store);
+
+            openCash();
+            type("Name", "Bank");
+            save();
+            await waitForClose();
+            act(() => store.set(accountColorsState, { [cashId(store)]: color }));
+            openCash();
+
+            expect(screen.getByLabelText("Name")).toHaveValue("Bank");
+            expect(radio(color)).toBeChecked();
+        });
+
+        it("doesn't overwrite a color changed elsewhere while the dialog is open", async () => {
+            const store = await renderWithAccounts("Cash");
+            const id = cashId(store);
+            const [color] = otherColors(store);
+
+            openCash();
+            act(() => store.set(accountColorsState, { [id]: color }));
+            type("Balance", "5");
+            save();
+
+            await waitFor(() => expect(store.get(accountsState)[0].balance).toBe(5));
+            expect(store.get(accountColorsState)).toEqual({ [id]: color });
+        });
+    });
+
     describe("choosing a color", () => {
         type Store = Awaited<ReturnType<typeof renderWithAccounts>>;
 

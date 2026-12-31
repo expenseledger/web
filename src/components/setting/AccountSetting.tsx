@@ -43,10 +43,10 @@ const AccountSetting: React.FC = () => {
         name: string,
         balance: number,
         color: string
-    ) => {
+    ): Promise<boolean> => {
         if (Number.isNaN(balance)) {
             addNotification("Balance should be a number", "danger");
-            return;
+            return false;
         }
 
         if (name !== account.name || balance !== account.balance) {
@@ -61,7 +61,7 @@ const AccountSetting: React.FC = () => {
 
             if (!response.account) {
                 addNotification(describeError(response.errorCode, "Edit account failed"), "danger");
-                return;
+                return false;
             }
 
             setAccounts(
@@ -77,6 +77,7 @@ const AccountSetting: React.FC = () => {
         }
 
         addNotification("Account updated", "success");
+        return true;
     };
     const editAccountModal = (id: string, triggerer: React.ReactElement) => {
         const account = accounts.find((a) => a.id === id);

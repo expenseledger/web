@@ -11,8 +11,8 @@ interface Props {
     cancelBtnTxt: string;
     cancelBtnType: ButtonType;
     onConfirmHandler: () => Promise<void>;
-    /** Called when the modal opens, e.g. to drop what was typed before a cancel. */
-    onOpen?: () => void;
+    /** Called on Cancel, Escape or a tap outside, but not when the modal closes after a confirm. */
+    onCancel?: () => void;
     triggerer: React.ReactElement;
 }
 
@@ -29,8 +29,8 @@ const Modal: React.FC<ModalProps> = (props) => {
     };
 
     const onOpenChange = (open: boolean) => {
-        if (open) {
-            props.onOpen?.();
+        if (!open) {
+            props.onCancel?.();
         }
         setIsOpen(open);
     };
@@ -57,7 +57,7 @@ const Modal: React.FC<ModalProps> = (props) => {
                                 />
                                 <Button
                                     value={props.cancelBtnTxt}
-                                    onClickHandler={() => setIsOpen(false)}
+                                    onClickHandler={() => onOpenChange(false)}
                                     type={props.cancelBtnType}
                                     variant="soft"
                                 />

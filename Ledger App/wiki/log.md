@@ -746,12 +746,12 @@ contrast of 1.3-1.7:1. `AccountCard` now uses Radix color steps, `Flex` and
 icons, and picks its color by account id instead of slide index. Radix has
 no carousel, so Swiper stays. Found while checking: with two accounts the
 carousel doesn't move on a left swipe, also on the old code ([[Known Issues]]
-16, not fixed here). Plan: `changes/claude/kind-mendel-ma7p6k/plan.md`.
+17, not fixed here). Plan: `changes/claude/kind-mendel-ma7p6k/plan.md`.
 Updated [[Home Screen]], [[Account]], [[Known Issues]].
 
 ## [2026-12-22] fix | Account carousel no longer loops
 
-The previous entry described [[Known Issues]] 16 wrongly: slow drags work
+The previous entry described [[Known Issues]] 17 wrongly: slow drags work
 with two accounts, and quick flicks are what fail, with three accounts too.
 Swiper's `loop` moves slides during a swipe and runs out of them. Turned it
 off; touch tests with 2, 3 and 4 accounts never land on a wrong card. Test:
@@ -782,7 +782,7 @@ with the color, not the account's type. Updated [[Home Screen]],
 ## [2026-12-29] update | Choose an account's color in settings
 
 The edit account dialog has a color picker, and the settings list shows
-each account's color (plan: issue #146). The user chose the dialog over
+each account's color (plan: issue #141). The user chose the dialog over
 tapping the dot, and saving on the device over waiting for an API field.
 A browser check found that after a reload only the first card had its
 saved color: Jotai 3 loads `atomWithStorage` on the first subscription

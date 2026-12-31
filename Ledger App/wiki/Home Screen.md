@@ -19,7 +19,7 @@ Route `/`. The fast path: **add an expense** in a few taps.
   ([[State Management]]). The selected account is held by **id**, not
   index (2026-12-22), so reordering keeps it.
 - **Don't turn `loop` back on**: with two or three slides, quick flicks get
-  lost or land on the wrong card ([[Known Issues]] 16).
+  lost or land on the wrong card ([[Known Issues]] 17).
 - **Card look**: Radix colors and layout, with money icons from
   `lucide-react` (2026-12-27; Radix has few money icons). `cardThemes` in
   `AccountCard.tsx` pairs 12 Radix colors with 12 icons: background is

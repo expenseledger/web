@@ -2,7 +2,7 @@
 type: screen
 tags: [ui, screen]
 sources: [src/components/Home.tsx, src/components/AccountCard.tsx, src/components/AccountArrange.tsx, src/common/useLongPress.ts]
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Home Screen
@@ -18,8 +18,10 @@ Route `/`. The fast path: **add an expense** in a few taps.
   ([[Routing and Layout]]). Cards follow `orderedAccountsState`
   ([[State Management]]). The selected account is held by **id**, not
   index (2026-12-22), so reordering keeps it.
-- **Don't turn `loop` back on**: with two or three slides, quick flicks get
-  lost or land on the wrong card ([[Known Issues]] 17).
+- **No `loop`**, by the user's choice (2026-12-31). Together with
+  `centeredSlides` it loses quick flicks or lands on the wrong card with
+  two or three slides ([[Known Issues]] 17). `loop` without
+  `centeredSlides` worked in a trial.
 - **Card look**: Radix colors and layout, with money icons from
   `lucide-react` (2026-12-27; Radix has few money icons). `cardThemes` in
   `AccountCard.tsx` pairs 12 Radix colors with 12 icons: background is

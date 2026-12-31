@@ -792,3 +792,10 @@ Cancel now shows the saved values; after a refused save it still shows
 what was typed (`Modal`'s new `onCancel`; corrected 2026-12-31). Updated
 [[Settings Screens]], [[Base Components]], [[State Management]],
 [[Home Screen]], [[Account]] and `index.md`.
+
+## [2026-12-31] update | Carousel stays without looping
+
+PR #143 traced the lost flicks to `loop` together with `centeredSlides`,
+not `loop` alone. A trial of the new cards with `loop` and no
+`centeredSlides` passed 48 flicks with 2, 3 and 4 accounts, but the user
+chose to keep looping off. Updated [[Home Screen]], [[Known Issues]].

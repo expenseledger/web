@@ -2,7 +2,7 @@
 type: synthesis
 tags: [bugs, tech-debt]
 sources: [src/]
-updated: 2026-12-28
+updated: 2026-12-31
 ---
 
 # Known Issues
@@ -70,9 +70,9 @@ Remove an entry once fixed and note it in [[log]].
     each dropdown hid the other's account, so neither had another option.
     Picking the other side's account now swaps them. [[More Screen]]
 17. ~~**Home: quick flicks ignored or landing on the wrong card**~~ —
-    fixed 2026-12-22 by turning off Swiper's `loop`, which moves slides
-    during a swipe and runs out of them with two or three accounts. Slow,
-    full drags always worked. [[Home Screen]]
+    fixed 2026-12-22 by turning off Swiper's `loop`, which misbehaves
+    together with `centeredSlides` with two or three accounts. Slow, full
+    drags always worked. [[Home Screen]]
 
 ## API v2 backend
 

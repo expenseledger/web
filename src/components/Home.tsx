@@ -60,7 +60,6 @@ const HoldArea = styled.div`
     -webkit-touch-callout: none;
 `;
 
-/** Lets the neighbour cards show in the page gutter, with the dots below the card. */
 const CardSwiper = styled(Swiper)`
     && {
         --swiper-pagination-color: var(--accent-9);
@@ -79,7 +78,6 @@ const CardSwiper = styled(Swiper)`
         border-radius: 4px;
     }
 
-    /* Every card is as tall as the tallest one, e.g. when a long name wraps. */
     .swiper-slide {
         height: auto;
         transition:

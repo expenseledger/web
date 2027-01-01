@@ -7,7 +7,6 @@ import { color } from "../../common/constants";
 export interface Item {
     id: string;
     name: string;
-    /** A Radix color, shown as a dot before the name. */
     color?: string;
     undeletable?: boolean;
     uneditable?: boolean;

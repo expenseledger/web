@@ -8,7 +8,7 @@ import { render } from "@testing-library/react";
 
 const AA_CONTRAST = 4.5;
 
-/** Hex values of one step of a Radix color scale: `[light, dark]`. */
+/** Hex values: `[light, dark]`. */
 function radixStep(color: string, step: number): string[] {
     const css = readFileSync(`node_modules/@radix-ui/themes/tokens/colors/${color}.css`, "utf8");
     const hexes = css.matchAll(new RegExp(`--${color}-${step}:\\s*(#[0-9a-f]{6});`, "g"));
@@ -47,7 +47,6 @@ describe("<AccountCard>", () => {
             const background = radixStep(color, 5);
             const icon = radixStep(color, 7);
 
-            // The scale is found in both modes, or the checks below prove nothing.
             expect([text, background, icon].map((x) => x.length)).toEqual([2, 2, 2]);
 
             for (const mode of [0, 1]) {
@@ -78,7 +77,6 @@ describe("<AccountCard>", () => {
 
         expect(cardThemeFor("8", other.color)).toBe(other);
         expect(cardThemeFor("8", undefined)).toBe(automatic);
-        // E.g. a color that a later version of the app no longer has.
         expect(cardThemeFor("8", "no-such-color")).toBe(automatic);
     });
 

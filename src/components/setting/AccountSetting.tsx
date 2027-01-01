@@ -71,7 +71,7 @@ const AccountSetting: React.FC = () => {
             );
         }
 
-        // The API has no color field, so the color is only saved on this device.
+        // The API has no color field.
         if (color !== colorOf(account.id)) {
             setAccountColors((saved) => ({ ...saved, [account.id]: color }));
         }

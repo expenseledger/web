@@ -34,10 +34,7 @@ interface CardTheme {
 
 const ICON_SIZE = 120;
 
-/**
- * Radix color scales, ordered so that neighbours differ in hue. The icon comes with the
- * color, not the account's type, so none may name one type or currency (a credit card, `$`).
- */
+/** Icons go with colors, not accounts: none may show an account type or a currency. */
 export const cardThemes: CardTheme[] = [
     { color: "pink", Icon: PiggyBankIcon },
     { color: "mint", Icon: LandmarkIcon },
@@ -53,10 +50,6 @@ export const cardThemes: CardTheme[] = [
     { color: "bronze", Icon: PercentIcon },
 ];
 
-/**
- * The theme with the saved color. Without one, picks by account id, so an account keeps
- * its color when the list changes.
- */
 export function cardThemeFor(accountId: string, savedColor?: string): CardTheme {
     const saved = cardThemes.find((theme) => theme.color === savedColor);
 
@@ -69,7 +62,6 @@ export function cardThemeFor(accountId: string, savedColor?: string): CardTheme 
     return cardThemes[hash % cardThemes.length];
 }
 
-/** The account's theme, with the color the user chose in account settings. */
 export function useCardTheme(accountId: string): CardTheme {
     return cardThemeFor(accountId, useAtomValue(accountColorsState)[accountId]);
 }
@@ -115,8 +107,7 @@ const AccountCardComponent: React.FC<AccountCardProps> = (props) => {
                 }}>
                 <Icon size={ICON_SIZE} strokeWidth={1.75} aria-hidden />
             </Flex>
-            {/* Positioned, so the text is painted over the icon. The width limit wraps a long
-                name without spaces, which would otherwise be cut off on the left. */}
+            {/* Keeps the text above the icon, and wraps a long name without spaces. */}
             <Box position="relative" maxWidth="100%">
                 <Text as="div" weight="bold" size="8" color={color} highContrast>
                     {props.name}

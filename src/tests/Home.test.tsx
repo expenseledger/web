@@ -94,9 +94,8 @@ describe("Home", () => {
         ]);
     });
 
-    // Swiper's loop mode moves slides while the user swipes. With two or three
-    // accounts it runs out of slides, so quick flicks are lost or land on the
-    // wrong card. jsdom can't swipe, so this guards the setting itself.
+    // With two or three accounts, `loop` together with `centeredSlides` loses quick
+    // flicks. jsdom can't swipe, so this checks the setting.
     it("keeps the account cards in a fixed order, without looping", async () => {
         await renderHome();
 

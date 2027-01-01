@@ -100,7 +100,6 @@ describe("AccountSetting", () => {
             screen.getByRole("radio", { name: new RegExp(`^${color}$`, "i") });
         const cashId = (store: ReturnType<typeof createStore>) =>
             store.get(accountsState).find((a) => a.name === "Cash").id;
-        /** Two colors that aren't Cash's automatic one. */
         const otherColors = (store: ReturnType<typeof createStore>) =>
             cardThemes
                 .map((x) => x.color)
@@ -176,7 +175,7 @@ describe("AccountSetting", () => {
             const [color] = otherColors(store);
 
             openCash();
-            // The API trims the name, so the account doesn't change.
+            // The API trims the name.
             type("Name", " Cash ");
             fireEvent.click(radio(color));
             save();
@@ -224,7 +223,6 @@ describe("AccountSetting", () => {
             store.get(accountsState).find((a) => a.name === name).id;
         const automaticColor = (store: Store, name: string) =>
             cardThemeFor(idOf(store, name)).color;
-        /** A color the account doesn't have yet. */
         const anotherColor = (store: Store, name: string) =>
             cardThemes.find((x) => x.color !== automaticColor(store, name)).color;
         const option = (color: string) =>

@@ -11,7 +11,6 @@ interface Props {
     cancelBtnTxt: string;
     cancelBtnType: ButtonType;
     onConfirmHandler: () => Promise<void>;
-    /** Called on Cancel, Escape or a tap outside, but not when the modal closes after a confirm. */
     onCancel?: () => void;
     triggerer: React.ReactElement;
 }

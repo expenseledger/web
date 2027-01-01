@@ -7,7 +7,6 @@ interface AccountColorPickerProps {
     onChange: (color: string) => void;
 }
 
-/** Every card color, each with the icon it puts on the card. */
 const AccountColorPicker: React.FC<AccountColorPickerProps> = (props) => (
     <RadioCards.Root
         aria-label="Color"

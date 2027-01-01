@@ -15,3 +15,6 @@
   My browser check only tapped an empty spot. Next time: when a dismiss has side effects, also tap
   whatever is on screen above the dialog, toasts first. Accepted as a known issue; don't fix it
   unasked.
+- 2027-01-01 (#148, review): added doc comments to props, small functions and components. The lead
+  marked four of them "remove comment", then asked to remove all unnecessary ones. Next time: add
+  a comment only when it explains something the code can't show, in one short line.

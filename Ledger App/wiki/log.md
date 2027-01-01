@@ -737,6 +737,20 @@ the one on the other side swaps them. `Dropdown` now follows its
 `defaultValue`. Plan: issue #144. Updated [[More Screen]],
 [[Base Components]], [[Known Issues]].
 
+## [2026-12-29] update | Models for the dev team
+
+The user chose Sonnet for the `developer`, and Opus for planning, the `reviewer`
+and the `verifier`. This repo's `verifier` replaces the plugin's, so it also sets
+`model: opus`. Internet lookups go to a new `researcher` agent on Haiku.
+Updated [[Claude Code Setup]].
+
+## [2026-12-31] update | Pictures go into the issue itself
+
+The user doesn't want pictures stored on a branch. The dev team plugin now uses
+GitHub's own attachment upload (the one behind `gh --attach`, gh 2.99 or later).
+It is refused in cloud sessions, so there the user drags the pictures in.
+Updated [[Claude Code Setup]].
+
 ## [2026-12-22] update | Pastel balance cards and peeking carousel
 
 The user asked to improve the balance card and chose the look from

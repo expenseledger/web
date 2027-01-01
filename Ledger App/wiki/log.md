@@ -813,3 +813,9 @@ PR #143 traced the lost flicks to `loop` together with `centeredSlides`,
 not `loop` alone. A trial of the new cards with `loop` and no
 `centeredSlides` passed 48 flicks with 2, 3 and 4 accounts, but the user
 chose to keep looping off. Updated [[Home Screen]], [[Known Issues]].
+
+## [2027-01-01] update | `formatMoney` moved to the shared utils
+
+Review of PR #148: the card's balance formatter moved from `AccountCard` to
+`src/common/utils.ts` as `formatMoney`. Same behavior. Updated
+[[State Management]].

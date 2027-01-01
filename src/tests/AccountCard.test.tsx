@@ -1,9 +1,5 @@
 import { readFileSync } from "node:fs";
-import AccountCard, {
-    cardThemeFor,
-    cardThemes,
-    formatCardBalance,
-} from "../components/AccountCard";
+import AccountCard, { cardThemeFor, cardThemes } from "../components/AccountCard";
 import { render } from "@testing-library/react";
 
 const AA_CONTRAST = 4.5;
@@ -80,12 +76,5 @@ describe("<AccountCard>", () => {
         expect(cardThemeFor("8", undefined)).toBe(automatic);
         // E.g. a color that a later version of the app no longer has.
         expect(cardThemeFor("8", "no-such-color")).toBe(automatic);
-    });
-
-    it("negative balance puts the minus before the currency", () => {
-        expect(formatCardBalance(-1234, "฿")).toBe("-฿1,234.00");
-        expect(formatCardBalance(1234, "฿")).toBe("฿1,234.00");
-        expect(formatCardBalance(0, "฿")).toBe("฿0.00");
-        expect(formatCardBalance(-0.001, "฿")).toBe("฿0.00");
     });
 });

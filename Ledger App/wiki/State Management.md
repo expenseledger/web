@@ -2,7 +2,7 @@
 type: concept
 tags: [architecture, state]
 sources: [src/common/shareState.ts]
-updated: 2026-12-29
+updated: 2027-01-01
 ---
 
 # State Management
@@ -52,4 +52,5 @@ added up; totals are per currency. The global currency setting
 ## Number formatting
 
 `formatNumber` uses `Intl.NumberFormat("th-TH")` with 2 decimals.
+`formatMoney` adds the currency symbol, with a minus before it: `-฿1,234.00`.
 `toNumber` strips only the **first** comma before `parseFloat`.

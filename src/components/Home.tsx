@@ -9,7 +9,7 @@ import {
     orderedAccountsState,
 } from "../common/shareState";
 import { useLongPress } from "../common/useLongPress";
-import { toNumber } from "../common/utils";
+import { formatMoney, toNumber } from "../common/utils";
 import dayjs from "../lib/dayjs";
 import { currencySymbols } from "../service/constants";
 import { mergeAccountOrder, replaceAccounts } from "../service/helper/accountHelper";
@@ -18,7 +18,7 @@ import { useNotification } from "../service/helper/notificationHelper";
 import { AddExpenseRequest } from "../service/model/Requests";
 import { addExpense } from "../service/transactionService";
 import AccountArrange from "./AccountArrange";
-import AccountCard, { formatCardBalance } from "./AccountCard";
+import AccountCard from "./AccountCard";
 import Button from "./bases/Button";
 import DateBox from "./bases/DateBox";
 import Dropdown from "./bases/Dropdown";
@@ -238,7 +238,7 @@ const Home: React.FC = () => {
                     role="button"
                     // Focusing an off-screen card would scroll it into view unselected.
                     tabIndex={selectedAccount?.id === x.id ? 0 : -1}
-                    aria-label={`${x.name}, ${formatCardBalance(x.balance, currencySymbols[x.currency])}, hold to arrange accounts`}
+                    aria-label={`${x.name}, ${formatMoney(x.balance, currencySymbols[x.currency])}, hold to arrange accounts`}
                     onKeyDown={(e) => {
                         if (e.key === "Enter" || e.key === " ") {
                             e.preventDefault();

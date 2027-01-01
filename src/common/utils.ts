@@ -50,6 +50,14 @@ export function formatNumber(value: number, decimalScale = 2): string {
     }).format(value);
 }
 
+/** With the currency symbol, and a minus before it, e.g. `-฿1,234.00`. */
+export function formatMoney(value: number, symbol: string): string {
+    const amount = formatNumber(Math.abs(value));
+    const sign = value < 0 && amount !== formatNumber(0) ? "-" : "";
+
+    return `${sign}${symbol}${amount}`;
+}
+
 export function toNumber(value: string): number {
     return Number.parseFloat(value.replace(",", ""));
 }

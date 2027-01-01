@@ -18,7 +18,7 @@ import {
 import { Box, Flex, Text } from "@radix-ui/themes";
 import { useAtomValue } from "jotai";
 import { accountColorsState } from "../common/shareState";
-import { formatMoney } from "../common/utils";
+import { formatNumber } from "../common/utils";
 
 interface AccountCardProps {
     accountId: string;
@@ -74,6 +74,13 @@ export function useCardTheme(accountId: string): CardTheme {
     return cardThemeFor(accountId, useAtomValue(accountColorsState)[accountId]);
 }
 
+export function formatCardBalance(value: number, symbol: string): string {
+    const amount = formatNumber(Math.abs(value));
+    const sign = value < 0 && amount !== formatNumber(0) ? "-" : "";
+
+    return `${sign}${symbol}${amount}`;
+}
+
 const AccountCardComponent: React.FC<AccountCardProps> = (props) => {
     const { number } = useSpring({
         reset: false,
@@ -116,7 +123,7 @@ const AccountCardComponent: React.FC<AccountCardProps> = (props) => {
                 </Text>
                 <Text as="div" size="4" color={color} highContrast>
                     <animated.span>
-                        {number.to((x) => formatMoney(x, props.currency))}
+                        {number.to((x) => formatCardBalance(x, props.currency))}
                     </animated.span>
                 </Text>
             </Box>

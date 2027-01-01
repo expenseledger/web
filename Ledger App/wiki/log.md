@@ -819,3 +819,8 @@ chose to keep looping off. Updated [[Home Screen]], [[Known Issues]].
 Review of PR #148: the card's balance formatter moved from `AccountCard` to
 `src/common/utils.ts` as `formatMoney`. Same behavior. Updated
 [[State Management]].
+
+## [2027-01-01] update | `formatCardBalance` is back in `AccountCard`
+
+The move to the shared utils as `formatMoney` was undone at the lead's
+request in the review of PR #148. Reverted [[State Management]].

@@ -12,6 +12,14 @@ export const accountsState = atom<Account[]>([]);
 /** Account ids in the order the user arranged them on Home, saved on this device. */
 export const accountOrderState = atomWithStorage<string[]>("accountOrder", []);
 
+export const accountColorsState = atomWithStorage<Record<string, string>>(
+    "accountColors",
+    {},
+    undefined,
+    // Without it, only the first card to mount gets its saved color (Jotai 3).
+    { getOnInit: true }
+);
+
 /** Accounts in the user's order; use it wherever accounts are listed. */
 export const orderedAccountsState = atom((get) =>
     orderAccounts(get(accountsState), get(accountOrderState))

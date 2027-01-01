@@ -11,6 +11,7 @@ interface Props {
     cancelBtnTxt: string;
     cancelBtnType: ButtonType;
     onConfirmHandler: () => Promise<void>;
+    onCancel?: () => void;
     triggerer: React.ReactElement;
 }
 
@@ -26,8 +27,15 @@ const Modal: React.FC<ModalProps> = (props) => {
         setIsOpen(false);
     };
 
+    const onOpenChange = (open: boolean) => {
+        if (!open) {
+            props.onCancel?.();
+        }
+        setIsOpen(open);
+    };
+
     return (
-        <Dialog.Root open={isOpen} onOpenChange={(open) => setIsOpen(open)}>
+        <Dialog.Root open={isOpen} onOpenChange={onOpenChange}>
             <Dialog.Trigger>{props.triggerer}</Dialog.Trigger>
             <AnimatePresence>
                 {isOpen && (
@@ -48,7 +56,7 @@ const Modal: React.FC<ModalProps> = (props) => {
                                 />
                                 <Button
                                     value={props.cancelBtnTxt}
-                                    onClickHandler={() => setIsOpen(false)}
+                                    onClickHandler={() => onOpenChange(false)}
                                     type={props.cancelBtnType}
                                     variant="soft"
                                 />

@@ -3,28 +3,64 @@
 exports[`<AccountCard> renders without crashing 1`] = `
 <div>
   <div
-    class="sc-bdvwhi clPNTq"
+    class="rt-Flex rt-r-fd-column rt-r-ai-end rt-r-jc-center rt-r-p-5 rt-r-h rt-r-position-relative rt-r-overflow-hidden"
+    style="--height: 100%; background-color: var(--mint-5); border-radius: max(var(--radius-3), var(--radius-full)); text-align: right;"
   >
-    <span
-      class="rt-Text rt-r-size-8 rt-r-weight-bold"
-    >
-      test
-    </span>
     <div
-      class="rt-Box"
+      class="rt-Flex rt-r-position-absolute rt-r-top rt-r-left"
+      style="--top: 50%; --left: -8px; color: var(--mint-7); transform: translateY(-50%) rotate(-12deg);"
     >
-      <span
-        class="rt-Text rt-r-size-4"
+      <svg
+        aria-hidden="true"
+        class="lucide lucide-landmark"
+        fill="none"
+        height="120"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="1.75"
+        viewBox="0 0 24 24"
+        width="120"
+        xmlns="http://www.w3.org/2000/svg"
       >
-        ฿
-      </span>
-      <span
-        class="rt-Text rt-r-size-4"
+        <path
+          d="M10 18v-7"
+        />
+        <path
+          d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"
+        />
+        <path
+          d="M14 18v-7"
+        />
+        <path
+          d="M18 18v-7"
+        />
+        <path
+          d="M3 22h18"
+        />
+        <path
+          d="M6 18v-7"
+        />
+      </svg>
+    </div>
+    <div
+      class="rt-Box rt-r-max-w rt-r-position-relative"
+      style="--max-width: 100%;"
+    >
+      <div
+        class="rt-Text rt-r-size-8 rt-r-weight-bold rt-high-contrast"
+        data-accent-color="mint"
+      >
+        test
+      </div>
+      <div
+        class="rt-Text rt-r-size-4 rt-high-contrast"
+        data-accent-color="mint"
       >
         <span>
-          0.00
+          ฿0.00
         </span>
-      </span>
+      </div>
     </div>
   </div>
 </div>

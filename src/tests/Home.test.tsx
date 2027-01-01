@@ -1,8 +1,14 @@
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { createStore } from "jotai";
 import { MemoryRouter, Outlet, Route, Routes, useLocation } from "react-router-dom";
+import { cardThemeFor, cardThemes } from "../components/AccountCard";
 import Home from "../components/Home";
-import { accountOrderState, accountsState, categoriesState } from "../common/shareState";
+import {
+    accountColorsState,
+    accountOrderState,
+    accountsState,
+    categoriesState,
+} from "../common/shareState";
 import { createAccount } from "../service/accountService";
 import { getUserData } from "../service/userService";
 import { renderWithProviders } from "./bases/testUtils";
@@ -33,7 +39,11 @@ jest.mock("uuid", () => ({
 
 // Swiper ships ESM only; a plain list is enough here.
 jest.mock("swiper/react", () => ({
-    Swiper: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+    Swiper: ({ children, loop = false }: { children: React.ReactNode; loop?: boolean }) => (
+        <div data-testid="account-carousel" data-loop={String(loop)}>
+            {children}
+        </div>
+    ),
     SwiperSlide: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 
@@ -82,6 +92,14 @@ describe("Home", () => {
             "Other",
             "Transport",
         ]);
+    });
+
+    // With two or three accounts, `loop` together with `centeredSlides` loses quick
+    // flicks. jsdom can't swipe, so this checks the setting.
+    it("keeps the account cards in a fixed order, without looping", async () => {
+        await renderHome();
+
+        expect(screen.getByTestId("account-carousel")).toHaveAttribute("data-loop", "false");
     });
 
     it("adds the expense with the category shown", async () => {
@@ -209,6 +227,49 @@ describe("Home", () => {
             } finally {
                 jest.useRealTimers();
             }
+        });
+
+        it("keeps each account's color in the arrange view", async () => {
+            const { idOf } = await renderWithAccounts();
+            const expected = ["Bank", "Cash", "Wallet"].map((n) => cardThemeFor(idOf(n)).color);
+            const colorOf = (name: string) =>
+                screen
+                    .getByText(name)
+                    .closest("[data-accent-color]")
+                    .getAttribute("data-accent-color");
+            const colors = () => ["Bank", "Cash", "Wallet"].map(colorOf);
+
+            expect(colors()).toEqual(expected);
+            fireEvent.keyDown(
+                screen.getByRole("button", { name: /^Bank,.*hold to arrange accounts/ }),
+                { key: "Enter" }
+            );
+
+            expect(arrangedNames()).toEqual(["Bank", "Cash", "Wallet"]);
+            expect(colors()).toEqual(expected);
+        });
+
+        it("shows the color saved for an account, also after it moves", async () => {
+            const { store, idOf } = await renderWithAccounts();
+            const automatic = cardThemeFor(idOf("Bank")).color;
+            const saved = cardThemes.find((x) => x.color !== automatic).color;
+            const colorOfBank = () =>
+                screen
+                    .getByText("Bank")
+                    .closest("[data-accent-color]")
+                    .getAttribute("data-accent-color");
+            expect(colorOfBank()).toBe(automatic);
+
+            act(() => store.set(accountColorsState, { [idOf("Bank")]: saved }));
+            expect(colorOfBank()).toBe(saved);
+
+            await moveBankRight();
+            await waitFor(() => expect(arrangedNames()).toEqual(["Cash", "Bank", "Wallet"]));
+            expect(colorOfBank()).toBe(saved);
+
+            fireEvent.click(screen.getByRole("button", { name: "Done" }));
+            expect(cardNames()).toEqual(["Cash", "Bank", "Wallet"]);
+            expect(colorOfBank()).toBe(saved);
         });
 
         it("saves the new order and shows it after Done", async () => {

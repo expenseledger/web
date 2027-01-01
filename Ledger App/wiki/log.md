@@ -750,3 +750,77 @@ The user doesn't want pictures stored on a branch. The dev team plugin now uses
 GitHub's own attachment upload (the one behind `gh --attach`, gh 2.99 or later).
 It is refused in cloud sessions, so there the user drags the pictures in.
 Updated [[Claude Code Setup]].
+
+## [2026-12-22] update | Pastel balance cards and peeking carousel
+
+The user asked to improve the balance card and chose the look from
+mock-ups: flat pastel, no border, an icon per color, Radix wherever
+possible, neighbour cards peeking in. White text on the old gradients had a
+contrast of 1.3-1.7:1. `AccountCard` now uses Radix color steps, `Flex` and
+icons, and picks its color by account id instead of slide index. Radix has
+no carousel, so Swiper stays. Found while checking: with two accounts the
+carousel doesn't move on a left swipe, also on the old code ([[Known Issues]]
+17, not fixed here). Plan: `changes/claude/kind-mendel-ma7p6k/plan.md`.
+Updated [[Home Screen]], [[Account]], [[Known Issues]].
+
+## [2026-12-22] fix | Account carousel no longer loops
+
+The previous entry described [[Known Issues]] 17 wrongly: slow drags work
+with two accounts, and quick flicks are what fail, with three accounts too.
+Swiper's `loop` moves slides during a swipe and runs out of them. Turned it
+off; touch tests with 2, 3 and 4 accounts never land on a wrong card. Test:
+`Home.test.tsx`, "keeps the account cards in a fixed order, without
+looping". When simulating swipes, pass 50% of the card width or finish
+within 300 ms, or Swiper rightly springs back.
+The user asked to keep the plan in a GitHub issue: #141 replaces
+`changes/claude/kind-mendel-ma7p6k/plan.md`.
+Updated [[Home Screen]], [[Known Issues]].
+
+## [2026-12-26] update | Card redesign rebased onto the arrange view
+
+Rebased the card redesign onto #142. The arrange strip now uses the
+carousel's Radix colors through `cardThemeFor(account.id)`, which replaces
+`cardColors` and the color-by-name-order rule: that one shifted colors when
+an account was added. Card labels read negative balances as `-฿1,234.00`,
+like the card. Updated [[Home Screen]] and [[Account]].
+
+## [2026-12-27] update | Money icons on the balance cards
+
+The user picked Lucide's money icons over a Radix-only set and the old
+decorative ones (heart, rocket, moon). Added `lucide-react`; only the 12
+icons used are bundled. A calculator and a plain receipt replace the
+credit card and the `$` receipt from the mock-up, because an icon comes
+with the color, not the account's type. Updated [[Home Screen]],
+[[Tech Stack]].
+
+## [2026-12-29] update | Choose an account's color in settings
+
+The edit account dialog has a color picker, and the settings list shows
+each account's color (plan: issue #141). The user chose the dialog over
+tapping the dot, and saving on the device over waiting for an API field.
+A browser check found that after a reload only the first card had its
+saved color: Jotai 3 loads `atomWithStorage` on the first subscription
+and doesn't tell the others. Fixed with `getOnInit`; test in
+`src/tests/common/shareState.test.ts`. Reopening the dialog after a
+Cancel now shows the saved values; after a refused save it still shows
+what was typed (`Modal`'s new `onCancel`; corrected 2026-12-31). Updated
+[[Settings Screens]], [[Base Components]], [[State Management]],
+[[Home Screen]], [[Account]] and `index.md`.
+
+## [2026-12-31] update | Carousel stays without looping
+
+PR #143 traced the lost flicks to `loop` together with `centeredSlides`,
+not `loop` alone. A trial of the new cards with `loop` and no
+`centeredSlides` passed 48 flicks with 2, 3 and 4 accounts, but the user
+chose to keep looping off. Updated [[Home Screen]], [[Known Issues]].
+
+## [2027-01-01] update | `formatMoney` moved to the shared utils
+
+Review of PR #148: the card's balance formatter moved from `AccountCard` to
+`src/common/utils.ts` as `formatMoney`. Same behavior. Updated
+[[State Management]].
+
+## [2027-01-01] update | `formatCardBalance` is back in `AccountCard`
+
+The move to the shared utils as `formatMoney` was undone at the lead's
+request in the review of PR #148. Reverted [[State Management]].

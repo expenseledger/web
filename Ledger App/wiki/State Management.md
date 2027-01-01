@@ -2,7 +2,7 @@
 type: concept
 tags: [architecture, state]
 sources: [src/common/shareState.ts]
-updated: 2026-12-24
+updated: 2026-12-29
 ---
 
 # State Management
@@ -15,6 +15,7 @@ copied into atoms.
 |---|---|---|
 | `accountsState` | `atom<Account[]>` | Loaded by `Layout`, sorted by name; patched after mutations ([[Balance Sync]]) |
 | `accountOrderState` | `atomWithStorage` `"accountOrder"` | Account ids in the order arranged on [[Home Screen]] |
+| `accountColorsState` | `atomWithStorage` `"accountColors"` | Card color chosen in [[Settings Screens]], by account id; read it with `useCardTheme` |
 | `orderedAccountsState` | derived | `orderAccounts`: arranged ids first, the rest by name. Lists read this; writes still go to `accountsState` |
 | `totalBalancesByCurrencyState` | derived | Balances summed per currency, shown in [[Bottom Menu]] |
 | `categoriesState` | `atom<Category[]>` | Loaded by `Layout` |
@@ -30,6 +31,15 @@ an open screen: hold accounts by id, never by index.
 `accountOrder` isn't tied to a user. `mergeAccountOrder` keeps ids it
 doesn't know when saving, so users sharing a device keep their orders.
 Ids of deleted accounts stay in it too; `orderAccounts` ignores them.
+
+`accountColors` works the same way: other users' ids are kept, and an
+unknown color falls back to the automatic one.
+
+**`atomWithStorage` read by several components** (2026-12-29): pass
+`getOnInit: true`. By default the stored value loads when the first
+component subscribes, and Jotai 3 doesn't re-check the value for the
+others that mount with it, so only the first card got its saved color.
+`accountOrderState` is safe because `Layout` loads it before the screens.
 
 ## Currency
 

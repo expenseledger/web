@@ -1,0 +1,1 @@
+- [Verification lessons](verification-lessons.md) — try odd names, compare with origin/main before saying "pre-existing"

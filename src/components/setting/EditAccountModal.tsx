@@ -4,23 +4,42 @@ import { currencySymbols } from "../../service/constants";
 import Account from "../../service/model/Account";
 import Modal from "../bases/Modal";
 import TextBox from "../bases/TextBox";
-import { Box, Grid, Text } from "@radix-ui/themes";
+import { useCardTheme } from "../AccountCard";
+import AccountColorPicker from "./AccountColorPicker";
+import { Box, Flex, Grid, Text } from "@radix-ui/themes";
 
 interface EditAccountModalProps {
     account: Account;
-    onSave: (name: string, balance: number) => Promise<void>;
+    onSave: (name: string, balance: number, color: string) => Promise<boolean>;
     triggerer: React.ReactElement;
 }
 
-/** Edits an account's name and sets its balance directly (no transaction). */
+interface Draft {
+    name?: string;
+    balance?: string;
+    color?: string;
+}
+
 const EditAccountModal: React.FC<EditAccountModalProps> = (props) => {
-    const [name, setName] = React.useState(props.account.name);
-    const [balance, setBalance] = React.useState(props.account.balance.toString());
+    const { color: savedColor } = useCardTheme(props.account.id);
+    const [draft, setDraft] = React.useState<Draft>({});
+    const name = draft.name ?? props.account.name;
+    const balance = draft.balance ?? props.account.balance.toString();
+    const color = draft.color ?? savedColor;
+    const change = (changes: Draft) => setDraft((current) => ({ ...current, ...changes }));
+    const dropDraft = () => setDraft({});
+    const onConfirmHandler = async () => {
+        // A refused save keeps the draft, so the user can correct it.
+        if (await props.onSave(name, toNumber(balance), color)) {
+            dropDraft();
+        }
+    };
 
     return (
         <Modal
             title="Edit Account"
-            onConfirmHandler={() => props.onSave(name, toNumber(balance))}
+            onCancel={dropDraft}
+            onConfirmHandler={onConfirmHandler}
             cancelBtnTxt="Cancel"
             cancelBtnType="default"
             confirmBtnTxt="Save"
@@ -34,7 +53,7 @@ const EditAccountModal: React.FC<EditAccountModalProps> = (props) => {
                     <TextBox
                         name="account-name"
                         ariaLabel="Name"
-                        updateValue={setName}
+                        updateValue={(name) => change({ name })}
                         value={name}
                     />
                 </Box>
@@ -47,10 +66,14 @@ const EditAccountModal: React.FC<EditAccountModalProps> = (props) => {
                         ariaLabel="Balance"
                         type="number"
                         addOn={{ text: currencySymbols[props.account.currency], position: "front" }}
-                        updateValue={setBalance}
+                        updateValue={(balance) => change({ balance })}
                         value={balance}
                     />
                 </Box>
+                <Flex direction="column" gap="2" gridColumn="1 / -1">
+                    <Text>Color</Text>
+                    <AccountColorPicker value={color} onChange={(color) => change({ color })} />
+                </Flex>
             </Grid>
         </Modal>
     );

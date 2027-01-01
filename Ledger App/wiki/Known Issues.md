@@ -2,7 +2,7 @@
 type: synthesis
 tags: [bugs, tech-debt]
 sources: [src/]
-updated: 2026-12-20
+updated: 2026-12-28
 ---
 
 # Known Issues
@@ -66,6 +66,9 @@ Remove an entry once fixed and note it in [[log]].
     and `location.state`, so opening or reloading `/report` shows no
     accounts to pick. Also on `main`, so a separate PR ([[PR Split]]).
     [[Report Screen]]
+16. ~~**More: From/To stuck with two accounts**~~ — fixed 2026-12-28:
+    each dropdown hid the other's account, so neither had another option.
+    Picking the other side's account now swaps them. [[More Screen]]
 
 ## API v2 backend
 

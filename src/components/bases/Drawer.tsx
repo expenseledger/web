@@ -1,6 +1,7 @@
 import React from "react";
 import styled from "styled-components";
 import { motion, AnimatePresence } from "motion/react";
+import { bottomMenu } from "../../common/constants";
 
 const animationDuration = 0.25;
 const zIndex = 1000;
@@ -8,7 +9,7 @@ const zIndex = 1000;
 const PanelContainer = styled(motion.div)`
     box-sizing: border-box;
     z-index: ${zIndex};
-    bottom: calc(94px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(${bottomMenu.space} + 6px);
     position: fixed;
     overflow-y: auto;
     overflow-x: hidden;

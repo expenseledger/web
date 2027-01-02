@@ -15,7 +15,7 @@ import Loading from "./bases/Loading";
 import { useSignIn } from "./hoc/WithAuthProtection";
 import Menu from "./menu/Menu";
 import { Box, Container, Heading } from "@radix-ui/themes";
-import { color } from "../common/constants";
+import { bottomMenu, color } from "../common/constants";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { AnimatePresence } from "motion/react";
 import withRetry from "../service/helper/retryHelper";
@@ -103,7 +103,7 @@ const Layout: React.FC = () => {
                 px="6"
                 pb="0"
                 className="mainContainer"
-                style={{ paddingBottom: "calc(88px + env(safe-area-inset-bottom, 0px))" }}>
+                style={{ paddingBottom: bottomMenu.space }}>
                 <React.Suspense fallback={<Loading />}>
                     <AnimatePresence mode="wait">
                         <Outlet

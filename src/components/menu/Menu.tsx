@@ -18,7 +18,7 @@ import Switch from "../bases/Switch";
 import { Box, Flex, Grid, Text } from "@radix-ui/themes";
 import { useAtom } from "jotai";
 import { isHideBalanceOnMenuState } from "../../common/shareState";
-import { color } from "../../common/constants";
+import { bottomMenu, color } from "../../common/constants";
 
 interface MenuProps {
     accounts: Account[];
@@ -30,11 +30,10 @@ interface MenuProps {
 const BottomMenuWrapper = styled.div`
     position: fixed;
     left: 50%;
-    bottom: 24px;
+    bottom: ${bottomMenu.gap};
     transform: translateX(-50%);
     width: min(var(--container-size-2, 688px), calc(100vw - (var(--space-6) * 2)));
     z-index: 1000;
-    padding-bottom: env(safe-area-inset-bottom, 0px);
 `;
 
 const BottomMenuBar = styled.div`

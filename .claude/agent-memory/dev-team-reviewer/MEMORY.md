@@ -14,6 +14,10 @@
   the old code back there and ran the new tests against it. This shows whether they fail without
   the fix, without touching the shared folder. Using the running app there also found that tapping
   a toast over a dialog counts as an outside tap (accepted as a known issue).
+- **2027-01-02, tests with several assertions (plan #149):** put back one old line at a time, not
+  the whole old code. The test failed on the old code through its first assertion, which hid that
+  the second could never fail: jsdom's `getComputedStyle` returns `""` for a padding with `env()`.
+  Next time: break each assertion on its own, even when the plan dictates the test.
 
 ## Got wrong
 

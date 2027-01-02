@@ -2,7 +2,7 @@
 type: synthesis
 tags: [process, ai, ci, roadmap]
 sources: [CLAUDE.md, .github/workflows/, .github/copilot-instructions.md, .mcp.json, package.json, raw article "The AI-native SDLC playbook" (claude.com, 2026-08-21)]
-updated: 2026-12-20
+updated: 2027-01-02
 ---
 
 # AI-Native SDLC Gap Analysis
@@ -78,8 +78,8 @@ OpenTelemetry dashboards) are marked optional.
   while `.claude/tests-locked` exists.
 - ⬜ `yarn ui-check` is not in CI yet (it needs `npx playwright install
   chromium` in the workflow).
-- ⬜ No coverage report or threshold. `PageSetting` and the Bottom Menu
-  have no tests.
+- ⬜ No coverage report or threshold. `PageSetting` has no tests, and
+  the [[Bottom Menu]] only has one for its position.
 - ⬜ No agent evals. Still needed: `evals/*.json` (20–50 real tasks;
   recent merged PRs such as #130–#135, replayed from their parent
   commits, are ready-made cases), `evals/check.sh`,

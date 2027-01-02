@@ -824,3 +824,13 @@ Review of PR #148: the card's balance formatter moved from `AccountCard` to
 
 The move to the shared utils as `formatMoney` was undone at the lead's
 request in the review of PR #148. Reverted [[State Management]].
+
+## [2027-01-02] fix | Bottom menu sat too high on phones
+
+The menu's 24 px gap and the bottom safe-area inset added up to 58 px on
+an iPhone (plan: issue #149). The gap is now the larger of 12 px and the
+inset: 34 px on an iPhone with a home bar, 12 px with no inset. The
+drawer and the page's bottom padding follow it through `bottomMenu` in
+`src/common/constants.ts`. Test in `src/tests/menu/Menu.test.tsx`.
+Updated [[Bottom Menu]], [[PWA]], [[Build and Test]],
+[[AI-Native SDLC Gap Analysis]].

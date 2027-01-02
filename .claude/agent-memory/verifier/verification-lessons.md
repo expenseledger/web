@@ -24,3 +24,11 @@ metadata:
   **How to apply:** write "pre-existing" only after running the same steps on
   origin/main (a `git archive` copy in the scratchpad works). Otherwise write
   "not compared with main".
+- 2027-01-02: Said a new test "fails without the fix" when only its first assertion had
+  failed. The second (`paddingBottom` is empty) could never fail, because jsdom drops
+  `env()` paddings; the reviewer caught it.
+  **Why:** the first failure stops the test, so later assertions were never tried.
+  **How to apply:** in a scratch copy, put each removed line back separately and check
+  that each assertion fails on its own.
+- 2027-01-02: Two dev servers sharing one `node_modules/.vite` cache (repo and base copy)
+  probably made a run time out. Run them one at a time.

@@ -2,7 +2,7 @@
 type: ops
 tags: [tooling, testing]
 sources: [package.json, scripts/ui-check.mjs, src/mock/mockAuth.ts, jest.config.json, babel.config.json, src/setupTests.ts, src/tests/, eslint.config.js, .prettierrc]
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Build and Test
@@ -33,8 +33,9 @@ updated: 2026-12-16
 - Coverage: every base component ([[Base Components]]), `AccountCard`
   (snapshot), every service and helper, `apolloLink`/`unauthorizedLink`,
   and the Home, More, Layout, Report, Account/Category settings, SignIn
-  and TransactionList screens. **No tests for** `PageSetting` and the
-  [[Bottom Menu]] (2026-12-16: 42 suites, 176 tests).
+  and TransactionList screens. **No tests for** `PageSetting`; for
+  the [[Bottom Menu]], only its position is tested (2027-01-02: 44 suites,
+  238 tests).
 - Service tests replace `src/lib/apollo` with `src/tests/mock/mockClient.ts`:
   a real Apollo client on a `SchemaLink` (with validation) over the
   in-memory API v3 in `src/mock/mockV3.ts`, so the real documents run

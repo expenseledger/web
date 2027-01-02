@@ -1,8 +1,8 @@
 ---
 type: concept
 tags: [architecture, pwa]
-sources: [vite.config.ts, index.html, public/, src/components/App.tsx, src/components/menu/Menu.tsx, src/components/bases/Drawer.tsx, src/components/bases/Toast.tsx]
-updated: 2026-12-22
+sources: [vite.config.ts, index.html, public/, src/components/App.tsx, src/components/menu/Menu.tsx, src/components/bases/Drawer.tsx, src/components/bases/Toast.tsx, src/components/Layout.tsx, src/common/constants.ts]
+updated: 2027-01-02
 ---
 
 # PWA
@@ -32,10 +32,12 @@ dark (Radix Themes' `--color-background`). See [[State Management]].
 ## Safe areas
 
 `viewport-fit=cover` in `index.html` turns on `env(safe-area-inset-*)`.
-Without it the insets are 0, so the [[Bottom Menu]]'s existing
-`padding-bottom: env(safe-area-inset-bottom)` did nothing. Also offset:
-the drawer (`bottom: 94px + inset`) and the [[Notifications]] toasts (the
-insets of whichever edges they sit on; the width allows for both sides).
+Without it the insets are 0, so the [[Bottom Menu]]'s old
+`padding-bottom: env(safe-area-inset-bottom)` did nothing until it was
+added. The menu now sits at `max(12px, inset)` from the bottom, and the
+drawer and the page's bottom padding follow it (`bottomMenu` in
+`src/common/constants.ts`). The [[Notifications]] toasts add the insets of
+whichever edges they sit on; the width allows for both sides.
 
 ## Service worker
 

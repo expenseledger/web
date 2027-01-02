@@ -1,15 +1,20 @@
 ---
 type: screen
 tags: [ui, navigation]
-sources: [src/components/menu/Menu.tsx, src/components/bases/Drawer.tsx]
-updated: 2026-10-19
+sources: [src/components/menu/Menu.tsx, src/components/bases/Drawer.tsx, src/common/constants.ts]
+updated: 2027-01-02
 ---
 
 # Bottom Menu
 
 `src/components/menu/Menu.tsx`, rendered by `Layout` on every screen.
-Floating frosted-glass bar (fixed, bottom 24 px, safe-area aware) with
-three tabs animated by `motion`:
+Floating frosted-glass bar, fixed at `max(12px, bottom safe-area inset)`
+from the bottom of the screen: 34 px on an iPhone with a home bar, 12 px
+with no inset. The drawer and the page's bottom padding follow it through
+`bottomMenu` in `src/common/constants.ts`, which includes the bar's 64 px
+height; change it there if the bar's height changes. See [[PWA]].
+
+Three tabs animated by `motion`:
 
 - **Home** → `/`.
 - **Accounts** → toggles a `Drawer` listing every [[Account]] balance and
